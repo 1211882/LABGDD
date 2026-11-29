@@ -47,6 +47,8 @@ def main() -> None:
                 "import labgdd.sector_policy; import labgdd.sector_authorization; "
                 "import labgdd.processing.sector_execution; "
                 "import labgdd.sector_publication_config; "
+                "import labgdd.ml.volatility; import labgdd.ml.forecasting; "
+                "import labgdd.processing.ml_volatility; "
                 "print('All package imports passed; zero mandatory runtime dependencies')",
             ],
             cwd=root,
