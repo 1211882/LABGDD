@@ -342,16 +342,7 @@ def build_synthetic_dataset(
                     reason = "feature_available_after_origin"
             values: tuple[float | None, ...] = (None,) * len(FEATURE_NAMES)
             if reason is None:
-                variances = [fsum(v * v for v in numeric[-h:]) for h in HORIZONS]
-                mean = fsum(numeric[-5:]) / 5
-                values = (
-                    numeric[-1],
-                    *(sqrt(v) for v in variances),
-                    *variances,
-                    mean,
-                    sqrt(fsum((v - mean) ** 2 for v in numeric[-5:]) / 4),
-                    i / minutes,
-                )
+                values = trailing_feature_values(tuple(numeric), i / minutes)
             for h in HORIZONS:
                 future = [
                     by_key.get((s.symbol, s.session_id, origin + j * MINUTE))
@@ -425,3 +416,26 @@ def sample_identity(
             )
         ).encode()
     ).hexdigest()
+
+
+def trailing_feature_values(
+    values: tuple[float, ...], session_fraction: float
+) -> tuple[float, ...]:
+    """Shared twelve-feature arithmetic; timing/authority gates belong to each versioned caller."""
+    if (
+        len(values) != 60
+        or any(type(v) is not float or not isfinite(v) for v in values)
+        or type(session_fraction) is not float
+        or not 0 < session_fraction <= 1
+    ):
+        raise ValueError("ml: sixty finite returns and session fraction required")
+    variances = [fsum(v * v for v in values[-h:]) for h in HORIZONS]
+    mean = fsum(values[-5:]) / 5
+    return (
+        values[-1],
+        *(sqrt(v) for v in variances),
+        *variances,
+        mean,
+        sqrt(fsum((v - mean) ** 2 for v in values[-5:]) / 4),
+        session_fraction,
+    )
