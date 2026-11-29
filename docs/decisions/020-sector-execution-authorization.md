@@ -1,10 +1,10 @@
 # ADR 020: Independent Sector execution authorization and revocation
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-29
 - Depends on: accepted ADRs 014-019
 
-## Proposal and non-authority
+## Decision and non-authority
 
 Add `labgdd.sector_authorization` as a separate read-only assessment foundation.
 Do not change accepted execution/publication interfaces or connect it to a writer.
@@ -106,9 +106,63 @@ No frozen artifacts, authority registries, financial output identities or existi
 policy fingerprints change. Package-source hash intentionally changes with new code;
 new plans/assessments must be regenerated, not relabeled onto historical artifacts.
 
-ADR remains Proposed pending independent review. No real Sector publisher/candidate,
+ADR 020 accepted after independent review on 2026-11-29 for the bounded read-only contract. No real Sector publisher/candidate,
 registry activation, market request, calibrated threshold, emergence or Milestone 15
 is authorized. Future integration requires trusted organizational assignments,
 independently reviewed signing/trust/revocation infrastructure and exact role/scope
 verification, fresh authority checks, separately approved execution and external
 publication governance. Implementation is not permission.
+
+
+## Independent review: 2026-11-29
+
+Twenty new adversarial cases reproduced three material evidence-integrity defects:
+assessment copies could contradict source/plan/policy/role/blockers, cached verifier
+output could be reused with different proof envelopes, and direct Python surrogate
+strings could collide with a different Unicode scalar in canonical JSON. None enabled
+real staging: the accepted guard was already unconditionally denying and is unchanged.
+
+The pre-acceptance v1 assessment now retains immutable plan/claims/proofs/revocation/
+authorization-policy records and verifies all copied identities and hashes against
+them. One pure decision function checks role grants, actor independence, expiry,
+revocation, scope, source fingerprint and exact blockers for both producer and result
+constructor. Manual changes cannot retain contradictory positive or negative states.
+Verifier results bind both exact proof envelopes as well as claim/revocation hashes
+and verification instant. Unbound/throwing results become unavailable with cleared
+trust, never a successful fallback; no provider exception text enters evidence.
+
+UTF-8-well-formed identity/reference text is required. Surrogate code points and
+control characters are rejected; genuine non-BMP Unicode round-trips. Canonical
+JSON is the project's sorted encoding, not a claim of RFC 8785 compliance. Opaque
+Unicode identities are not case-folded or normalization-aliased by this layer.
+Duplicate keys, alternative encodings, unknown fields/versions and malformed input
+fail closed. These checks do not authenticate actor identity or URI contents.
+
+Every verifier result labels trust_domain=unconfigured or synthetic_test and explicit
+verification_status. No production-trusted domain exists. Positive test evidence
+must remain visibly synthetic. The trusted fixture adapter uses standard HMAC-SHA256
+and compare_digest on exact canonical bytes, independent fixture identities/grants
+and a fixture ID inventory. No fixture material enters the installed package.
+
+Exact UTC boundaries remain issued_at <= verification_at < expires_at and inclusive
+revocation freshness <=300s (or a narrower explicit policy). Future/effective/check
+and issuer/ID/reference conflicts fail closed. Changing only the injected assessment
+instant changes assessment identity without changing signed authorization identity.
+Repeated read-only assessment is not token consumption, and an ID inventory assertion
+is not a durable ledger. A future authority owns freshness, grants and revocation.
+
+All added records contain bounded reference/aggregate evidence, not financial rows.
+V1 is tightened before initial ADR acceptance; no persisted real authorization or
+financial schema needs migration. New package-source hashes require fresh plans.
+Coherent manually fabricated records remain claims, not authenticated producers.
+This boundary is not a sandbox against privileged in-process code or filesystem races.
+Future execution must obtain fresh authority/readiness and recheck trust/revocation
+before staging/finalization. Current require_real_staging remains byte-identical.
+
+Accepted after the final independent Linux suite passed 729 tests, zero skips, nine
+pinned-Spark toJSON warnings in 2282.62s; focused209 tests, formatting/lint, strict
+mypy102files, dependency/build/clean-wheel/security gates passed. Acceptance covers
+only the read-only assessment contract and existing unconditional denial, never
+real authority, publication, registry activation, organizational assignments or
+Milestone 15. Current production trust remains unavailable. Real signing/key lifecycle,
+actor ownership, revocation infrastructure and execution need separate approval.
