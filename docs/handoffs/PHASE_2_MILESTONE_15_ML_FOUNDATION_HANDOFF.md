@@ -1,10 +1,10 @@
-# LABGDD V2 â€“ Milestone 15 ML Foundation Handoff
+# LABGDD V2 - Milestone 15 ML Foundation Handoff
 
 Date: 2026-11-29. VERIFIED denotes executed or inspected evidence; REPORTED denotes inherited evidence.
 
 ## 1. Executive Summary
 
-**Phase:** Phase 2, Milestone 15. **Status:** Partial: implementation and all validation complete; authorized Git delivery pending.
+**Phase:** Phase 2, Milestone 15. **Status:** Completed: implementation, all required validation, and normal implementation commit/push delivered. Architecture acceptance remains pending.
 
 Implemented a versioned individual-stock volatility ML foundation: causal feature/forward-target candidates, explicit point-in-time availability, chronological purging/embargo, deterministic synthetic-only baselines, training-only regime thresholds, and aligned offline evaluation. Native Spark projects explicitly approved Expected-Series Gold into read-only candidates. The real pilot supplies retrospective contract evidence, not training evidence: historical availability is unknown and all real financial feature vectors remain null. ADR 021 remains **Proposed**. No real forecasting performance, authoritative ML publication, or subsequent milestone is claimed.
 
@@ -12,15 +12,17 @@ Implemented a versioned individual-stock volatility ML foundation: causal featur
 
 Canonical repository: `C:\Users\Deus\Documents\LABGDD`; branch `main`. Starting clean HEAD: `b4e462dbbd48a1e7275ac46b6dfcfd930ff03b6b`. Origin: `https://github.com/1211882/LABGDD.git`. Initial fetch verified normal fast-forward ancestry. No pre-existing unrelated changes.
 
-Commit, push, final HEAD, remote verification and final cleanliness remain pending the complete gates. No tags, history rewriting, rebase, reset or force-push. Historical `LABGDD_NEW` was not modified. An enclosing documentation commit cannot contain its own SHA; the final response records that identity separately.
+Implementation commit/current implementation HEAD: `da6a95b5229abb70b349b8d32139b5e81b1975ee`, message `feat(ml): establish volatility forecasting foundation`. Normal push succeeded (`b4e462db..da6a95b5 main -> main`); `git ls-remote origin refs/heads/main` and local `origin/main` both independently matched the full implementation SHA. Working tree was clean after that push. A fresh pre-commit fetch found origin/main equal to the starting baseline, with normal fast-forward ancestry. Ten intended files only; no unrelated changes.
+
+A separately validated documentation-only follow-up records final evidence. Its enclosing commit cannot contain its own SHA; final response records that commit, push verification and final cleanliness. No tags, history rewriting, rebase, reset or force-push. Historical `LABGDD_NEW` was not modified.
 
 ## 3. Initial State and Dependencies
 
-Read `AGENTS.md`, accepted ADRs 014â€“020, relevant Phase 0/1/2 and Milestone 13/14 handoffs, architecture/data/measurement/calendar contracts, project context and forward plan. Existing approved Expected-Series Gold v2 already provides individual adjacent-close returns and independent research expectations. Reused `processing.approved_sector.project_approved_expected_gold` as the verified file boundary; no Sector measurements are features.
+Read `AGENTS.md`, accepted ADRs 014-020, relevant Phase 0/1/2 and Milestone 13/14 handoffs, architecture/data/measurement/calendar contracts, project context and forward plan. Existing approved Expected-Series Gold v2 already provides individual adjacent-close returns and independent research expectations. Reused `processing.approved_sector.project_approved_expected_gold` as the verified file boundary; no Sector measurements are features.
 
 VERIFIED local Python 3.11.9 and dedicated Linux Python 3.11.18, Spark 4.3.0, PyArrow 21.0.0, exchange_calendars 4.11.2 environment. No dependency/lock/package-version/production-image changes. Baselines use standard-library QR.
 
-Inherited CI runs [46293433440](https://github.com/1211882/LABGDD/actions/runs/46293433440) and [46293656569](https://github.com/1211882/LABGDD/actions/runs/46293656569) were initially in progress; subsequent GitHub API verification found both completed successfully on Ubuntu and Windows. New-commit CI is separate evidence.
+Inherited CI runs [46293433440](https://github.com/1211882/LABGDD/actions/runs/46293433440) and [46293656569](https://github.com/1211882/LABGDD/actions/runs/46293656569) were initially in progress; subsequent GitHub API verification found both completed successfully on Ubuntu and Windows. Implementation CI [46300798029](https://github.com/1211882/LABGDD/actions/runs/46300798029), exact SHA `da6a95b5229abb70b349b8d32139b5e81b1975ee`: VERIFIED Ubuntu and Windows both **in progress**, no conclusion at the 2026-11-29 19:25 UTC query. This is not a CI success claim. The complete independent Linux suite passed; Windows is not awaited, as instructed. Final-response CI observations may be newer than this committed snapshot.
 
 ## 4. Implementation Details
 
@@ -32,15 +34,15 @@ Inherited CI runs [46293433440](https://github.com/1211882/LABGDD/actions/runs/4
 
 ## 5. Architecture and Data Flow
 
-Explicit approved Gold identity â†’ verified independent expectations/returns â†’ session-local native feature/target grid â†’ PIT eligibility/nulls â†’ read-only, unpublished candidates. Synthetic counterpart â†’ explicit split/exclusion inventory â†’ training-only fit â†’ validation/holdout forecasts â†’ aligned synthetic evaluation.
+Explicit approved Gold identity -> verified independent expectations/returns -> session-local native feature/target grid -> PIT eligibility/nulls -> read-only, unpublished candidates. Synthetic counterpart -> explicit split/exclusion inventory -> training-only fit -> validation/holdout forecasts -> aligned synthetic evaluation.
 
 Input authority and source evidence classification remain separate. Arbitrary caller-built frames cannot acquire approved authority: public scalar/frame builders are synthetic-only; the real adapter owns registry/file validation. Existing byte-verified detached projection and 256 MiB snapshot bound are inherited. Candidate checkpoints are private Spark resources released when Spark stops; there is no durable ML writer, publication resolver or large-scale training claim. Future execution must revalidate authority.
 
 ## 6. Scientific and Mathematical Contracts
 
-Measurement specification **2.0.0 is unchanged**. Origins are completed scheduled one-minute bar closes. For H âˆˆ {5,15,30,60}, forward target is `sqrt(sum(r_uÂ²))` over endpoints `t+1min,â€¦,t+Hmin`, interval `(t,t+H]`, requiring H+1 adjacent same-session closes including C_t. `target_start` denotes the first included return endpoint. No demeaning, annualization, percent conversion, filling or overnight linkage.
+Measurement specification **2.0.0 is unchanged**. Origins are completed scheduled one-minute bar closes. For H in {5,15,30,60}, forward target is `sqrt(sum(r_u^2))` over endpoints `t+1min,...,t+Hmin`, interval `(t,t+H]`, requiring H+1 adjacent same-session closes including C_t. `target_start` denotes the first included return endpoint. No demeaning, annualization, percent conversion, filling or overnight linkage.
 
-The twelve features are latest completed return, trailing RV and RVÂ² at four horizons, trailing-five mean/sample standard deviation, and session fraction. Complete features require sixty adjacent valid returns/61 closes; earliest origin is open+61 minutes. Trailing RV has a new ML identifier; it does not relabel approved Gold rolling sample SD or fixed-window anchors. Independent parity tolerance is absolute 1e-12/relative 1e-10; keys/nulls/counts must agree exactly.
+The twelve features are latest completed return, trailing RV and RV^2 at four horizons, trailing-five mean/sample standard deviation, and session fraction. Complete features require sixty adjacent valid returns/61 closes; earliest origin is open+61 minutes. Trailing RV has a new ML identifier; it does not relabel approved Gold rolling sample SD or fixed-window anchors. Independent parity tolerance is absolute 1e-12/relative 1e-10; keys/nulls/counts must agree exactly.
 
 All financial features are null when history, expectation or PIT availability is invalid. Partial availability cannot certify a feature timestamp. Complete future financial labels may exist with unknown label availability; they cannot enter fitting/evaluation until independently known by the partition cutoff. Nominal ineligible windows may extend outside sessions; calculations never borrow another session's observations.
 
@@ -96,13 +98,13 @@ Complete final Linux command `python -m pytest -q -p no:cacheprovider` in dedica
 
 Preliminary dedicated Linux command `python -m pytest tests/integration/test_ml_volatility.py -x -q -s -p no:cacheprovider`: 9 passed in 81.42s, zero skips. This predates final type/session guards, autumn-DST and partial-availability extensions; the successful 791-test final-source run supersedes it. Final native coverage includes winter/summer sessions, spring/autumn DST, early close, all four horizons, missing/late/unknown/partial availability, partition replay, input schema/null/type/identity contradictions and exact approved real projection. Intermediate units passed 41/43/49 cases as coverage expanded. Four implementation mypy errors involving tuple unpacking and fourteen test annotation/narrowing errors were corrected; Ruff import/zip-strictness findings were corrected without weakening checks. No test disabled or failure suppressed.
 
-Exact working/index/snapshot/wheel ML-source bytes match. Wheel excludes tests/data/models/secrets; SHA-256 `a275b95add2ff8d4750325591438404a05f674391922117b92ca45bc1c9fbbbd`. Successful INFO stderr was rendered by PowerShell as NativeCommandError; exit zero and final smoke success were verified.
+Exact working/index/snapshot/wheel ML-source bytes match. Wheel excludes tests/data/models/secrets; SHA-256 `a275b95add2ff8d4750325591438404a05f674391922117b92ca45bc1c9fbbbd`. Successful INFO stderr was rendered by PowerShell as NativeCommandError; exit zero and final smoke success were verified. A documentation-only follow-up check initially failed on Windows default cp1252 decoding; the handoff encoding was repaired and explicit UTF-8 decoding/checks rerun. Tested implementation bytes were unchanged.
 
 ## 10. Quantitative Results
 
-Final full-suite real read-only projection VERIFIED: **46,800** candidates (30Ã—390Ã—4), **3,960** mathematically complete history rows, **zero** PIT-eligible feature vectors, **5,117** eligible future financial targets. Availability remains unknown; no real training/evaluation. REPORTED inherited observations: AAPL/MSFT/NVDA 390 each, JPM 371, XOM 320; 89 requested missing minutes and 25 unrequested symbols are distinct. Nothing is filled.
+Final full-suite real read-only projection VERIFIED: **46,800** candidates (30*390*4), **3,960** mathematically complete history rows, **zero** PIT-eligible feature vectors, **5,117** eligible future financial targets. Availability remains unknown; no real training/evaluation. REPORTED inherited observations: AAPL/MSFT/NVDA 390 each, JPM 371, XOM 320; 89 requested missing minutes and 25 unrequested symbols are distinct. Nothing is filled.
 
-An executed synthetic-only command imported `tests.unit.test_ml_volatility.fixture/definition` and called splitâ†’fitâ†’forecastâ†’evaluate for each model/horizon. Six fixture sessions produce 3,120 rows: 1,040 training, 520 validation, 520 test, 1,040 explicitly excluded. For H=5/15/30/60 respectively: 130/110/80/20 fit rows, 65/55/40/10 eligible holdout forecasts, 5/15/30/60 missing targets, 65/75/90/120 unavailable forecasts, zero unavailable labels. Missingness categories overlap.
+An executed synthetic-only command imported `tests.unit.test_ml_volatility.fixture/definition` and called split->fit->forecast->evaluate for each model/horizon. Six fixture sessions produce 3,120 rows: 1,040 training, 520 validation, 520 test, 1,040 explicitly excluded. For H=5/15/30/60 respectively: 130/110/80/20 fit rows, 65/55/40/10 eligible holdout forecasts, 5/15/30/60 missing targets, 65/75/90/120 unavailable forecasts, zero unavailable labels. Missingness categories overlap.
 
 Rounded **synthetic-only** MAE/RMSE:
 
@@ -129,7 +131,7 @@ Gold registry raw SHA-256 `2f9aaf217ead86fea588dc6fb25f4faa9e4ceb8ed832545218ecf
 
 One-session pilot cannot support independent training/selection/holdout evaluation. Historical availability/revisions, provider correction finality, consolidated coverage, listing/entity/sector membership remain unverified. IEX is venue-specific; absent bars do not prove exchange-wide absence. Real fitting remains prohibited even if additional files appear.
 
-No volume adapter, conventional daily HAR, classification metrics, advanced ML, hyperparameter selection, experiment ledger, model registry, binary persistence or authoritative ML publication. Engineering minimums do not establish scientific adequacy. Local/shared-filesystem checkpoint trust and snapshot bounds remain. All required local/Linux validation passed; Git delivery is pending. No architecture acceptance or publication approval is inferred.
+No volume adapter, conventional daily HAR, classification metrics, advanced ML, hyperparameter selection, experiment ledger, model registry, binary persistence or authoritative ML publication. Engineering minimums do not establish scientific adequacy. Local/shared-filesystem checkpoint trust and snapshot bounds remain. All required local/Linux validation passed and implementation Git delivery is verified. New GitHub CI remains pending at the recorded query. No architecture acceptance or publication approval is inferred.
 
 ## 14. Current Project State
 
@@ -137,7 +139,7 @@ Versioned ML foundation implemented and verified by the complete 791-test offlin
 
 ## 15. Recommended Next Step
 
-After authorized Git delivery, independently review ADR 021 and the causal sampling/split methodology. Acceptance requires review of leakage guards, availability semantics, target alignment and scientific evaluation design. Multi-session acquisition and reliable historical availability need separate scope/authorization. Do not acquire data or start another milestone automatically.
+Independently review ADR 021 and the causal sampling/split methodology. Acceptance requires review of leakage guards, availability semantics, target alignment and scientific evaluation design. Multi-session acquisition and reliable historical availability need separate scope/authorization. Do not acquire data or start another milestone automatically.
 
 ## 16. Decisions Requiring Approval
 
@@ -145,12 +147,12 @@ ADR 021 acceptance; independent availability/revision evidence; additional acqui
 
 ## 17. Next-Agent Continuation Instructions
 
-Work only in canonical `LABGDD/main`; verify actual HEAD/origin and the final delivery status in this report. Starting baseline is `b4e462dbbd48a1e7275ac46b6dfcfd930ff03b6b`. Read `AGENTS.md`, ADRs 014â€“020, Proposed ADR 021, this handoff and the measurement/source-authority contracts. Never modify `LABGDD_NEW`.
+Work only in canonical `LABGDD/main`; verify actual HEAD/origin and the final delivery status in this report. Starting baseline is `b4e462dbbd48a1e7275ac46b6dfcfd930ff03b6b`. Read `AGENTS.md`, ADRs 014-020, Proposed ADR 021, this handoff and the measurement/source-authority contracts. Never modify `LABGDD_NEW`.
 
-Use exact approved source identities; never newest-directory discovery or arbitrary approved-labeled frames. Preserve feature endpointsâ‰¤origin, target endpoints>origin, full expected minute grids, session partitions, complete sixty-return history and complete H-return labels, explicit availability, purging/embargo and training-only preprocessing. Do not fill gaps, infer availability from event time, substitute sample SD for RV, fit heldout data or train on the real pilot.
+Use exact approved source identities; never newest-directory discovery or arbitrary approved-labeled frames. Preserve feature endpoints<=origin, target endpoints>origin, full expected minute grids, session partitions, complete sixty-return history and complete H-return labels, explicit availability, purging/embargo and training-only preprocessing. Do not fill gaps, infer availability from event time, substitute sample SD for RV, fit heldout data or train on the real pilot.
 
 Rerun the listed checks when changes warrant them. Linux Spark runs offline with frozen data read-only; absent optional real evidence may skip, present-invalid evidence must fail. Preserve financial, authority, staging and registry contracts. No automatic acquisition/publication/deployment, advanced ML, streaming, dashboard or next milestone.
 
-**Review status:** NEEDS ATTENTION
+**Review status:** READY FOR REVIEW
 
 **Next phase:** NOT STARTED
