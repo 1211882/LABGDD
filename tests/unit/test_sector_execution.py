@@ -22,6 +22,9 @@ from tests.unit.test_sector_policy import correction, history, report
 
 def fixture(use: str = "diagnostic_research") -> Any:
     r = report()
+    d = r.evidence()
+    d["processing_source_sha256"] = _source_sha256()
+    r = replace(r, evidence_json=json.dumps(d, sort_keys=True))
     p = PublicationPolicy(use)
     source = PublicationSourceIdentity(r.dataset_version, UUID(r.run_id), r.manifest_sha256)
     request = execution.SectorExecutionRequest(

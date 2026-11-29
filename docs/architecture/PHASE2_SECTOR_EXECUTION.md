@@ -1,6 +1,6 @@
-# Milestone 13: Proposed Sector execution safeguards
+# Milestone 13: Sector execution safeguards
 
-See Proposed ADR 019. Accepted ADRs 014-018 and frozen artifacts remain unchanged.
+See Accepted ADR 019. Accepted ADRs 014-018 and frozen artifacts remain unchanged.
 
 `processing.sector_execution.SectorExecutionRequest` selects exact source identity,
 Gold/Silver registries, research, policy/hash and supporting evidence. Call
@@ -38,3 +38,20 @@ output targets, reference-byte/actor verification, fresh authority before stagin
 finalization, immutable physical/readback checks, independent inspection and external
 approval. The current plan is evidence, not a durable execution capability. Do not
 create real candidates or Sector registry entries based on it.
+
+
+Independent review hardens record consistency without changing the real guard:
+requests reject mutable evidence/claim containers; supporting record hashes must
+match serialized references; preflight plans must agree with their readiness and
+assessment for source/lineage, policy, research/code/configuration, coverage,
+authorization requirements, blockers and warnings. Reference presence/digest must
+match exactly the missing or unverified state. These are coherence checks, not
+producer/actor authentication. The file-owning public API remains the trusted fresh
+producer; manual coherent records are never execution capabilities.
+
+Calendar provenance is transitively bound in the complete readiness hash and freshly
+verified against regenerated XNYS by approved projection. Plan replay compares exact
+canonical records across Spark partition orders. Changed research bytes, resealed
+contradictory calendars and source replacement after plan creation fail before any
+staging. The final recheck is point-in-time, not a transaction against privileged
+filesystem changes; separately reviewed future execution must revalidate again.

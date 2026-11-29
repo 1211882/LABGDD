@@ -1,9 +1,10 @@
 """Read-only execution planning. Real staging is deliberately unavailable."""
 
 import hashlib
+import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal, NoReturn
+from typing import TYPE_CHECKING, Any, Literal, NoReturn
 from uuid import UUID
 
 from labgdd.adapters.bronze import sha256
@@ -81,6 +82,14 @@ class SectorExecutionRequest:
             or type(self.policy) is not PublicationPolicy
             or self.policy_sha256 != self.policy.fingerprint
             or self.eligibility_policy not in ELIGIBILITY_POLICIES
+            or type(self.historical_evidence) is not tuple
+            or any(type(e) is not HistoricalApplicabilityEvidence for e in self.historical_evidence)
+            or (
+                self.correction_evidence is not None
+                and type(self.correction_evidence) is not SnapshotCorrectionEvidence
+            )
+            or type(self.requested_claims) is not tuple
+            or any(type(claim) is not str for claim in self.requested_claims)
             or any(
                 not isinstance(p, Path)
                 for p in (self.gold_registry, self.silver_registry, self.research_reference)
@@ -174,13 +183,24 @@ class SectorExecutionPlan:
             )
         ):
             raise ValueError("sector execution: invalid or executable plan is unsupported")
-        import json
-
         if any(
             _canonical(json.loads(value)) != value
             for value in (self.expected_coverage_json, self.supporting_evidence_json)
         ):
             raise ValueError("sector execution: noncanonical expected coverage")
+        refs = json.loads(self.supporting_evidence_json)
+        if (
+            not isinstance(refs, dict)
+            or set(refs) != {"historical", "correction"}
+            or not isinstance(refs["historical"], list)
+            or any(not isinstance(record, dict) for record in refs["historical"])
+            or tuple(sorted(_digest(record) for record in refs["historical"]))
+            != self.historical_evidence_sha256
+            or (refs["correction"] is not None and not isinstance(refs["correction"], dict))
+            or (_digest(refs["correction"]) if refs["correction"] is not None else None)
+            != self.correction_evidence_sha256
+        ):
+            raise ValueError("sector execution: supporting references contradict fingerprints")
 
     def canonical_json(self) -> str:
         return _canonical(asdict(self))
@@ -238,13 +258,88 @@ class SectorExecutionPreflight:
 
     def __post_init__(self) -> None:
         if (
-            self.executable is not False
+            type(self.plan) is not SectorExecutionPlan
+            or type(self.readiness) is not SectorReadinessReport
+            or type(self.assessment) is not PolicyAssessment
+            or self.executable is not False
             or self.staging_eligible is not False
             or UNAVAILABLE not in self.authorization_blockers
             or self.plan.readiness_report_sha256 != _digest(asdict(self.readiness))
             or self.plan.policy_assessment_sha256 != _digest(asdict(self.assessment))
         ):
             raise ValueError("sector execution: contradictory preflight or execution permission")
+        expected_authorization = (
+            "execution_authorization_missing"
+            if self.authorization_reference_sha256 is None
+            else "execution_authorization_unverified",
+            UNAVAILABLE,
+        )
+        if self.authorization_blockers != expected_authorization or (
+            self.authorization_reference_sha256 is not None
+            and not _sha(self.authorization_reference_sha256)
+        ):
+            raise ValueError("sector execution: authorization reference state contradicts digest")
+        _validate_preflight_binding(self)
+
+
+def _coverage_json(evidence: dict[str, Any]) -> str:
+    return _canonical(
+        {
+            key: evidence[key]
+            for key in (
+                "scope",
+                "coverage",
+                "session_bounds",
+                "expected_slots",
+                "observed_slots",
+                "outside_acquisition_slots",
+                "requested_missing_slots",
+            )
+        }
+    )
+
+
+def _validate_preflight_binding(result: SectorExecutionPreflight) -> None:
+    """Reject contradictory records; this does not authenticate manually built claims."""
+    p, r, a = result.plan, result.readiness, result.assessment
+    d = r.evidence()
+    m = d["input_metadata"]
+    source = PublicationSourceIdentity(r.dataset_version, UUID(r.run_id), r.manifest_sha256)
+    policy = PublicationPolicy(p.intended_use, designated_owner=p.designated_owner)
+    expected: dict[str, object] = {
+        "source": source,
+        "upstream_silver": PublicationSourceIdentity(
+            m["silver_dataset_version"], UUID(m["silver_run_id"]), m["silver_manifest_sha256"]
+        ),
+        "policy_id": a.policy_id,
+        "policy_sha256": a.policy_sha256,
+        "intended_use": a.intended_use,
+        "readiness_report_sha256": a.readiness_report_sha256,
+        "research_universe_version": m["research_universe_version"],
+        "research_reference_sha256": m["research_reference_sha256"],
+        "expected_plan_sha256": m["approved_expected_plan_sha256"],
+        "input_processing_source_sha256": m["processing_source_sha256"],
+        "input_configuration_sha256": m["configuration_sha256"],
+        "execution_source_sha256": d["processing_source_sha256"],
+        "eligibility_policy": d["eligibility_policy"],
+        "expected_coverage_json": _coverage_json(d),
+        "historical_evidence_sha256": a.historical_attestation_sha256,
+        "correction_evidence_sha256": a.correction_attestation_sha256,
+        "required_authorizations": a.missing_approval_requirements,
+        "scientific_blockers": tuple(
+            b for b in r.blockers if b != "blocked_unsupported_publication_policy"
+        ),
+        "blockers": (*a.blocking_reasons, UNAVAILABLE),
+        "warnings": a.evidence_limitations,
+    }
+    if (
+        any(getattr(p, field) != value for field, value in expected.items())
+        or policy.fingerprint != p.policy_sha256
+        or p.execution_source_sha256 != a.evaluation_source_sha256
+        or (a.input_dataset, a.input_run, a.input_manifest_sha256)
+        != (source.dataset_version, str(source.run_id), source.manifest_sha256)
+    ):
+        raise ValueError("sector execution: plan contradicts readiness or policy assessment")
 
 
 def _build_plan(
@@ -277,20 +372,7 @@ def _build_plan(
         gold_registry_sha256=gold_registry_sha256,
         silver_registry_sha256=silver_registry_sha256,
         eligibility_policy=request.eligibility_policy,
-        expected_coverage_json=_canonical(
-            {
-                k: d[k]
-                for k in (
-                    "scope",
-                    "coverage",
-                    "session_bounds",
-                    "expected_slots",
-                    "observed_slots",
-                    "outside_acquisition_slots",
-                    "requested_missing_slots",
-                )
-            }
-        ),
+        expected_coverage_json=_coverage_json(d),
         supporting_evidence_json=_canonical(
             {
                 "historical": sorted(

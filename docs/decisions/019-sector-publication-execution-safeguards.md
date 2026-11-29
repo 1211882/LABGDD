@@ -1,10 +1,10 @@
 # ADR 019: Sector publication execution safeguards
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-23
 - Depends on: accepted ADRs 014-018
 
-## Proposal
+## Decision
 
 Add `processing.sector_execution`: explicit typed requests, deterministic denied
 execution plans, unverified authorization references and a read-only file-owning
@@ -104,5 +104,47 @@ standards, permitted IEX snapshot claims, real output-target allocation, future 
 and Sector registry activation require separate approval. IEX is venue-specific;
 requested gaps do not establish exchange-wide absence. Historical classification and
 provider correction finality remain unproven. Capture order does not prove finality.
-Keep ADR 019 Proposed. No real candidate/publication, market request, registry
-activation, calibration, emergence or next milestone is authorized here.
+ADR 019 acceptance grants no execution permission. No real candidate/publication,
+market request, registry activation, calibration, emergence or next milestone is
+authorized here.
+
+## Independent review: 2026-11-29
+
+The real-staging guard remains unconditionally denying and unchanged. The public preflight owns
+source verification and creates fresh readiness; it accepts neither cached reports nor
+financial frames. Constructor coherence is not proof that a caller-built record came from that
+producer. No current reference metadata can become authenticated execution authority.
+
+Reproduced review gaps affected evidence integrity, not staging permission: frozen requests
+accepted mutable evidence/claim lists; plan/preflight records could disagree about source,
+Silver lineage, policy, research/code/configuration, coverage, evidence references, approvals,
+blockers or warnings; reference status could contradict its optional digest. Twenty adversarial
+cases reproduced those gaps before correction. Requests now require immutable tuples of
+recognized records/strings. Canonical supporting records must reproduce their recorded hashes.
+Preflight records bind copied plan fields back to readiness/assessment, including the selected
+policy fingerprint and executing-source identity. Missing references and unverified references
+have distinct exact blocker/digest states. No truth or actor verification is inferred from
+passing these structural checks.
+
+Calendar provider/name/version/timezone/tzdata/schedule provenance is bound through the
+complete readiness fingerprint and independently checked by approved projection against
+regenerated XNYS evidence. It need not be redundantly copied into a second calendar authority.
+Changing those claims changes the appropriate report/assessment/ plan hashes; actual
+file-owning preflight rejects contradictory calendar evidence. No new generation time or
+prospective output identity is introduced.
+
+Operational trust remains approved code, registry/reference ownership and isolated local Spark
+storage. Source/artifact checks, byte-verified detached checkpoints and final re-resolution
+detect changes during preflight. A plan may become stale immediately after return; there is no
+global transaction or protection against a privileged concurrent filesystem owner. Future
+execution must repeat exact authority, source, evidence and revocation checks immediately
+before staging/finalization. No current plan or matching unverified reference is a durable
+capability.
+
+Accepted after independent review on 2026-11-29: full native Linux suite passed 595 tests, zero
+skips, with nine pinned Spark toJSON warnings in 1837.79s; focused, static, build, clean-wheel
+and security gates passed. Acceptance covers the current deterministic assessment/planning and
+permanently denied staging boundary only. It grants no real execution authorization,
+publication approval, registry activation, authenticated ownership or acceptance of analytical
+claims. Actual authorization verification/revocation, actors, evidence standards and real
+targets remain separate future decisions. Do not begin Milestone 14.
