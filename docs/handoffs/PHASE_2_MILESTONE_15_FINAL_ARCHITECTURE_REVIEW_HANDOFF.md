@@ -4,17 +4,17 @@ Date: 2026-11-29. VERIFIED means inspected/executed; REPORTED means inherited ev
 
 ## 1. Executive Summary
 
-Phase 2 Milestone 15 independent architecture review. Status: Partial: review, corrections and all validation completed; authorized Git delivery pending. Reviewed target/feature arithmetic, point-in-time availability, chronological splitting, baselines, evaluation, Spark and approved-input boundaries. Ten initial adversarial cases reproduced five validation-defect groups; two further numerical probes reproduced overflow/underflow in error evaluation. These defects concern caller-built contract coherence and numerical evaluation, not evidence of real-pilot training or altered published financial results. Bounded fixes preserve financial measurement 2.0.0 and all immutable financial evidence. ADR 021 is Accepted for the bounded foundation; acceptance validates no real forecasting accuracy or execution permission. No real training, acquisition, ML publication or Milestone 16.
+Phase 2 Milestone 15 independent architecture review. Status: Completed: review, corrections, final validation and authorized normal commit/push delivered. Reviewed target/feature arithmetic, point-in-time availability, chronological splitting, baselines, evaluation, Spark and approved-input boundaries. Ten initial adversarial cases reproduced five validation-defect groups; two further numerical probes reproduced overflow/underflow in error evaluation. These defects concern caller-built contract coherence and numerical evaluation, not evidence of real-pilot training or altered published financial results. Bounded fixes preserve financial measurement 2.0.0 and all immutable financial evidence. ADR 021 is Accepted for the bounded foundation; acceptance validates no real forecasting accuracy or execution permission. No real training, acquisition, ML publication or Milestone 16.
 
 ## 2. Repository and Git State
 
-Canonical `C:\Users\Deus\Documents\LABGDD`, branch `main`, initially clean at `ce62b6508b557762f3920bbfe8982d887470f43d`. Origin fetch URL `https://github.com/1211882/LABGDD.git`; initial fetch confirmed origin/main equals HEAD. No pre-existing unrelated changes. Final commit/push/clean status pending final gates. No tags, force-push, reset, rebase or historical rewrite. Historical `LABGDD_NEW` untouched. An enclosing handoff commit cannot contain its own SHA; final response will record it.
+Canonical `C:\Users\Deus\Documents\LABGDD`, branch `main`, initially clean at `ce62b6508b557762f3920bbfe8982d887470f43d`. Origin fetch URL `https://github.com/1211882/LABGDD.git`; initial fetch confirmed origin/main equals HEAD. No pre-existing unrelated changes. Review/source commit `8adecf2fcd4079a344c2eb80de7b6ece53795149`, message `fix(ml): validate volatility forecasting and leakage contracts`, committed the exact seven reviewed files. Fresh fetch verified normal ancestry; push succeeded `ce62b650..8adecf2f main -> main`. Local HEAD, origin/main and independent `git ls-remote origin refs/heads/main` matched the full source SHA; working tree was clean. A separately validated documentation-only follow-up records these outcomes. Its enclosing commit/push identity and final clean state are recorded in the final response because it cannot contain its own SHA. No tags, force-push, reset, rebase or historical rewrite. Historical `LABGDD_NEW` untouched. An enclosing handoff commit cannot contain its own SHA; final response will record it.
 
 ## 3. Initial State and Dependencies
 
 Read AGENTS.md, ADRs 014-020 and Proposed ADR 021, previous Milestone 15 handoff and ML architecture, financial/data/calendar/authority/projection contracts and available context/forward plan. Inherited implementation had 791 reported passing Linux tests. This review independently added new failing adversaries rather than relying on that count.
 
-GitHub implementation run 46300798029 independently VERIFIED completed/success on Ubuntu and Windows. Documentation run 46301008574 initially had Ubuntu success and Windows in progress; a fresh API query at 19:57 UTC VERIFIED both completed/success. Neither inherited run has a blocking failure. Windows was not awaited.
+GitHub implementation run 46300798029 independently VERIFIED completed/success on Ubuntu and Windows. Documentation run 46301008574 initially had Ubuntu success and Windows in progress; a fresh API query at 19:57 UTC VERIFIED both completed/success. Neither inherited run has a blocking failure. Windows was not awaited. New review CI [46309192845](https://github.com/1211882/LABGDD/actions/runs/46309192845) binds exact SHA `8adecf2fcd4079a344c2eb80de7b6ece53795149`; at the 2026-11-29 20:55 UTC API query Ubuntu and Windows were both in progress with no conclusion. This is not a CI success claim. Final-response observations may be newer than this committed snapshot.
 
 Use existing Python 3.11.9 local environment and dedicated Linux Python 3.11.18/Spark 4.3.0/PyArrow 21.0.0/calendar 4.11.2 image. No dependencies, locks, package version, production image or infrastructure added.
 
@@ -96,7 +96,7 @@ No financial credential values read or exposed; no financial API calls, acquisit
 
 ## 13. Problems and Limitations
 
-All six reproduced defect groups are corrected and verified by the final 845-test Linux suite and focused/static/package/security checks. No known blocking correctness issue remains within this bounded foundation. One-session pilot cannot supply independently valid training/selection/holdout evidence. Mathematical history, historical availability, supervised eligibility, engineering dataset sufficiency and scientific experiment validity are separate levels.
+All six reproduced defect groups are corrected and verified by the final 845-test Linux suite and focused/static/package/security checks. No known blocking correctness issue remains within this bounded foundation; new GitHub CI is pending at the recorded query. One-session pilot cannot supply independently valid training/selection/holdout evidence. Mathematical history, historical availability, supervised eligibility, engineering dataset sufficiency and scientific experiment validity are separate levels.
 
 Two training sessions and twenty fit rows are engineering guards, not statistical adequacy. Future approved acquisition needs preregistered multi-session train/validation/untouched holdout periods, justified calendar/regime coverage and prospective stability/power assessment; no universal sufficient session count is invented. Require independent original/revision identity, capture/availability and cutoff/correction attestations. IEX is venue-specific, historical membership unverified and provider finality unproven. No real model comparison is warranted. At the exact bar-close origin, positive delivery latency for the latest return also blocks the full feature vector; more history alone cannot repair this. A future real experiment may need a separately reviewed, versioned decision-time/lag policy and corresponding target alignment. Never backdate availability or silently reinterpret the current clock.
 
@@ -106,7 +106,7 @@ Bounded ML corrections implemented and independently verified by the final compl
 
 ## 15. Recommended Next Step
 
-After authorized Git delivery, separately design an evidence/availability and preregistered scientific evaluation protocol. Any acquisition, new publication or next milestone needs fresh authorization. Do not execute it automatically.
+Separately design an evidence/availability and preregistered scientific evaluation protocol. Any acquisition, new publication or next milestone needs fresh authorization. Do not execute it automatically.
 
 ## 16. Decisions Requiring Approval
 
@@ -114,7 +114,7 @@ No decision blocks this bounded ADR acceptance. Real historical acquisition scop
 
 ## 17. Next-Agent Continuation Instructions
 
-Work exclusively in canonical LABGDD/main starting `ce62b6508b557762f3920bbfe8982d887470f43d` plus this review; verify final actual HEAD/remote/clean state. Never modify LABGDD_NEW. Read AGENTS.md, ADR021, this report, ML architecture and approved financial/authority contracts. Reuse exact Gold/Silver identities; never latest-directory discovery or arbitrary approved-labeled frames.
+Work exclusively in canonical LABGDD/main starting `ce62b6508b557762f3920bbfe8982d887470f43d` plus this review; verify final actual HEAD/remote/clean state. Delivered source/review commit is `8adecf2fcd4079a344c2eb80de7b6ece53795149`; the final response records its documentation follow-up. Check new CI conclusions before further changes; never infer pending success. Never modify LABGDD_NEW. Read AGENTS.md, ADR021, this report, ML architecture and approved financial/authority contracts. Reuse exact Gold/Silver identities; never latest-directory discovery or arbitrary approved-labeled frames.
 
 Preserve causal windows, full expected grids, per-session calculation, complete history/targets, explicit availability and all unavailable rows/reasons. No filling, event-time availability substitution, sample-SD/RV confusion, heldout fitting or real-pilot training. Local scalar commands explicitly set PYTHONPATH to canonical src; clean-wheel checks clear it and run outside the repository. Rerun listed gates when source changes; optional absent evidence may skip, present corruption must fail. No authenticated market requests, publication activation, complex ML, streaming, dashboards or Milestone 16.
 
