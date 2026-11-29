@@ -1,6 +1,6 @@
-# Milestone 15: Proposed individual volatility ML foundation
+# Milestone 15: Accepted individual volatility ML foundation
 
-See Proposed ADR021. No accepted ADR, authority registry or frozen dataset changes.
+See accepted ADR021. Prior accepted ADRs 014-020, authority registries and frozen datasets are unchanged.
 
 - `ml.volatility`: immutable MLLineage/MLSession/MLReturn/MLRow, deterministic IDs,
   `build_synthetic_dataset` independent mathematical/availability reference.
@@ -31,3 +31,35 @@ rank deficiency are explicit unavailable states. Classification metrics are futu
 
 No acquisition, feature store, model registry, binary artifact writer, service,
 Sector publication/authorization change, streaming, dashboard or next milestone.
+
+
+## Independent review boundaries
+
+`SplitResult` verifies copied partition/split/sufficiency state against its definition;
+`Partition.fingerprint` binds dataset, start and cutoff as well as exact ordered rows.
+`evaluate` rejects models fitted after the prediction partition starts, matching
+`forecast`. Forecast identities/horizons/endpoints/reasons, regime bounds and ML-row
+availability chronology fail closed. Coherent caller-built records remain claims,
+not file authority. Existing real fitting remains prohibited.
+
+At cutoff b, purge keeps target endpoints <=b. With embargo60 and next origin v>=b+60,
+its sixty-return feature window starts with endpoint v-59>=b+1. No training-label
+return is in that feature window; the known boundary close may be shared. This is
+specific to the accepted sixty-return/session-local features and H<=60. It proves
+neither independence of nearby financial samples nor universal embargo sufficiency.
+Same-session partition reuse blocks an eligible experiment regardless of embargo.
+
+Additional authorized historical sessions must support preregistered chronological
+train/validation/untouched holdout intervals and justified regime/calendar coverage.
+Independent original/revision availability attestations and frozen model-selection
+rules are prerequisites. Engineering minimums are not scientific adequacy. Review
+ADR021 separately from real accuracy, acquisition or publication approval.
+
+The exact bar-close origin requires r_t to be available at that instant. Positive
+delivery latency keeps the current complete feature vector ineligible. More history
+alone cannot fix this; future real experiments may require a separately versioned
+decision-time/lag policy. Never backdate availability or silently change target clocks.
+
+ADR021 accepted after final independent review: 845 offline Linux tests passed with
+zero skips in 1888.83s. Acceptance covers this bounded foundation and no real accuracy,
+training authorization, publication or next milestone. See the final review handoff.

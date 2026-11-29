@@ -1,6 +1,6 @@
 # ADR 021: Individual volatility ML foundation
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-29
 - Depends on: accepted financial/authority contracts and ADRs 014-020
 
@@ -141,4 +141,97 @@ session/five stocks, unverified historical classification, venue-specific IEX an
 unproven correction finality cannot support forecasting performance or sector claims.
 New historical acquisition, availability evidence, split/hyperparameter/holdout protocol,
 independent scientific review and ML dataset/model publication need separate approval.
-Keep ADR021 Proposed. Do not begin another milestone automatically.
+ADR021 acceptance is limited to this foundation. Do not begin another milestone automatically.
+
+
+## Independent review contract (2026-11-29)
+
+The review reproduced ten previously accepted malformed states before correction:
+evaluation of a model fitted after prediction origins; independently changed split
+sufficiency; float-horizon/invalid-identity/wrong-end/blank-reason forecasts;
+nonfinite/reversed/negative regime boundaries; and feature availability before the
+latest feature event. Evaluation now enforces the same fit-time boundary as prediction.
+Split records reconstruct their definition, identities, partition intervals and
+session sufficiency; partition fingerprints include dataset and temporal bounds.
+Forecast and regime constructors enforce supported types, identities, exact target
+endpoints, finite values and coherent reasons. ML rows validate session/symbol and
+availability chronology. These are structural integrity checks, not authenticated
+producer evidence or a sandbox against malicious in-process code.
+
+For a partition cutoff b, retained training labels end no later than b. Default
+embargo puts the next origin v at or after b+60min. Its sixty trailing return endpoints
+begin at v-59min >= b+1min, so they do not overlap retained training target returns.
+The first feature price can equal the historical boundary close C_b; sharing that
+already-known close is not future leakage. H<=60 and the exact one-minute/session-local
+contract make this reasoning applicable here. A shorter embargo can preserve causal
+ordering while increasing overlap/dependence; it does not establish an independent
+experiment. Any session shared across partitions blocks sufficiency. This default
+is not universal for future feature lengths, overnight inputs, correction policies
+or selection strategies. Reassess it when those contracts change.
+
+Independent checks use positive close paths to derive adjacent log returns and all
+twelve features, first eligible origin open+61min, last valid label at close-H,
+and the following ineligible label. Analytical regression fixtures independently
+verify the standardized intercept/coefficient transformation and forecasts at all H.
+Those deliberately constructed responses test the solver, not a market process.
+Native review varies both physical order and shuffle counts, changes future values
+without changing past features, and simulates implementation/registry replacement
+after materialization without altering frozen files. Missing or malformed selected
+source evidence fails; genuinely absent optional pilot evidence may skip only in tests.
+
+Dataset sufficiency has distinct levels: mathematical history completeness; known
+historical availability; eligible supervised rows with labels available by fit cutoff;
+engineering session/row minimums; and an independently designed scientific experiment.
+The current pilot reaches only retrospective contract validation. Before meaningful
+model comparison, obtain separately authorized multi-session evidence spanning
+preregistered training, validation and untouched holdout periods, with calendar/regime
+coverage justified by prospective stability/power analysis rather than an invented
+universal session count. Attest original observation/revision identity, capture and
+availability chronology, snapshot cutoffs and corrections independently. Freeze model
+selection, preprocessing, sample exclusions and one-use holdout governance before
+looking at holdout results. Twenty rows/two training sessions are never statistical
+approval. Existing retrospective Gold cannot retroactively prove these attestations.
+
+Acceptance covers the bounded individual ML foundation
+and synthetic validation only. It does not establish real predictive accuracy,
+authorize acquisition, accept historical availability claims, approve an ML publication,
+change Sector staging/authorization, or start Milestone 16.
+
+
+At an exact bar-close prediction origin, the latest completed return r_t is usable
+only if independently known available at that instant. Any positive delivery latency
+makes the current full feature vector ineligible; more historical sessions alone
+do not repair that. A future real experiment may need a separately reviewed,
+versioned delayed decision clock or strictly lagged feature policy, with corresponding
+target alignment. Do not backdate availability, drop the causal guard or reinterpret
+this accepted mathematical origin silently. Acceptance covers a strict reference contract while real execution remains blocked
+by this evidence/latency requirement.
+
+
+Numerical review also reproduced RMSE overflow for constant finite errors 1e155 and
+underflow to zero for errors 1e-200. Evaluation now scales errors by their maximum
+absolute value before averaging/squaring, then restores scale. This is algebraically
+identical MAE/RMSE, with exact zero handled separately; no financial epsilon, clipping,
+imputation or estimand change. All-horizon numerical regression cases protect both
+magnitudes. The earlier full test run was deliberately interrupted after discovering
+this defect; approval requires the complete suite against the corrected source.
+
+
+## Final acceptance evidence
+
+Accepted after independent review on 2026-11-29: final exact-source offline Linux
+suite passed 845 tests, zero skips, nine pinned PySpark toJSON warnings in 1888.83s.
+Final focused ML units passed 100 tests in 73.24s. The final full run includes all
+sixteen native ML tests; preliminary native review passed sixteen in 125.39s.
+Formatting/lint, strict mypy 110, dependencies, build, isolated clean wheel and security
+gates passed. The interrupted pre-numerical-fix run is superseded, never a pass.
+Executing source SHA256: 8b02fe43d847d92c43fa3e6ac9166421bb2e529b2f8550a972fbf3835caf58a0.
+The real pilot independently reproduced 46800 candidates, 3960 mathematical histories,
+5117 financial targets and zero PIT features. No real model fitting or accuracy claim.
+
+All twelve features are dimensionless: returns/mean are log returns, RV/sample SD
+are log-return volatility, RV^2 is summed squared log returns, and session fraction
+is a unitless time fraction. Trailing RV^2 is a sum, not divided by its horizon.
+Acceptance approves the bounded contracts, causal guards and synthetic baselines;
+it does not approve real data availability, statistical adequacy, a real ML dataset,
+forecasting performance, acquisition, deployment or Milestone 16.

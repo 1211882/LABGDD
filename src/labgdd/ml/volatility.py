@@ -187,6 +187,7 @@ class MLRow:
     target_version: str = TARGET_VERSION
 
     def __post_init__(self) -> None:
+        MLSession(self.symbol, self.session_id, self.session_open, self.session_close)
         if (
             type(self.lineage) is not MLLineage
             or type(self.horizon) is not int
@@ -224,6 +225,18 @@ class MLRow:
             or self.history_complete
             != (
                 self.origin >= self.session_open + 61 * MINUTE and self.missing_feature_returns == 0
+            )
+            or any(
+                reason is not None and (type(reason) is not str or not reason.strip())
+                for reason in (self.feature_reason, self.target_reason)
+            )
+            or (
+                self.feature_available_at is not None
+                and (
+                    not utc(self.feature_available_at)
+                    or not self.history_complete
+                    or self.feature_available_at < self.origin
+                )
             )
             or self.feature_eligible != (self.feature_reason is None)
             or self.target_eligible != (self.target_reason is None)

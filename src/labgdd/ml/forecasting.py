@@ -47,6 +47,7 @@ class Partition:
             or not utc(self.start)
             or not utc(self.cutoff)
             or self.start >= self.cutoff
+            or any(not _sha(v) for v in (self.dataset_id, self.split_id))
             or type(self.rows) is not tuple
             or len({r.sample_id for r in self.rows}) != len(self.rows)
             or any(
@@ -60,7 +61,16 @@ class Partition:
 
     @property
     def fingerprint(self) -> str:
-        return _digest((self.role, self.split_id, tuple(r.fingerprint for r in self.rows)))
+        return _digest(
+            (
+                self.role,
+                self.dataset_id,
+                self.split_id,
+                self.start,
+                self.cutoff,
+                tuple(r.fingerprint for r in self.rows),
+            )
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,6 +82,51 @@ class SplitResult:
     excluded: tuple[tuple[str, str], ...]
     sufficient: bool
     reason: str | None
+
+    def __post_init__(self) -> None:
+        parts = (self.train, self.validation, self.test)
+        d = self.definition
+        embargo = timedelta(minutes=d.embargo_minutes)
+        starts = (d.train_start, d.train_end + embargo, d.validation_end + embargo)
+        ends = (d.train_end, d.validation_end, d.test_end)
+        expected_id = _digest((d.contract_version, asdict(d), self.train.dataset_id))
+        row_ids = {r.sample_id for p in parts for r in p.rows}
+        if (
+            any(
+                p.role != role
+                or p.start != start
+                or p.cutoff != end
+                or p.dataset_id != self.train.dataset_id
+                or p.split_id != expected_id
+                for p, role, start, end in zip(
+                    parts, ("train", "validation", "test"), starts, ends, strict=True
+                )
+            )
+            or type(self.excluded) is not tuple
+            or any(
+                type(item) is not tuple
+                or len(item) != 2
+                or not _sha(item[0])
+                or item[1] not in {"outside_split_or_embargo", "purged_target_overlap"}
+                or item[0] in row_ids
+                for item in self.excluded
+            )
+            or len({item[0] for item in self.excluded}) != len(self.excluded)
+            or type(self.sufficient) is not bool
+            or self.sufficient != _independent_sessions(parts)
+            or self.reason != (None if self.sufficient else "insufficient_independent_sessions")
+        ):
+            raise ValueError("ml: contradictory split definition, identity or sufficiency")
+
+
+def _independent_sessions(parts: tuple[Partition, ...]) -> bool:
+    sessions = [{r.session_id for r in p.rows} for p in parts]
+    return (
+        len(sessions[0]) >= 2
+        and len(sessions[1]) >= 1
+        and len(sessions[2]) >= 1
+        and not any(sessions[i] & sessions[j] for i in range(3) for j in range(i + 1, 3))
+    )
 
 
 def chronological_split(rows: tuple[MLRow, ...], definition: SplitDefinition) -> SplitResult:
@@ -110,13 +165,7 @@ def chronological_split(rows: tuple[MLRow, ...], definition: SplitDefinition) ->
             ("train", "validation", "test"), starts, ends, groups, strict=True
         )
     )
-    session_sets = [{r.session_id for r in p.rows} for p in parts]
-    sufficient = (
-        len(session_sets[0]) >= 2
-        and len(session_sets[1]) >= 1
-        and len(session_sets[2]) >= 1
-        and not any(session_sets[i] & session_sets[j] for i in range(3) for j in range(i + 1, 3))
-    )
+    sufficient = _independent_sessions(parts)
     return SplitResult(
         definition,
         parts[0],
@@ -309,7 +358,13 @@ class Forecast:
 
     def __post_init__(self) -> None:
         if (
-            self.horizon not in HORIZONS
+            type(self.horizon) is not int
+            or self.horizon not in HORIZONS
+            or any(
+                not _sha(v) for v in (self.sample_id, self.dataset_id, self.split_id, self.model_id)
+            )
+            or not utc(self.target_end)
+            or self.target_end != self.origin + timedelta(minutes=self.horizon)
             or self.target_version != TARGET_VERSION
             or not utc(self.origin)
         ):
@@ -319,6 +374,8 @@ class Forecast:
             and (type(self.value) is not float or not isfinite(self.value) or self.value < 0)
         ):
             raise ValueError("ml: invalid forecast value")
+        if self.reason is not None and (type(self.reason) is not str or not self.reason.strip()):
+            raise ValueError("ml: invalid forecast reason")
 
 
 def forecast(model: Baseline, part: Partition) -> tuple[Forecast, ...]:
@@ -393,6 +450,7 @@ def evaluate(model: Baseline, part: Partition, predictions: tuple[Forecast, ...]
         part.role not in {"validation", "test"}
         or part.dataset_id != model.dataset_id
         or part.split_id != model.split_id
+        or part.start < model.fit_as_of
         or len(predictions) != len(rows)
         or len({p.sample_id for p in predictions}) != len(predictions)
         or {p.sample_id for p in predictions} != set(rows)
@@ -438,6 +496,12 @@ def evaluate(model: Baseline, part: Partition, predictions: tuple[Forecast, ...]
         ):
             errors.append(p.value - r.target)
     reason = model.reason or (None if errors else "no_eligible_forecasts")
+    mae = rmse = None
+    if errors and reason is None:
+        # Scale before summing/squaring: finite tiny/large errors retain their norm.
+        scale = max(abs(e) for e in errors)
+        mae = scale * (fsum(abs(e) / scale for e in errors) / len(errors)) if scale else 0.0
+        rmse = scale * sqrt(fsum((e / scale) ** 2 for e in errors) / len(errors)) if scale else 0.0
     return Evaluation(
         model.horizon,
         part.split_id,
@@ -447,8 +511,8 @@ def evaluate(model: Baseline, part: Partition, predictions: tuple[Forecast, ...]
         missing,
         unavailable,
         no_prediction,
-        fsum(abs(e) for e in errors) / len(errors) if errors and reason is None else None,
-        sqrt(fsum(e * e for e in errors) / len(errors)) if errors and reason is None else None,
+        mae,
+        rmse,
         reason,
         model.evidence_kind,
     )
@@ -462,8 +526,19 @@ class RegimeThresholds:
     training_fingerprint: str
     contract_version: str = "ml-train-quantile-regimes-v1"
 
+    def __post_init__(self) -> None:
+        if (
+            self.contract_version != "ml-train-quantile-regimes-v1"
+            or type(self.horizon) is not int
+            or self.horizon not in HORIZONS
+            or not _sha(self.training_fingerprint)
+            or any(type(v) is not float or not isfinite(v) for v in (self.lower, self.upper))
+            or not 0 <= self.lower <= self.upper
+        ):
+            raise ValueError("ml: invalid training-only regime thresholds")
+
     def classify(self, value: float) -> str:
-        if not isfinite(value) or value < 0:
+        if type(value) is not float or not isfinite(value) or value < 0:
             raise ValueError("ml: invalid regime target")
         return "LOW" if value < self.lower else "HIGH" if value > self.upper else "NORMAL"
 
@@ -476,11 +551,7 @@ def fit_regime_thresholds(train: Partition, horizon: int) -> RegimeThresholds:
         for r in train.rows
     ):
         raise ValueError("ml: real regime fitting not authorized")
-    if (
-        len(rows) < 20
-        or len({r.session_id for r in rows}) < 2
-        or len({r.session_id for r in rows}) < 2
-    ):
+    if len(rows) < 20 or len({r.session_id for r in rows}) < 2:
         raise ValueError("ml: insufficient training-only regime evidence")
     values = sorted(float(r.target) for r in rows if r.target is not None)
 
