@@ -5,7 +5,7 @@ Date: 2026-11-29. VERIFIED denotes inspected/executed facts; PROPOSED denotes un
 ## 1. Executive Summary
 
 Phase 2 Milestone 16: historical acquisition and point-in-time ML evidence protocol.
-Status: Completed implementation and offline validation; authorized Git delivery being finalized.
+Status: Completed bounded implementation, offline validation and authorized implementation commit/push. Scientific approval remains pending.
 Implemented versioned availability/revision claims, three explicit synthetic decision
 clocks, a source-bound unapproved study proposal and read-only pilot diagnostics.
 Real acquisition, original availability verification, real model fitting and publication
@@ -17,9 +17,16 @@ ML v1 timing, research cohort and frozen financial authority remain unchanged.
 Canonical C:\Users\Deus\Documents\LABGDD, branch main, initially clean at
 `a7a4fd0bc5ec9dba7a48fe3d54eeeb0516c72a0a`. Origin
 https://github.com/1211882/LABGDD.git; fetched origin/main matched HEAD. No unrelated
-initial changes. Final commit/push/clean status will be recorded after authorized delivery. No tags, force-push,
-rebase, reset or history rewrite. LABGDD_NEW was not modified. An enclosing handoff
-commit cannot contain its own SHA; final response will record that identity.
+initial changes. Implementation commit `f3fbf616daaf0b9667a0d314aa5baab6d161ef54`,
+message `feat(ml): define historical availability and decision-time protocols`, contains
+exactly thirteen reviewed files. `git fetch origin` and `git merge-base --is-ancestor
+origin/main main` passed before normal `git push origin main`. Push succeeded;
+`git ls-remote origin refs/heads/main` independently matched the implementation SHA.
+The working tree was clean after the implementation push. This handoff receives a
+separately validated documentation-only delivery update; its enclosing final SHA,
+remote verification and final clean status are recorded in the final response because
+an enclosing commit cannot contain its own SHA. No tags, force-push, rebase, reset or
+history rewrite. LABGDD_NEW was not modified.
 
 ## 3. Initial State and Dependencies
 
@@ -205,7 +212,17 @@ container first failed before tests with exit125 because the read-only snapshot
 lacked a data mountpoint; creating that directory only in the temporary snapshot
 allowed the rerun. A local typing collision was corrected. One focused invocation
 named a nonexistent test file and collected no tests; the exact corrected command
-above passed. No tests, tolerances or authority checks were suppressed.
+above passed. No tests, tolerances or authority checks were suppressed. A Git line-ending stat
+entry initially displayed a modification despite exact index bytes; `git add --
+src/labgdd/ml/decision_time.py` refreshed the unchanged index entry. Both cached and
+uncached diffs were empty before push; no additional source content change occurred.
+
+New implementation CI: https://github.com/1211882/LABGDD/actions/runs/46319657310
+for `f3fbf616daaf0b9667a0d314aa5baab6d161ef54`. At the first post-push API query,
+`checks (ubuntu-24.04)` and `checks (windows-latest)` were both in_progress with no
+conclusion. This is pending CI, not a successful run. Full local Linux verification
+is complete independently. Windows is not awaited. A documentation-only delivery
+update can trigger another run; its result is not inferred from the source run.
 
 ## 10. Quantitative Results
 
@@ -279,14 +296,14 @@ The draft quarter is not statistically justified. Two training sessions/twenty r
 and millions of overlapping slots are not adequacy evidence. Clock B changes target
 alignment and lead time; clock C uses explicitly stale predictors. Neither is approved
 for real use. No native new-clock implementation, real ML adapter, holdout-access
-ledger or durable evidence store exists. Offline quality gates passed; Git delivery is being finalized.
+ledger or durable evidence store exists. Offline quality gates and implementation delivery passed. New CI is pending as recorded below.
 
 ## 14. Current Project State
 
 Contracts, bounded synthetic clocks, unapproved study proposal and aggregate real-pilot
 audit implemented; focused and complete offline validation executed. Existing finance/authority/v1 timing
 preserved. No real availability claim or production model. ADR 022 Proposed. Complete
-validation passed; authorized Git delivery is being finalized. No scientific/execution approval inferred.
+validation and authorized implementation delivery passed. No scientific/execution approval inferred.
 
 ## 15. Recommended Next Step
 
