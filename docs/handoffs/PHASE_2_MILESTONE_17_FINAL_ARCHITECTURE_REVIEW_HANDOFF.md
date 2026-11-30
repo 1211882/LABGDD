@@ -6,8 +6,8 @@ PROPOSED scientific and operational decisions remain unapproved.
 ## 1. Executive Summary
 
 Phase 2, Milestone 17: independent review of historical acquisition readiness and
-scientific preregistration. Status: Completed for independent review, bounded corrections and local validation;
-authorized Git delivery receipt follows below. Reproduced and corrected resource-identity/range,
+scientific preregistration. Status: Completed for independent review, bounded corrections, local validation and
+authorized Git delivery. New remote CI remains pending as recorded below. Reproduced and corrected resource-identity/range,
 chronology, pagination/error compatibility and completed-manifest consistency defects.
 No real acquisition, credential loading, model fitting, holdout inspection, membership
 approval or publication occurred. ADR 023 is Accepted for offline contracts only.
@@ -17,8 +17,15 @@ approval or publication occurred. ADR 023 is Accepted for offline contracts only
 Canonical repository: C:\Users\Deus\Documents\LABGDD; branch main; initially clean
 at 96fb3a7dc24c4434a23b4188153bdef1fc88301d. Origin fetch/push URL:
 https://github.com/1211882/LABGDD.git. Fetch verified origin/main matched that baseline
-and supported a normal fast-forward. No unrelated initial changes. Review commit,
-push, final HEAD and clean-tree verification are pending all gates. No tags, force-push,
+and supported a normal fast-forward. No unrelated initial changes.
+Review commit:151c75aba600006223950b2b7fa84b6977e4e1c1, message
+fix(ml): validate historical acquisition planning and evidence contracts.
+Committed the exact eight reviewed files and normally pushed96fb3a7d..151c75ab to
+origin/main. Local HEAD, tracking origin/main and independent git ls-remote all matched
+the full review SHA; working tree was clean. This report then receives a separately
+validated documentation-only delivery receipt commit. Its final SHA/remote/clean state
+is recorded in the final response because that commit cannot contain its own SHA.
+No source/config/test bytes changed after the complete passing gates. No tags, force-push,
 rebase, reset or history rewrite. LABGDD_NEW remains untouched. An enclosing delivery
 receipt cannot contain its own commit SHA; the final response records that identity.
 
@@ -181,7 +188,12 @@ Executed commands:
 - python scripts/check_repository.py; python scripts/check_repository.py --staged
 - git diff --check; git diff --cached --check
 
-Only executed outcomes count. Final new review CI observations follow delivery.
+Only executed outcomes count. Review CI for exact151c75aba600006223950b2b7fa84b6977e4e1c1:
+https://github.com/1211882/LABGDD/actions/runs/46435914344
+At the post-push API check Ubuntu24.04 and Windows-latest were both in_progress,
+without conclusions. These are pending, not claimed successful. The completed local
+1019-test Linux suite is independent evidence. Windows was not awaited. The final
+receipt commit triggers its own run, whose actual status is recorded in the final response.
 
 ## 10. Quantitative Results
 
@@ -239,7 +251,7 @@ survivorship bias; IEX is venue-specific.62sessions/overlapping rows do not prov
 ## 14. Current Project State
 
 Bounded corrections and all final local gates passed, including the complete independent
-Linux suite; authorized Git delivery is recorded below. Study/scope/experiment remain proposals;
+Linux suite; authorized Git delivery is recorded in section2. New remote CI is pending. Study/scope/experiment remain proposals;
 execution, strict PIT and publication authority remain false. No new dataset authority.
 
 ## 15. Recommended Next Step
