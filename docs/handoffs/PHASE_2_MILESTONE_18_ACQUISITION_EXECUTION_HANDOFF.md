@@ -5,7 +5,8 @@ Date: 2026-11-30. VERIFIED means executed/inspected; PROPOSED means unapproved.
 ## 1. Executive Summary
 
 Phase 2, Milestone 18: guarded historical acquisition pilot foundation. Status: Completed
-for bounded implementation and final local validation; authorized Git delivery follows. Implemented proposed exact
+for bounded implementation, final local validation and authorized Git delivery.
+New remote CI remains pending as recorded below. Implemented proposed exact
 pilot selection, denied production boundary, injected synthetic streaming executor,
 runtime quotas, immutable capture/recovery and read-only physical inspection. No real
 requests/credentials/data/models/holdout access/publication. ADR024 stays Proposed.
@@ -15,7 +16,16 @@ requests/credentials/data/models/holdout access/publication. ADR024 stays Propos
 Canonical C:\Users\Deus\Documents\LABGDD; main; initially clean at
 7da75742fefcf2fdc37372ca2edd03dcf9abb04c. Origin fetch/push URL
 https://github.com/1211882/LABGDD.git; fetched baseline/ancestry matched. No unrelated
-initial changes. All local gates passed. Review commit/push/HEAD/clean receipt follows delivery. No tags,
+initial changes. All local gates passed. Implementation commit
+880c8f1e75f2d6dd264d8e71550368f1a632ebff, message
+feat(ml): implement guarded historical acquisition executor,
+contains exactly the twelve intended files. Normal push succeeded7da75742..880c8f1e
+main->origin/main. Local HEAD, tracking origin/main and independent git ls-remote
+all matched the full implementation SHA; working tree was clean. This handoff then
+receives a separately validated documentation-only delivery receipt commit. Its own
+SHA/final remote/clean state are recorded in the final response because the enclosing
+commit cannot contain its own SHA. No source/configuration/test bytes changed after
+successful final gates. No tags,
 force-push, rebase, reset or history rewrite. LABGDD_NEW untouched. The enclosing
 receipt cannot embed its own SHA; final response records its verified Git identity.
 
@@ -133,6 +143,12 @@ python scripts/smoke_wheel.py <wheel> --config config/project.toml;
 python scripts/check_repository.py and --staged;git diff --check/--cached --check.
 Final local counts/build/security/parity are recorded above; new remote CI is reported
 separately after delivery and must not be assumed successful.
+Implementation CI for exact880c8f1e75f2d6dd264d8e71550368f1a632ebff:
+https://github.com/1211882/LABGDD/actions/runs/46464853009
+At the post-push API check checks(ubuntu-24.04) and checks(windows-latest) were both
+in_progress with no conclusion. These are pending, not successes. The completed local
+1075-test Linux run is independent evidence. Windows was not awaited. The final receipt
+commit triggers a separate run, whose actual status is recorded in the final response.
 
 ## 10. Quantitative Results
 
