@@ -6,7 +6,7 @@ unapproved scope, methods and resource assumptions.
 ## 1. Executive Summary
 
 Phase2Milestone17: executable offline historical acquisition readiness and proposed
-ML preregistration. Status: Completed for bounded implementation and offline validation; Git delivery receipt follows below.
+ML preregistration. Status: Completed for bounded implementation, offline validation and authorized Git delivery. Remote CI remains pending as recorded below.
 Implemented a deterministic dry-run inventory, expanded unapproved membership,
 resource ceilings, raw-page/manifest diagnostics and simulated recovery validation.
 No new market data, real training, holdout inspection or publication. ADR023 Proposed;
@@ -18,7 +18,15 @@ Technical plan validity is not execution permission or scientific adequacy.
 Canonical C:\Users\Deus\Documents\LABGDD, main, initially clean at
 ccf37e72cf615bdb2c51d71302a2bdcc0b30e886. Origin fetch/push URL
 https://github.com/1211882/LABGDD.git; initial fetch/ancestry matched main. No unrelated
-initial changes. All local gates passed; authorized commit/push receipt will be added after delivery. No tags, force-push,
+initial changes. All local gates passed. Implementation commit
+`e3bd12b052c16542f7ed580dc2b3aa29110e727d` was created with message
+`feat(ml): prepare historical acquisition readiness` and normally pushed to origin/main.
+Local HEAD, tracking origin/main and independent git ls-remote all resolved to that
+exact implementation SHA; working tree was clean after push. The implementation
+commit includes exactly thirteen intended files (twelve additions, one modification).
+This report then receives one documentation-only delivery receipt commit: its SHA
+cannot be embedded in itself and is recorded with verified remote state in the final
+response. No application/source/config/test bytes changed after the successful gates. No tags, force-push,
 rebase, reset or historical rewrite. LABGDD_NEW untouched. An enclosing handoff
 commit cannot contain its own SHA; final response records it and remote verification.
 
@@ -173,7 +181,11 @@ python -m pip check; python -m build --no-isolation <indexed-build-snapshot>;
 python scripts/smoke_wheel.py <wheel> --config config/project.toml;
 python scripts/check_repository.py and --staged; git diff --check / --cached --check.
 Use canonical src in PYTHONPATH locally; clear it for clean-wheel installation.
-No unexecuted check is reported as passed. Final docs must record actual results. Two further tests reproduced a running
+No unexecuted check is reported as passed. GitHub Actions for implementation commit:
+https://github.com/1211882/LABGDD/actions/runs/46424752805
+At the post-push API check, checks (ubuntu-24.04) and checks (windows-latest) were
+both in_progress, with no conclusion. These are pending, not reported successful.
+The completed local Linux 981-test run is independent evidence. Windows is not awaited. Two further tests reproduced a running
 state after receipt and a partial reason unsupported by page evidence (2failures
 in3.19s). These causal/coherence guards were corrected; the second full run was
 stopped with exit137/superseded, never reported as passed. The third fresh final-source run completed successfully: 981 passed.
@@ -247,7 +259,7 @@ stays false. URI/hash/reference assertions are not signatures or organizational 
 
 ## 13. Problems and Limitations
 
-No known blocking implementation defect remains after final local gates. No production availability verifier, capture
+No known blocking implementation defect remains after final local gates. New remote CI is pending; it is not claimed successful. No production availability verifier, capture
 pipeline, acquisition executor/quota enforcer, multi-run financial integration,
 scientific inference implementation or holdout-access ledger exists. Planning ceiling
 checks do not reserve disk or guarantee runtime/byte amplification. Existing socket
