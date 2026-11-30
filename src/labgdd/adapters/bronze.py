@@ -6,10 +6,11 @@ import os
 import re
 import tomllib
 from collections.abc import Mapping, Sequence
+from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 from uuid import UUID
 
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -175,8 +176,12 @@ class BronzeAcquisition:
         self.finished = False
         self.write_json("acquisition.json", self.metadata)
 
+    def _open(self, name: str) -> AbstractContextManager[BinaryIO]:
+        """Exclusive stream hook; default storage behavior is unchanged."""
+        return self._target(name).open("xb")
+
     def write_json(self, name: str, value: Mapping[str, object]) -> None:
-        with self._target(name).open("xb") as stream:
+        with self._open(name) as stream:
             stream.write(json.dumps(value, sort_keys=True, allow_nan=False).encode())
             stream.flush()
             os.fsync(stream.fileno())
@@ -213,12 +218,19 @@ class BronzeAcquisition:
                 ("session", pa.string()),
             ]
         table = pa.Table.from_pylist(list(rows), schema=pa.schema(fields))
-        with self._target(name).open("xb") as stream:
+        with self._open(name) as stream:
             pq.write_table(table, stream, compression="zstd")
             stream.flush()
             os.fsync(stream.fileno())
 
-    def finish(self, status: str, summary: Mapping[str, object]) -> Path:
+    def finish(
+        self, status: str, summary: Mapping[str, object], *, finished_at: datetime | None = None
+    ) -> Path:
+        if finished_at is not None and (
+            type(finished_at) is not datetime
+            or finished_at.utcoffset() != UTC.utcoffset(finished_at)
+        ):
+            raise ValueError("storage: UTC terminal clock required")
         if status not in {"complete", "failed"}:
             raise ValueError("storage: invalid terminal state")
         target = self._target("manifest.json")
@@ -232,7 +244,9 @@ class BronzeAcquisition:
             **summary,
             "status": status,
             "artifacts": artifacts,
-            "finished_at": datetime.now(UTC).isoformat(),
+            "finished_at": (
+                finished_at if finished_at is not None else datetime.now(UTC)
+            ).isoformat(),
         }
         self.write_json("manifest.pending", manifest)
         # A hard link publishes a fully flushed file atomically and fails if the

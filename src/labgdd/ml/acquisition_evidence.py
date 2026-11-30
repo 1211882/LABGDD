@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
+from typing import Protocol
 from uuid import UUID
 
 from labgdd.adapters.alpaca import AcquisitionError
@@ -13,6 +14,7 @@ from labgdd.adapters.bronze import sha256
 from labgdd.adapters.calendar import xnys_snapshot
 from labgdd.adapters.silver import verify_bronze_manifest
 from labgdd.domain.market_bar import ContractError
+from labgdd.historical_config import HistoricalRequest
 from labgdd.ml.acquisition_plan import PlannedRequest
 from labgdd.ml.volatility import utc
 from labgdd.processing.historical import normalize_observation, observation_id, parse_page
@@ -243,8 +245,19 @@ class PageAudit:
         }
 
 
+class ManifestRequest(Protocol):
+    @property
+    def expected_slots(self) -> int: ...
+
+    @property
+    def request(self) -> HistoricalRequest: ...
+
+    @property
+    def session_calendar_sha256(self) -> str: ...
+
+
 def inspect_completed_manifest(
-    unit: PlannedRequest,
+    unit: ManifestRequest,
     manifest: Path,
     expected_sha256: str,
     *,
@@ -336,7 +349,7 @@ def inspect_completed_manifest(
 
 
 def _inspect_pages(
-    unit: PlannedRequest,
+    unit: ManifestRequest,
     manifest: Path,
     doc: Mapping[str, object],
     identity: UUID,

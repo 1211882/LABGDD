@@ -5,7 +5,7 @@ import importlib.metadata
 import json
 import platform
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
@@ -118,6 +118,9 @@ def acquire_historical(
     *,
     acquisition_id: UUID | None = None,
     clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+    storage_factory: Callable[
+        [Path, str, UUID, Mapping[str, object]], BronzeAcquisition
+    ] = BronzeAcquisition,
 ) -> AcquisitionResult:
     request.validate_universe(settings)
     started = clock()
@@ -163,7 +166,7 @@ def acquire_historical(
             "timeout_seconds": request.timeout_seconds,
         },
     }
-    storage = BronzeAcquisition(settings.data_root, request.dataset_version, identity, metadata)
+    storage = storage_factory(settings.data_root, request.dataset_version, identity, metadata)
     storage.write_json("calendar.json", calendar.metadata)
     token: str | None = None
     seen_tokens: set[str] = set()

@@ -1,0 +1,5 @@
+schema_version = "ml-acquisition-pilot-v1"
+status = "proposed_not_authorized"
+purpose = "infrastructure_verification"
+sessions = ["2026-09-15", "2026-10-30"]
+symbols = ["AAPL", "MSFT"]
