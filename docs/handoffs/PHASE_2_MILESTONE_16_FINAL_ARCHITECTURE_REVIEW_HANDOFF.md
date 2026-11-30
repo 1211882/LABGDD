@@ -6,7 +6,7 @@ unapproved study choices. This review does not authorize a market request.
 ## 1. Executive Summary
 
 Phase 2 Milestone 16 independent historical evidence and ML scientific architecture
-review. Status: Completed independent review, bounded corrections and all offline gates; authorized Git delivery is being finalized.
+review. Status: Completed independent review, bounded corrections, all offline gates and authorized review commit/push.
 Independent adversaries reproduced seven baseline failures and two revision-closure
 failures. Bounded corrections close raw confirmation graph, causal materialization
 and timestamp validation gaps. Financial measurement2.0.0 and accepted MLv1 are
@@ -18,8 +18,14 @@ acquisition, statistical adequacy, model fitting and publication remain unauthor
 Canonical `C:\Users\Deus\Documents\LABGDD`, main, initially clean at
 `c9222c227be481a2873f0b4e11d0d40cad64c806`. Origin fetch/push URL:
 https://github.com/1211882/LABGDD.git. Initial fetch verified origin/main equals HEAD
-and normal ancestry. No unrelated initial changes. Final commit/push/clean status
-pending gates. No tags, force-push, rebase, reset or historical rewrite. LABGDD_NEW
+and normal ancestry. No unrelated initial changes. Review commit `0527f7b4be6c0515b042a992e92855e2aea5ef06`, message
+`fix(ml): validate historical availability and decision-time contracts`, contains
+exactly the eight reviewed files. Fresh fetch and merge-base ancestry checks passed;
+normal git push origin main succeeded c9222c22..0527f7b4. Independent git ls-remote
+verified remote main equals the review SHA; the working tree was clean afterward.
+This separately scanned documentation-only receipt records delivery. Its enclosing
+final SHA/remote verification and final clean state are provided in the final response,
+because an enclosing commit cannot contain its own SHA. No tags, force-push, rebase, reset or historical rewrite. LABGDD_NEW
 untouched. An enclosing handoff commit cannot contain its own SHA; final response
 records that identity and remote verification.
 
@@ -38,6 +44,11 @@ Ubuntu and Windows. No inherited CI blocker remains; Windows was not awaited.
 Implementation: https://github.com/1211882/LABGDD/actions/runs/46319657310
 Documentation: https://github.com/1211882/LABGDD/actions/runs/46319828986
 These are actual conclusions, not inferred from local results.
+New review CI https://github.com/1211882/LABGDD/actions/runs/46390984439 binds
+0527f7b4be6c0515b042a992e92855e2aea5ef06. At the recorded post-push query,
+Ubuntu and Windows were both in_progress, with no conclusion. This is pending CI,
+not a success claim. Local complete Linux validation is independently verified;
+Windows is not awaited. Documentation-follow-up CI is not inferred from source CI.
 
 Existing environments: localPython3.11.9; dedicated LinuxPython3.11.18, Spark4.3.0,
 PyArrow21.0.0, exchange_calendars4.11.2, tzdata2025.2. No dependencies, locks, package
@@ -164,8 +175,7 @@ Final build and isolated clean-wheel installation/import/module+console CLI/pip 
 passed. Wheel SHA256 `53a3359d3cd5a840e1f8805fd0a10d0f77584dd3d406dc3f42341013994737de`.
 Repository/staged scanners passed245candidate/index files. Exact raw bytes matched
 118Python files across worktree/index/test/build snapshots and packaged Python in
-the wheel; no tests/data/secrets were packaged. Whitespace checks passed. The complete final Linux result also passed; only authorized Git delivery
-is being finalized. Actual commands: python -m ruff format
+the wheel; no tests/data/secrets were packaged. Whitespace checks passed. The complete final Linux result and authorized review delivery also passed. Actual commands: python -m ruff format
 --check --no-cache .; python -m ruff check --no-cache .; python -m mypy --cache-dir
 <temporary-cache>; python -m pip check; python -m pytest -q -p no:cacheprovider;
 python -m build --no-isolation <indexed-build-snapshot>;
@@ -236,7 +246,7 @@ holdout-access ledger or implemented inferential procedure is claimed.
 ## 14. Current Project State
 
 Bounded review corrections and independent scalar/native tests implemented/executed.
-Complete validation passed; authorized delivery is being finalized. Existing finance, publication
+Complete validation and authorized review commit/push passed. Existing finance, publication
 and v1 ML behavior preserved. No real availability or forecast-accuracy claim.
 Implementation completion and ADR acceptance cannot approve the proposed study.
 
