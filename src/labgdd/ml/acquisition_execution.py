@@ -42,6 +42,9 @@ STOP_CODES = {
     "interrupted",
     "storage_failed_uncommitted",
     "diagnostic_write_failed",
+    "response_length_mismatch",
+    "invalid_response_length",
+    "unsupported_response_encoding",
 }
 
 
@@ -177,7 +180,16 @@ class _LimitedFile:
 
     def write(self, data: bytes) -> int:
         self.budget.write_allowance(len(data), self.diagnostic, self.capture)
-        count = self.stream.write(data)
+        position = self.stream.tell()
+        try:
+            count = self.stream.write(data)
+        except BaseException:
+            try:
+                charged = max(0, self.stream.tell() - position)
+            except (OSError, ValueError):
+                charged = len(data)
+            self.budget.written += charged
+            raise
         self.budget.written += count
         if count != len(data):
             raise OSError("short bounded write")
@@ -205,7 +217,12 @@ def _atomic(
     if not capture:
         budget.check()
     os.link(pending, path)  # Exclusive atomic visibility; never replaces existing bytes.
-    pending.unlink()
+    try:
+        pending.unlink()
+    except OSError:
+        # The terminal link is already published. Its same-file alias is harmless.
+        if path != budget.root / "manifest.json":
+            raise
 
 
 def _json(
@@ -299,6 +316,8 @@ class _Fetcher:
         response: ResponseStream | None = None
         error: str | None = None
         status: int | None = None
+        received: datetime | None = None
+        declared_length: int | None = None
         response_headers: dict[str, str] = {}
         next_token = None
         name = f"attempt-{b.attempts:06d}"
@@ -306,14 +325,34 @@ class _Fetcher:
             try:
                 try:
                     remaining = b.dispatch_ready()
+                    started = b.now()
                     b.dispatches += 1
                     dispatched = True
                     response = self.transport.open(parameters, min(timeout, remaining))
+                    received = b.now()
                 except (TimeoutError, OSError):
                     raise AcquisitionError("transport_unavailable") from None
                 status = response.status
                 if type(status) is not int or not 100 <= status <= 599:
                     raise AcquisitionError("transport_protocol_error")
+                normalized: dict[str, str] = {}
+                for key, value in response.headers.items():
+                    if type(key) is not str or type(value) is not str or key.lower() in normalized:
+                        raise AcquisitionError("transport_protocol_error")
+                    normalized[key.lower()] = value
+                if normalized.get("content-encoding", "identity").lower() != "identity":
+                    raise AcquisitionError("unsupported_response_encoding")
+                if "content-length" in normalized:
+                    raw_length = normalized["content-length"]
+                    if (
+                        not raw_length.isascii()
+                        or not raw_length.isdecimal()
+                        or len(raw_length) > 19
+                    ):
+                        raise AcquisitionError("invalid_response_length")
+                    declared_length = int(raw_length)
+                    if declared_length > b.limits.max_response_bytes:
+                        raise AcquisitionError("response_too_large")
                 response_headers = {
                     k.lower(): v
                     for k, v in response.headers.items()
@@ -325,8 +364,13 @@ class _Fetcher:
                         65536,
                         b.limits.max_received_bytes - b.received,
                         b.limits.max_response_bytes - len(payload),
+                        b.limits.max_written_bytes - b.limits.diagnostic_reserve_bytes - b.written,
+                        declared_length - len(payload) + 1
+                        if declared_length is not None
+                        else 65536,
                     )
                     if size <= 0:
+                        b.write_allowance(1, False, True)
                         raise AcquisitionError(
                             "received_byte_budget"
                             if b.received >= b.limits.max_received_bytes
@@ -345,10 +389,15 @@ class _Fetcher:
                         raise AcquisitionError("transport_protocol_error")
                     b.received += len(chunk)
                     payload.extend(chunk)
-                    body_stream.write(
-                        chunk
-                    )  # Retain admitted bytes before deadline/cancel recheck.
+                    try:
+                        received = b.now()
+                    finally:
+                        body_stream.write(chunk)  # Retain admitted bytes even on a clock failure.
+                    if declared_length is not None and len(payload) > declared_length:
+                        raise AcquisitionError("response_length_mismatch")
                     b.check()
+                if declared_length is not None and len(payload) != declared_length:
+                    raise AcquisitionError("response_length_mismatch")
                 if status == 200:
                     bars, next_token = parse_page(bytes(payload))
                     if sum(map(len, bars.values())) > 10000:
@@ -378,12 +427,12 @@ class _Fetcher:
             except Exception:
                 error = "transport_protocol_error"
             finally:
-                received = b.now()
                 if response is not None:
                     try:
                         response.close()
                     except Exception:
                         error = "transport_protocol_error"
+        ended = b.now()
         record = {
             "schema_version": VERSION,
             "evidence_kind": "synthetic_fixture",
@@ -397,6 +446,8 @@ class _Fetcher:
             "pilot_sha256": self.unit.pilot_sha256,
             "request_started_at": started,
             "received_at": received,
+            "attempt_ended_at": ended,
+            "declared_payload_bytes": declared_length,
             "status": status,
             "transport_dispatched": dispatched,
             "provider_metadata": response_headers,
@@ -540,6 +591,12 @@ def _execute_synthetic(
                 raise AcquisitionError("configuration_mismatch")
         except AcquisitionError as failure:
             status, error = "partial", str(failure)
+    try:
+        finished = b.now()
+    except AcquisitionError:
+        return ExecutionResult(
+            root, None, "partial", "clock_error", b.attempts, b.dispatches, b.received, b.written
+        )
     document = {
         "schema_version": VERSION,
         "execution_id": str(execution_id),
@@ -561,7 +618,7 @@ def _execute_synthetic(
         "received_bytes": b.received,
         "written_bytes_before_terminal": b.written,
         "elapsed_seconds": b.last_tick - b.started,
-        "finished_at": b.now(),
+        "finished_at": finished,
         "execution_authorized": False,
         "publication_authorized": False,
         "strict_pit_ready": False,
@@ -606,6 +663,7 @@ def _inspect_execution(
         or d.get("limits") != asdict(limits)
         or d.get("limits_sha256") != limits.fingerprint
         or d.get("evidence_kind") != "synthetic_fixture"
+        or d.get("original_historical_availability") != "unknown"
         or d.get("status") not in {"partial", "complete"}
         or any(
             d.get(k) is not False
@@ -614,6 +672,9 @@ def _inspect_execution(
     ):
         raise ValueError("execution inspection: inconsistent authority/scope")
     root = manifest.parent
+    alias = root / "pending-manifest.json"
+    if alias.exists() and (alias.is_symlink() or not alias.samefile(manifest)):
+        raise ValueError("execution inspection: invalid terminal alias")
     inventory = d["artifacts"]
     names = []
     for item in inventory:
@@ -621,14 +682,16 @@ def _inspect_execution(
         if (
             path.is_symlink()
             or not path.resolve().is_relative_to(root.resolve())
-            or path == manifest
+            or path in {manifest, alias}
         ):
             raise ValueError("execution inspection: unsafe inventory")
         if path.stat().st_size != item["bytes"] or sha256(path) != item["sha256"]:
             raise ValueError("execution inspection: artifact substitution")
         names.append(item["path"])
     if len(names) != len(set(names)) or set(names) != {
-        p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p != manifest
+        p.relative_to(root).as_posix()
+        for p in root.rglob("*")
+        if p.is_file() and p not in {manifest, alias}
     }:
         raise ValueError("execution inspection: inventory mismatch")
     if (
@@ -643,15 +706,21 @@ def _inspect_execution(
         if (root / "execution.json").is_file()
         else None
     )
-    if d["status"] == "complete" and (
-        initial is None
-        or initial.get("pilot") != json.loads(_canonical(pilot.document()))
-        or initial.get("source_sha256") != d["source_sha256"]
-        or initial.get("limits") != asdict(limits)
-        or initial.get("execution_id") != str(identity)
-        or initial.get("execution_authorized") is not False
-        or initial.get("evidence_kind") != "synthetic_fixture"
-        or initial.get("status") != "running"
+    if d["status"] == "complete" and initial != json.loads(
+        _canonical(
+            {
+                "schema_version": VERSION,
+                "execution_id": str(identity),
+                "pilot": pilot.document(),
+                "source_sha256": d["source_sha256"],
+                "configuration_sha256": d["configuration_sha256"],
+                "publication_status": "pending_independent_review",
+                "limits": asdict(limits),
+                "evidence_kind": "synthetic_fixture",
+                "status": "running",
+                "execution_authorized": False,
+            }
+        )
     ):
         raise ValueError("execution inspection: substituted initial evidence")
     if root.name != "execution=" + str(identity) or _source_sha256() != d["source_sha256"]:
@@ -669,7 +738,7 @@ def _inspect_execution(
         if type(d.get(key)) is not int or not 0 <= d[key] <= ceiling:
             raise ValueError("execution inspection: malformed runtime counters")
     if (
-        not isinstance(d.get("elapsed_seconds"), (int, float))
+        type(d.get("elapsed_seconds")) not in (int, float)
         or not math.isfinite(d["elapsed_seconds"])
         or d["elapsed_seconds"] < 0
         or (d["status"] == "complete" and d["elapsed_seconds"] >= limits.max_duration_seconds)
@@ -737,11 +806,21 @@ def _inspect_execution(
             raise ValueError("execution inspection: contradictory retry/page scope")
         times = [
             datetime.fromisoformat(r[k])
-            for k in ("request_started_at", "received_at", "payload_committed_at")
+            for k in ("request_started_at", "attempt_ended_at", "payload_committed_at")
         ]
+        received_at = datetime.fromisoformat(r["received_at"]) if r.get("received_at") else None
         if (
             any(not utc(t) for t in times)
             or not u.request.end <= times[0] <= times[1] <= times[2] <= finished
+            or (
+                received_at is not None
+                and (not utc(received_at) or not times[0] <= received_at <= times[1])
+            )
+            or (
+                r.get("status") is not None
+                and (not r["transport_dispatched"] or received_at is None)
+            )
+            or (r.get("status") is None and received_at is not None)
         ):
             raise ValueError("execution inspection: impossible receipt/commit chronology")
         if last_payload_commit is not None and times[0] < last_payload_commit:
@@ -749,7 +828,16 @@ def _inspect_execution(
         last_payload_commit = times[2]
         body = receipt.with_suffix(".bin").read_bytes()
         if (
-            len(body) != r.get("payload_bytes")
+            type(r.get("payload_bytes")) is not int
+            or len(body) != r.get("payload_bytes")
+            or (
+                r.get("declared_payload_bytes") is not None
+                and (
+                    type(r["declared_payload_bytes"]) is not int
+                    or r["declared_payload_bytes"] < 0
+                    or (r.get("error") is None and len(body) != r["declared_payload_bytes"])
+                )
+            )
             or len(body) > limits.max_response_bytes
             or hashlib.sha256(body).hexdigest() != r.get("payload_sha256")
         ):
@@ -788,9 +876,14 @@ def _inspect_execution(
         d["status"] == "complete" and receipt_dispatches != d["transport_dispatches"]
     ):
         raise ValueError("execution inspection: dispatch evidence mismatch")
+    commit_targets: set[str] = set()
+    required_commits: set[str] = set()
     previous_commit: datetime | None = None
     for ordinal, receipt in enumerate(sorted(root.glob("commit-*.json")), 1):
         r = json.loads(receipt.read_text(encoding="utf-8"))
+        if r["path"] in commit_targets:
+            raise ValueError("execution inspection: repeated commit receipt")
+        commit_targets.add(r["path"])
         target = root / r["path"]
         at = datetime.fromisoformat(r["file_synced_at"])
         if receipt.name != f"commit-{ordinal:06d}.json" or (
@@ -839,6 +932,9 @@ def _inspect_execution(
             ]
             bronze = root / result["manifest"]
             bdoc = json.loads(bronze.read_text(encoding="utf-8"))
+            required_commits.add(result["manifest"])
+            for item in bdoc["artifacts"]:
+                required_commits.add((bronze.parent / item["path"]).relative_to(root).as_posix())
             if len(accepted) != bdoc["pages"]:
                 raise ValueError("execution inspection: attempt/Bronze page count mismatch")
             for r in accepted:
@@ -857,8 +953,20 @@ def _inspect_execution(
                     raise ValueError(
                         "execution inspection: attempt/Bronze payload or clock mismatch"
                     )
+        if commit_targets != required_commits:
+            raise ValueError("execution inspection: missing synchronization evidence")
     elif not d["error"]:
         raise ValueError("execution inspection: partial without error")
+    for item in inventory:
+        path = root / item["path"]
+        if path.stat().st_size != item["bytes"] or sha256(path) != item["sha256"]:
+            raise ValueError("execution inspection: concurrent artifact change")
+    if set(names) != {
+        p.relative_to(root).as_posix()
+        for p in root.rglob("*")
+        if p.is_file() and p not in {manifest, alias}
+    }:
+        raise ValueError("execution inspection: concurrent inventory change")
     if sha256(manifest) != expected_sha256:
         raise ValueError("execution inspection: concurrent manifest change")
     return {

@@ -1,2 +1,5 @@
 # Preserve historical evidence byte-for-byte, including its original line endings.
 docs/reference/PROJECT_AUDIT_AND_REBUILD_CONTEXT.md -text
+
+# Source fingerprints bind raw bytes; keep Python identical across checkouts.
+*.py text eol=lf

@@ -1,6 +1,6 @@
 # Milestone 18: Offline historical acquisition execution foundation
 
-ADR024 remains Proposed. This milestone adds no real execution CLI. Do not run Alpaca,
+ADR024 is Accepted for the guarded synthetic-tested architecture only. This milestone adds no real execution CLI. Do not run Alpaca,
 load production credentials, approve membership, inspect holdout labels or train models.
 
 Read ADR024 for runtime, persistence, trust and recovery contracts. Public
@@ -67,3 +67,39 @@ The exact-quota regression additionally requires receive/write/disk/deadline/can
 preflight immediately before transport dispatch. An exhausted byte budget may not open
 another request. Attempt slots and actual transport-open dispatches are distinct counters;
 neither proves the provider received an HTTP packet. Every receipt binds its dispatch flag.
+
+
+## Independent review corrections (2026-11-30)
+
+The offline review reproduced eleven adversarial failures before correction. The
+companion envelope now distinguishes response receipt (at headers/each admitted
+body read, before parsing) from attempt end and synchronized payload commit. A
+connection with no received response records a null receipt time, not an invented
+provider receipt. A broken UTC clock yields partial evidence without a terminal
+manifest when a truthful completion clock cannot be recorded.
+
+A declared Content-Length must be an ASCII nonnegative decimal and match the
+captured body; ambiguous header casing and unsupported content encodings fail
+closed. Read admission includes remaining normal-write allowance. Failed writes
+charge the observed prefix using the unbuffered stream position; where that
+position cannot be recovered, the full admitted write is charged conservatively.
+This measures admitted payload/written bytes, not transport or filesystem blocks.
+
+Inspection checks the complete initial document, unknown original availability,
+response/dispatch consistency, all required unique Bronze synchronization receipts,
+and rechecks artifact inventories/checksums after delegated Bronze inspection.
+This detects observed substitutions; it is not a lock against privileged writers.
+If terminal alias cleanup fails after its exclusive link succeeds, manifest.json
+remains the publication point. Inspection tolerates only a non-symlink
+pending-manifest.json hard link to that exact manifest. Other cleanup failures
+remain partial. Local atomic visibility does not prove power-loss durability.
+
+Existing Bronze v1 schemas, financial authorities, measurements, proposed pilot
+configuration and accepted ADRs 014-023 remain unchanged. The new envelope is still
+synthetic-only and cannot approve execution or financial publication.
+
+Python checkout bytes are pinned to LF through .gitattributes because source
+SHA-256 binds raw bytes; no fingerprint normalization or tolerance was introduced.
+
+Independent final review: 1102 offline Linux tests passed, zero skips, nine existing
+PySpark warnings. Acceptance does not authorize the proposed pilot or a provider adapter.
