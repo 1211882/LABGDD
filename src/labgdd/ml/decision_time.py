@@ -7,6 +7,8 @@ from labgdd.ml.availability import (
     AvailabilityEvidence,
     ReturnVintage,
     assess_availability,
+    evidence_inventory,
+    select_evidence,
     select_vintage,
     vintage_inventory,
 )
@@ -110,6 +112,18 @@ class DecisionCandidate:
             or self.lineage.evidence_kind != "synthetic_fixture"
             or type(self.horizon) is not int
             or self.horizon not in HORIZONS
+            or not all(utc(t) for t in (self.nominal_close, self.decision_at, self.target_origin))
+            or (self.feature_event_end is not None and not utc(self.feature_event_end))
+            or (
+                self.feature_materialized_at is not None
+                and (
+                    not utc(self.feature_materialized_at)
+                    or (
+                        self.feature_event_end is not None
+                        and self.feature_materialized_at < self.feature_event_end
+                    )
+                )
+            )
             or not self.session.session_open < self.nominal_close <= self.session.session_close
             or self.decision_at != self.policy.decision_at(self.nominal_close)
             or self.target_origin != self.policy.target_origin(self.nominal_close)
@@ -243,6 +257,23 @@ def simulate_decisions(
         ):
             raise ValueError("decision-time: contradictory raw-bar confirmation evidence")
         raw_by_id[e.observation_id] = e
+    all_evidence = evidence_inventory(
+        tuple(v.evidence for v in inventory) + tuple(raw_by_id.values())
+    )
+    evidence_by_id = {e.observation_id: e for e in all_evidence}
+    # Resolving a revision depends on its complete chain, not only the child's receipt.
+    available_by_id: dict[str, datetime | None] = {}
+    for e in all_evidence:
+        supporting = [e.conservative_available_at]
+        current = e
+        while current.supersedes_observation_id is not None:
+            current = evidence_by_id[current.supersedes_observation_id]
+            supporting.append(current.conservative_available_at)
+        available_by_id[e.observation_id] = (
+            max(t for t in supporting if t is not None)
+            if all(t is not None for t in supporting)
+            else None
+        )
     if len({v.evidence.provider for v in inventory} | {e.provider for e in raw_by_id.values()}) > 1:
         raise ValueError("decision-time: provider substitution")
     inventory_hash = _digest(
@@ -269,7 +300,9 @@ def simulate_decisions(
         chosen = select_vintage(tuple(values), label_snapshot_at)
         if chosen is not None:
             label_rows.append(
-                replace(chosen.observation, available_at=chosen.evidence.conservative_available_at)
+                replace(
+                    chosen.observation, available_at=available_by_id[chosen.evidence.observation_id]
+                )
             )
     # Accepted builder owns independent slot generation, financial target eligibility and RV.
     base = build_synthetic_dataset(lineage, sessions, tuple(label_rows))
@@ -296,6 +329,7 @@ def simulate_decisions(
                     if chosen is not None:
                         chosen_by_end[end] = chosen
             anchor: datetime | None = nominal
+            confirmation: AvailabilityEvidence | None = None
             if policy.kind == "last_confirmed":
                 # Confirm the raw bar, NOT its derived return. A late preceding close
                 # must block the current return window rather than select an easier past window.
@@ -309,6 +343,16 @@ def simulate_decisions(
                     ),
                     default=None,
                 )
+                if anchor is not None:
+                    confirmation = select_evidence(
+                        tuple(
+                            e
+                            for e in raw_by_id.values()
+                            if (e.symbol, e.session_id, e.bar_close)
+                            == (s.symbol, s.session_id, anchor)
+                        ),
+                        decision,
+                    )
             stale = anchor is not None and nominal - anchor > policy.max_staleness_minutes * MINUTE
             if stale:
                 anchor = None
@@ -326,17 +370,24 @@ def simulate_decisions(
                 if decision > s.session_close
                 else "no_confirmed_bar_within_staleness_bound"
                 if anchor is None
+                else "ambiguous_or_unconfirmed_raw_bar"
+                if policy.kind == "last_confirmed" and confirmation is None
                 else "insufficient_history"
                 if anchor < s.session_open + 61 * MINUTE
                 else "incomplete_or_unverified_feature_window"
                 if any(v is None or not v.observation.eligible for v in past)
                 else None
             )
-            availability = [v.evidence.conservative_available_at for v in past if v is not None]
+            availability = [
+                available_by_id[v.evidence.observation_id] for v in past if v is not None
+            ]
+            if confirmation is not None:
+                availability.append(available_by_id[confirmation.observation_id])
+            required_count = 61 if confirmation is not None else 60
             materialized = (
                 max(t for t in availability if t is not None)
                 + timedelta(seconds=policy.materialization_seconds)
-                if len(availability) == 60 and all(t is not None for t in availability)
+                if len(availability) == required_count and all(t is not None for t in availability)
                 else None
             )
             if reason is None and (materialized is None or materialized > decision):

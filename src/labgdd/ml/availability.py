@@ -212,77 +212,74 @@ class ReturnVintage:
         return _digest(asdict(self))
 
 
-def vintage_inventory(vintages: tuple[ReturnVintage, ...]) -> tuple[ReturnVintage, ...]:
-    if type(vintages) is not tuple:
+def evidence_inventory(
+    evidence: tuple[AvailabilityEvidence, ...],
+) -> tuple[AvailabilityEvidence, ...]:
+    """Validate immutable raw/derived revision graphs without authenticating their claims."""
+    if type(evidence) is not tuple:
         raise ValueError("availability: immutable inventory required")
-    by_id: dict[str, ReturnVintage] = {}
-    for v in vintages:
-        key = v.evidence.observation_id
-        if key in by_id and by_id[key] != v:
+    by_id: dict[str, AvailabilityEvidence] = {}
+    for e in evidence:
+        if type(e) is not AvailabilityEvidence:
+            raise ValueError("availability: unsupported evidence record")
+        if e.observation_id in by_id and by_id[e.observation_id] != e:
             raise ValueError("availability: contradictory observation identity")
-        by_id[key] = v
-    for v in by_id.values():
-        seen = {v.evidence.observation_id}
-        current = v
-        while current.evidence.supersedes_observation_id is not None:
-            key = current.evidence.supersedes_observation_id
+        by_id[e.observation_id] = e
+    for e in by_id.values():
+        seen = {e.observation_id}
+        current = e
+        while current.supersedes_observation_id is not None:
+            key = current.supersedes_observation_id
             parent = by_id.get(key)
-            if (
-                key in seen
-                or parent is None
-                or (
-                    parent.evidence.source,
-                    parent.observation.symbol,
-                    parent.observation.session_id,
-                    parent.observation.return_end,
-                )
-                != (
-                    v.evidence.source,
-                    v.observation.symbol,
-                    v.observation.session_id,
-                    v.observation.return_end,
-                )
-            ):
+            if key in seen or parent is None or _evidence_key(parent) != _evidence_key(e):
                 raise ValueError("availability: cyclic, dangling or foreign revision lineage")
             seen.add(key)
             current = parent
     return tuple(by_id[k] for k in sorted(by_id))
 
 
+def _evidence_key(e: AvailabilityEvidence) -> tuple[object, ...]:
+    return (e.source, e.symbol, e.session_id, e.bar_close, e.provider, e.feed, e.observation_kind)
+
+
+def select_evidence(
+    evidence: tuple[AvailabilityEvidence, ...], decision_at: datetime
+) -> AvailabilityEvidence | None:
+    """Select a unique fully known chain terminal; unknown parents and forks fail closed."""
+    if not utc(decision_at):
+        raise ValueError("availability: UTC decision required")
+    evidence = evidence_inventory(evidence)
+    if len({_evidence_key(e) for e in evidence}) > 1:
+        raise ValueError("availability: one logical observation key required")
+    known = {
+        e.observation_id: e
+        for e in evidence
+        if assess_availability(e, decision_at).simulation_eligible
+    }
+    usable = {}
+    for key, e in known.items():
+        current = e
+        while current.supersedes_observation_id in known:
+            current = known[current.supersedes_observation_id]
+        if current.supersedes_observation_id is None:
+            usable[key] = e
+    superseded = {e.supersedes_observation_id for e in usable.values()}
+    terminal = [e for key, e in usable.items() if key not in superseded]
+    return terminal[0] if len(terminal) == 1 else None
+
+
+def vintage_inventory(vintages: tuple[ReturnVintage, ...]) -> tuple[ReturnVintage, ...]:
+    if type(vintages) is not tuple:
+        raise ValueError("availability: immutable inventory required")
+    evidence = evidence_inventory(tuple(v.evidence for v in vintages))
+    by_id = {v.evidence.observation_id: v for v in vintages}
+    return tuple(by_id[e.observation_id] for e in evidence)
+
+
 def select_vintage(
     vintages: tuple[ReturnVintage, ...], decision_at: datetime
 ) -> ReturnVintage | None:
-    """Select a unique known terminal of an explicit revision graph, never receipt ordering."""
-    if not utc(decision_at):
-        raise ValueError("availability: UTC decision required")
-    vintages = vintage_inventory(vintages)
-    if (
-        len(
-            {
-                (
-                    v.evidence.source,
-                    v.observation.symbol,
-                    v.observation.session_id,
-                    v.observation.return_end,
-                )
-                for v in vintages
-            }
-        )
-        > 1
-    ):
-        raise ValueError("availability: one logical observation key required")
-    known = {
-        v.evidence.observation_id: v
-        for v in vintages
-        if assess_availability(v.evidence, decision_at).simulation_eligible
-    }
-    usable = {}
-    for key, v in known.items():
-        current = v
-        while current.evidence.supersedes_observation_id in known:
-            current = known[current.evidence.supersedes_observation_id]
-        if current.evidence.supersedes_observation_id is None:
-            usable[key] = v
-    superseded = {v.evidence.supersedes_observation_id for v in usable.values()}
-    terminal = [v for key, v in usable.items() if key not in superseded]
-    return terminal[0] if len(terminal) == 1 else None
+    """Reuse the shared revision boundary for derived returns, never receipt ordering."""
+    inventory = vintage_inventory(vintages)
+    selected = select_evidence(tuple(v.evidence for v in inventory), decision_at)
+    return next((v for v in inventory if v.evidence == selected), None)

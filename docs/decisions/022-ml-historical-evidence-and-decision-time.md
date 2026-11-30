@@ -1,6 +1,6 @@
 # ADR 022: Historical ML evidence and decision-time protocols
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-29
 - Depends on: accepted ADRs 014-021, measurement specification 2.0.0
 
@@ -124,7 +124,8 @@ mean-log portfolio substitution, threshold calibration, sector features or real 
 training. Unknown original availability, venue-specific IEX, unverified listing/entity/
 sector classification, revision finality and selection/survivorship bias remain explicit.
 
-Keep ADR022 Proposed. Before real acquisition approve membership scope, provider
+ADR022 acceptance covers bounded contracts only.
+Before real acquisition approve membership scope, provider
 rights/limits/costs, exact requests, calendar applicability, availability-verification
 mechanism, empirical clock policy and the preregistered scientific/holdout protocol.
 Historical backfill may support retrospective financial studies; it cannot manufacture
@@ -146,3 +147,75 @@ latest raw bar is already known: that incomplete window stays ineligible rather
 than falling back to an easier older window. Missing raw confirmation fails closed.
 Raw confirmation inventory fingerprints bind candidate identity; physical evidence
 order cannot change selection. These are synthetic claims, not a production verifier.
+
+
+## Independent scientific review contract (2026-11-30)
+
+Review reproduced seven baseline rejection failures and two additional revision-closure
+causal failures. Raw confirmations had bypassed revision-graph validation, raw receipt
+was omitted from computation timing, and candidate records could accept non-UTC
+representations or malformed optional timestamps on ineligible rows. Corrections share
+one raw/derived graph boundary: exact duplicate IDs are idempotent, contradictory IDs,
+cycles, dangling parents and changes of source/manifest/provider/feed/kind are rejected.
+Unique fully known terminals are selected as of D; same-time explicit chains remain
+ordered by their edges, never by arrival. Multiple roots/forks remain unresolved.
+
+Policy C first identifies the most recent raw event with known receipt by D. It must
+resolve that event's chain uniquely; ambiguity or an unknown parent blocks this slot
+rather than selecting an easier older event. Full sixty-return history remains a
+separate requirement. Staleness S is measured from nominal t to F; age at D is t-F+delta.
+Raw confirmation itself and every selected return's supporting revision ancestors enter
+materialization: maximum conservative closure availability plus explicit computation.
+A child received before its parent cannot imply earlier verifiable materialization.
+Label availability uses the same closure rule and a separately identified snapshot.
+These are internally consistent synthetic claims, not authenticated raw-receipt evidence.
+
+Independent positive-price paths derive log returns, all twelve predictors and each
+forward RV without calling production arithmetic as the sole oracle. Native tests map
+A/B/C feature/target endpoints to the existing accepted native finance engine and vary
+partition count and physical order. No production native new-clock engine is added.
+UTC validation applies to every supplied candidate clock, even on ineligible rows.
+
+Calendar/request/storage review independently regenerates 62 XNYS sessions, 720000
+nominal symbol-minutes, 123 nominal full-page requests and the maximum 930 HTTP
+attempts. The byte budget is an unmeasured assumption, not provider pricing. Existing
+membership covers only 30/1860 pairs; the remaining 1830 are not approved. No evidence
+establishes empirical regime coverage or scientific adequacy for the proposed quarter.
+A horizon extension, if justified prospectively, needs new dates, membership and approval;
+never select an extension because holdout results were favorable.
+
+Acceptance follows passed final independent gates and covers the evidence/clock
+contracts, read-only audit and methodological requirements. The study configuration
+stays proposed_not_authorized. Actual availability verification, empirical latency,
+request scope/costs, sampling adequacy, exact inferential/block/multiplicity choices,
+independent preregistration and holdout custody still need approval. A hashed draft is
+not an externally registered experiment. No acquisition, real fitting, authoritative ML
+publication, Sector authorization or Milestone17 follows from accepting this ADR.
+
+
+On ineligible policy-C rows, feature_event_end may retain the attempted latest-known
+raw endpoint while ambiguous_or_unconfirmed_raw_bar marks its unresolved chain.
+That diagnostic endpoint does not claim a confirmed financial feature. Primary
+feature reasons retain scope/session/decision/staleness precedence, followed by raw
+ambiguity, insufficient history, incomplete/unverified history and materialization.
+
+
+## Final acceptance evidence (2026-11-30)
+
+Accepted for the bounded evidence/clock contracts, read-only diagnostics and scientific
+requirements after independent review. Final exact-source offline Linux pytest passed
+942tests, zero skips, nine existing PySpark toJSON warnings in2188.15s (36m28s).
+Focused scalar review193passed157.66s; dedicated native review4passed87.49s with zero
+skips. Full testing includes all20native ML cases and all prior Gold/Silver/Sector /
+measurement regressions. Ruff, strict mypy118files, dependency consistency, build,
+isolated clean-wheel, security245files and exact118-Python-file source/index/test/build/
+wheel parity passed. SourceSHA256:
+f12b082e1d359d9548f55aeefbc8de5a5460302239d493b4cf1d9c995f8219ce.
+
+Both inherited implementation/documentation GitHub runs completed successfully on
+Ubuntu and Windows, independently queried. The approved pilot audit again found
+46800candidates,3960mathematical histories,5117financial targets and zeroPIT features.
+All nine newly reproduced failure cases are corrected. No original availability,
+statistical adequacy, empirical latency, real accuracy, acquisition, model fitting,
+publication or Milestone17 permission is granted. The date range, proposed folds,
+cohort extension and concrete inferential/holdout policy require separate approval.

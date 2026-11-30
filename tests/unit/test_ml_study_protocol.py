@@ -81,3 +81,46 @@ def test_holdout_partition_cannot_be_relabelled_as_training() -> None:
     changed = tuple((*r[:3], "train") if r[3] == "test" else r for r in p.sessions)
     with pytest.raises(ValueError):
         replace(p, sessions=changed)
+
+
+def test_independent_calendar_grid_and_request_storage_arithmetic() -> None:
+    import math
+
+    import exchange_calendars as xcals
+
+    p = load()
+    calendar = xcals.get_calendar("XNYS", start="2026-09-01", end="2026-11-27")
+    sessions = calendar.sessions_in_range("2026-09-01", "2026-11-27")
+    schedule = tuple(
+        (str(d.date()), calendar.session_open(d).isoformat(), calendar.session_close(d).isoformat())
+        for d in sessions
+    )
+    assert schedule == tuple(r[:3] for r in p.sessions)
+    lengths = [
+        (calendar.session_close(d) - calendar.session_open(d)).total_seconds() / 60
+        for d in sessions
+    ]
+    assert len(lengths) == 62 and lengths.count(390) == 61 and lengths.count(210) == 1
+    assert {"2026-09-07", "2026-11-26"}.isdisjoint(d[0] for d in schedule)
+    assert dict((r[0], r[1][11:16]) for r in schedule)["2026-10-30"] == "13:30"
+    assert dict((r[0], r[1][11:16]) for r in schedule)["2026-11-02"] == "14:30"
+    assert schedule[-1][2][11:16] == "18:00"
+    assert sum(lengths) * 30 == 720000
+    assert sum(math.ceil(m * 30 / 10000) for m in lengths) == 123
+    assert len(lengths) * 5 * 3 == p.max_http_attempts == 930
+    assert 720000 * 0.5 / 1024**2 == pytest.approx(0.34332275390625)
+    assert 720000 * 2 / 1024**2 == pytest.approx(1.373291015625)
+
+
+def test_proposal_loader_does_not_write_or_authorize(monkeypatch: pytest.MonkeyPatch) -> None:
+    def denied(*args: object, **kwargs: object) -> None:
+        raise AssertionError("read-only protocol unexpectedly attempted a write")
+
+    monkeypatch.setattr(Path, "write_bytes", denied)
+    monkeypatch.setattr(Path, "write_text", denied)
+    p = load()
+    assert p.current_declared_membership_symbol_sessions == 30
+    assert 30 * len(p.sessions) - p.current_declared_membership_symbol_sessions == 1830
+    assert (
+        not p.acquisition_authorized and not p.training_authorized and not p.publication_authorized
+    )

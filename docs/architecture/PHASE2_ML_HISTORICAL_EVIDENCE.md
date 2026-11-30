@@ -1,7 +1,8 @@
-# Milestone 16: Historical ML evidence protocol (Proposed)
+# Milestone 16: Historical ML evidence contracts and proposed study
 
-This document and ADR022 are a reviewable draft, not execution permission or an
-externally registered scientific protocol. No market API was called. No real model
+ADR022 accepts bounded contracts and scientific requirements after independent review.
+The study remains an unapproved draft, not execution permission or an externally
+registered scientific protocol. No market API was called. No real model
 or authoritative ML dataset is created. Accepted ADRs014-021, research references,
 financial measurements and publication registries remain unchanged.
 
@@ -117,7 +118,7 @@ provider's first publication. Unordered backfill snapshots cannot be ordered by 
 adjusting. Different adjustments require a separately approved dataset/experiment.
 
 As an explicitly unmeasured storage assumption,0.5-2KiB per candidate raw bar gives
-about0.35-1.37GiB for720000slots;3x total raw-and-working-copy budgeting gives roughly
+about0.34-1.37GiB for720000slots;3x total raw-and-working-copy budgeting gives roughly
 1.03-4.12GiB. Actual absence, response overhead, compression, revisions and replication
 change this. Measure a separately authorized bounded calibration before budgeting a
 campaign; no USD price or compressed-size guarantee is invented. Per-session publication
@@ -206,7 +207,8 @@ protocol. No holdout-access ledger or production enforcement service exists here
 
 ## Approval checklist before any real campaign
 
-Approve ADR022; wider versioned declared membership; listing/entity/calendar evidence;
+ADR022 is accepted for bounded contracts only. Before a real campaign approve
+wider versioned declared membership; listing/entity/calendar evidence;
 provider rights, costs and exact bounded requests; corporate-action and revision policy;
 original availability evidence and independent verifier; empirically justified decision
 clock/materialization/uncertainty bounds; study adequacy and frozen split/selection/
@@ -223,3 +225,64 @@ latest raw bar is already known: that incomplete window stays ineligible rather
 than falling back to an easier older window. Missing raw confirmation fails closed.
 Raw confirmation inventory fingerprints bind candidate identity; physical evidence
 order cannot change selection. These are synthetic claims, not a production verifier.
+
+
+## Independent review and scientific acceptance boundary
+
+The review closes raw/derived revision-validation and materialization gaps described
+in ADR022. `evidence_inventory` and `select_evidence` are shared by ReturnVintage and
+raw policy-C confirmation. A latest known raw event with an ambiguous chain remains
+ineligible; no older complete window is substituted. Materialization waits for the
+maximum conservative availability of every selected return, raw confirmation and
+required revision ancestor, plus explicit computation. An individual child's receipt
+is not proof that its full chain was resolvable then. Supporting raw-value references
+still require a future independent verifier; no production trust is introduced.
+
+Staleness is t-F, not D-F; the latter additionally includes delta. This explicit
+convention is the S used in the 60+S no-shared-return bound. The bound was checked
+for every integer S=0..60 and delta=0..59 seconds. Sharing an already-known boundary
+close is not future leakage, and disjoint return intervals do not prove independence.
+
+The proposed quarter includes calendar diversity, not demonstrated volatility-regime
+diversity or statistical adequacy. Before acquisition, justify prospective precision,
+usable coverage and dependence with development-only stability/power analysis. If
+insufficient, propose a new versioned horizon and scope before accessing a holdout;
+never choose dates or stop collection because test scores look favorable.
+
+For each H define the proposed paired loss contrast on a prespecified common eligible
+inventory: Delta_H = MAE(HAR-type) - MAE(persistence); superiority is Delta_H<0.
+Mean is an additional baseline and RMSE secondary. Prespecify pooled row weighting
+and per-symbol/session coverage, missing predictions and common-inventory attrition;
+no favorable survivor-only score may stand for all thirty research symbols.
+
+A concrete development-fold proposal (not execution approval) is:
+
+| Fold | Training dates inclusive | Evaluation dates inclusive |
+| --- | --- | --- |
+| 1 | 2026-09-01..2026-09-18 | 2026-09-21..2026-10-02 |
+| 2 | 2026-09-01..2026-10-02 | 2026-10-05..2026-10-16 |
+| 3 | 2026-09-01..2026-10-16 | 2026-10-19..2026-10-30 |
+
+Each fold fits its own transformations using training only, purges actual label ends,
+resets histories per session and retains the stated availability gates. Freeze model
+selection after development; no implicit refit using validation or final-test data.
+Any approved refit needs an explicit new training cutoff and updated fit lineage.
+Final holdout remains 2026-11-02..2026-11-27 and must be accessed only once after
+independent review and frozen choices. This task did not inspect its financial data.
+
+Whole-session, all-symbol joint resampling and multi-session sensitivity are proposed
+requirements, not implemented inference or a guarantee of valid confidence coverage.
+Before holdout access, independently justify and freeze block length, resampling/null
+method, uncertainty target and multiplicity family across four H and comparisons.
+No p-value, empirical power, regime coverage or forecast accuracy is claimed here.
+Preregistration custody, exact inferential choices and one-use holdout enforcement
+are unresolved approval requirements, not permissions supplied by ADR acceptance.
+
+Historical acquisition review confirms existing [start,end) project requests map to
+an inclusive provider end one microsecond earlier; retry attempts include the first
+HTTP attempt, and a page-limit failure cannot be terminal success. Raw successful
+responses and invalid observations are preserved before parsing; non-success bodies
+are deliberately not echoed as scientific evidence. Present request manifests cannot
+reconstruct original provider/client availability, per-attempt receipt histories or
+correction finality. Future contemporaneous evidence needs its own reviewed capture
+contract; no ingestion or Bronze schema is rebuilt by this review.

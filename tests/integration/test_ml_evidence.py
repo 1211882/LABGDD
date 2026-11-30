@@ -80,3 +80,57 @@ def test_optional_exact_pilot_bounded_reason_audit(spark: Any) -> None:
     assert before == tuple(sha256(p) for p in (manifest, registry, silver))
     print("Actual pilot feature reasons:", dict(result.feature_reasons))
     assert len(result.fingerprint) == 64
+
+
+@pytest.mark.parametrize("partitions", [1, 3])
+def test_independent_close_path_clock_mapping_matches_native_finance(
+    spark: Any, partitions: int
+) -> None:
+    from dataclasses import replace
+
+    from tests.unit.test_ml_evidence_review import close_path_fixture
+
+    s, lineage, returns, _ = close_path_fixture()
+    zero = tuple(replace(r, captured_at=r.return_end, available_at=r.return_end) for r in returns)
+    sf, rf = frames(spark, (s,), zero)
+    native = transform_synthetic_ml(
+        sf.repartition(partitions),
+        rf.orderBy("return_end", ascending=False).repartition(partitions),
+        lineage,
+    )
+    lookup = {
+        (r.origin.replace(tzinfo=s.session_open.tzinfo), r.horizon): r for r in native.collect()
+    }
+    assert len(lookup) == 520
+    for kind in ("bar_close", "delayed", "last_confirmed"):
+        latency = 0 if kind == "bar_close" else 20
+        policy = DecisionPolicy(
+            kind,
+            30 if kind == "delayed" else 0,
+            5 if kind == "delayed" else 0,
+            1 if kind == "last_confirmed" else 0,
+            "fixture://native-clock-review",
+        )
+        rows = simulate_decisions(
+            lineage,
+            (s,),
+            tuple(evidence.vintage(r, lineage, delay=latency) for r in returns),
+            policy,
+            label_snapshot_at=s.session_close + MINUTE,
+            bar_evidence=evidence.raw_bars(s, lineage, latency),
+        )
+        for row in rows:
+            if row.simulation_feature_eligible:
+                assert row.feature_event_end is not None
+                expected = lookup[row.feature_event_end, row.horizon]
+                assert expected.feature_eligible
+                assert row.features == pytest.approx(expected.features, abs=1e-12, rel=1e-10)
+            else:
+                assert row.features == (None,) * 12
+            target = lookup.get((row.target_origin, row.horizon))
+            expected_value = target.target if target is not None else None
+            if expected_value is None:
+                assert row.target is None
+            else:
+                assert row.target == pytest.approx(expected_value, abs=1e-12, rel=1e-10)
+            assert not row.strict_real_pit_eligible
