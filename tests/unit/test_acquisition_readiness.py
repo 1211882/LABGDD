@@ -78,7 +78,12 @@ def page(
 
 def audit(plan: AcquisitionPlan) -> PageAudit:
     u = plan.requests[0]
-    return PageAudit(u, ATTEMPT, (page(plan, payload(("AAPL",), u.request.start, 2)),))
+    return PageAudit(
+        u,
+        ATTEMPT,
+        (page(plan, payload(("AAPL",), u.request.start, 2)),),
+        inspected_at=NOW + timedelta(minutes=1),
+    )
 
 
 def test_exact_plan_expanded_scope_and_resource_bounds(plan: AcquisitionPlan) -> None:
@@ -89,6 +94,9 @@ def test_exact_plan_expanded_scope_and_resource_bounds(plan: AcquisitionPlan) ->
     e = plan.estimates()
     assert e["expected_symbol_minutes"] == 720000 and e["maximum_http_attempts"] == 930
     assert e["nominal_full_grid_pages"] == 123 and e["maximum_pages"] == 310
+    assert e["bronze_response_and_observation_files_nominal"] == 246
+    assert e["bronze_response_and_observation_files_max"] == 620
+    assert e["bronze_total_files_nominal"] == 432 and e["bronze_total_files_max"] == 806
     assert e["raw_bytes_upper_assumed"] == 1474560000
     assert e["estimated_total_bytes_upper"] == 4423680000
     assert e["response_payload_budget_bytes"] == 5200936960
@@ -188,7 +196,7 @@ def test_complete_synthetic_pages_and_separate_coverage(plan: AcquisitionPlan) -
         ordinal=2,
         token="next",
     )
-    result = PageAudit(u, ATTEMPT, (a, b)).summary()
+    result = PageAudit(u, ATTEMPT, (a, b), inspected_at=NOW + timedelta(minutes=1)).summary()
     assert result["transport_complete"] and result["valid_unique_slots"] == 11700
     assert result["missing_requested_slots"] == 0 and result["invalid_observations"] == 0
     assert not result["strict_pit_ready"] and not result["publication_authorized"]
@@ -203,7 +211,9 @@ def test_invalid_duplicates_conflicts_and_out_of_order_are_preserved(plan: Acqui
     bars = payload(("AAPL",), u.request.start, 2)
     first = bars["AAPL"][0]
     bars["AAPL"] += [first, {**first, "c": 100.5}, {**first, "c": -1}]
-    result = PageAudit(u, ATTEMPT, (page(plan, bars),)).summary()
+    result = PageAudit(
+        u, ATTEMPT, (page(plan, bars),), inspected_at=NOW + timedelta(minutes=1)
+    ).summary()
     assert result["observations"] == 5 and result["invalid_observations"] == 1
     assert result["duplicate_observations"] == 2 and result["conflicting_logical_keys"] == 1
     assert result["out_of_order_observations"] == 1
@@ -220,7 +230,7 @@ def test_failed_partial_or_substituted_evidence(plan: AcquisitionPlan, case: str
             if case == "checksum":
                 replace(p, payload_sha256="f" * 64)
             else:
-                PageAudit(plan.requests[1], ATTEMPT, (p,))
+                PageAudit(plan.requests[1], ATTEMPT, (p,), inspected_at=NOW + timedelta(minutes=1))
     else:
         ps = (p, replace(p, ordinal=2, request_token="again")) if case == "token" else (p,)
         err = (
@@ -234,6 +244,7 @@ def test_failed_partial_or_substituted_evidence(plan: AcquisitionPlan, case: str
             plan.requests[0],
             ATTEMPT,
             ps,
+            inspected_at=NOW + timedelta(minutes=1),
             final_error=err,
             failed_page_attempts=3 if case == "retry" else 0,
         )
@@ -350,7 +361,7 @@ def test_retry_and_receipt_accounting_cannot_be_forged(plan: AcquisitionPlan) ->
     p = replace(p, persisted_at=NOW + timedelta(seconds=1))
     second = page(plan, {}, ordinal=2, token="next")
     with pytest.raises(ValueError):
-        PageAudit(plan.requests[0], ATTEMPT, (p, second))
+        PageAudit(plan.requests[0], ATTEMPT, (p, second), inspected_at=NOW + timedelta(minutes=1))
 
 
 @pytest.mark.parametrize("case", ["mutable_memberships", "mutable_limitations", "reused_version"])
@@ -392,3 +403,143 @@ def test_lifecycle_clock_and_error_must_match_page_evidence(
         )
     with pytest.raises(ValueError):
         validate_lifecycle(a, events)
+
+
+@pytest.mark.parametrize("case", ["resource_overflow", "future_receipt", "failure_after_terminal"])
+def test_independent_review_rejections(plan: AcquisitionPlan, case: str) -> None:
+    with pytest.raises(ValueError):
+        if case == "resource_overflow":
+            replace(plan.limits, max_http_attempts=2**63)
+        elif case == "future_receipt":
+            a = audit(plan)
+            replace(
+                a,
+                pages=(
+                    replace(
+                        a.pages[0],
+                        received_at=NOW + timedelta(days=1),
+                        persisted_at=NOW + timedelta(days=1),
+                    ),
+                ),
+            )
+        elif case == "failure_after_terminal":
+            replace(audit(plan), final_error="retry_exhausted", failed_page_attempts=3)
+
+
+def test_resource_ceilings_are_explicit_identity_inputs(plan: AcquisitionPlan) -> None:
+    changed = replace(plan, limits=replace(plan.limits, max_http_attempts=931))
+    assert changed.fingerprint != plan.fingerprint
+    limits = changed.document()["resource_limits"]
+    assert isinstance(limits, dict) and limits["max_http_attempts"] == 931
+
+
+def test_every_pagination_failure_has_a_partial_trace(plan: AcquisitionPlan) -> None:
+    a = PageAudit(
+        plan.requests[0],
+        ATTEMPT,
+        (page(plan, {}, token="unexpected"),),
+        inspected_at=NOW + timedelta(minutes=1),
+    )
+    events = (
+        Transition("planned", NOW),
+        Transition("running", NOW),
+        Transition("partial", NOW, error="invalid_pagination_chain"),
+    )
+    assert validate_lifecycle(a, events)["simulated_state"] == "partial"
+
+
+@pytest.mark.parametrize("value", [0, -1, True, 1.5, float("nan"), 2**63])
+def test_resource_integer_domain(plan: AcquisitionPlan, value: Any) -> None:
+    with pytest.raises(ValueError):
+        replace(plan.limits, max_http_attempts=value)
+
+
+def test_derived_resource_overflow_is_rejected(plan: AcquisitionPlan) -> None:
+    with pytest.raises(ValueError):
+        replace(plan, limits=replace(plan.limits, raw_bytes_per_slot_max=2**63 - 1))
+
+
+@pytest.mark.parametrize("case", ["planned_with_evidence", "future_transition", "future_commit"])
+def test_inspection_cutoff_and_lifecycle_inventory(plan: AcquisitionPlan, case: str) -> None:
+    a = audit(plan)
+    with pytest.raises(ValueError):
+        if case == "planned_with_evidence":
+            validate_lifecycle(a, (Transition("planned", NOW),))
+        elif case == "future_transition":
+            validate_lifecycle(
+                a,
+                (
+                    Transition("planned", NOW),
+                    Transition("running", NOW),
+                    Transition("partial", NOW + timedelta(days=1), error="interrupted"),
+                ),
+            )
+        else:
+            replace(a, pages=(replace(a.pages[0], persisted_at=NOW + timedelta(days=1)),))
+
+
+def test_overlapping_pages_and_truncated_envelopes(plan: AcquisitionPlan) -> None:
+    u = plan.requests[0]
+    first = page(plan, payload(("AAPL",), u.request.start, 2), next_token="next")
+    second = page(
+        plan, payload(("AAPL",), u.request.start + timedelta(minutes=1), 2), ordinal=2, token="next"
+    )
+    result = PageAudit(u, ATTEMPT, (first, second), inspected_at=NOW).summary()
+    assert result["transport_complete"] and result["valid_unique_slots"] == 3
+    assert result["duplicate_observations"] == 1
+    raw = b'{"bars":'
+    broken = replace(first, payload=raw, payload_sha256=hashlib.sha256(raw).hexdigest())
+    a = PageAudit(u, ATTEMPT, (broken,), inspected_at=NOW)
+    assert not a.summary()["transport_complete"]
+    events = (
+        Transition("planned", NOW),
+        Transition("running", NOW),
+        Transition("partial", NOW, error="invalid_response_envelope"),
+    )
+    assert validate_lifecycle(a, events)["simulated_state"] == "partial"
+
+
+def test_independent_calendar_partition_and_request_inventory(plan: AcquisitionPlan) -> None:
+    # Independent civil-date expectations supplement the provider's schedule regeneration.
+    sessions = {r.session_id: r for r in plan.requests}
+    assert "2026-09-07" not in sessions and "2026-11-26" not in sessions
+    assert sessions["2026-10-30"].request.start.hour == 13
+    assert sessions["2026-11-02"].request.start.hour == 14
+    assert sessions["2026-11-27"].request.end.hour == 18
+    assert sum(r.expected_slots for r in plan.requests) == 720000
+    assert sum(r.expected_slots == 11700 for r in plan.requests) == 61
+    assert sum(r.expected_slots == 6300 for r in plan.requests) == 1
+    assert [
+        sum(s[3] == role for s in plan.study.sessions) for role in ("train", "validation", "test")
+    ] == [33, 10, 19]
+    for u in plan.requests:
+        assert u.request.start <= NOW and u.request.end <= NOW
+        assert (
+            datetime.fromisoformat(u.request.parameters()["end"]) + timedelta(microseconds=1)
+            == u.request.end
+        )
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        "http_401",
+        "http_403",
+        "redirect_rejected",
+        "response_too_large",
+        "invalid_retry_after",
+        "retry_after_exceeds_budget",
+        "storage_failed_uncommitted",
+    ],
+)
+def test_existing_adapter_failure_codes_are_preserved(plan: AcquisitionPlan, error: str) -> None:
+    a = PageAudit(
+        plan.requests[0], ATTEMPT, (), inspected_at=NOW, final_error=error, failed_page_attempts=1
+    )
+    events = (
+        Transition("planned", NOW),
+        Transition("running", NOW),
+        Transition("partial", NOW, error=error),
+    )
+    assert a.summary()["error"] == error
+    assert validate_lifecycle(a, events)["simulated_state"] == "partial"

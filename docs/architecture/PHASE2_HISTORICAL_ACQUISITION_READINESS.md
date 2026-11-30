@@ -1,6 +1,6 @@
 # Milestone 17: Proposed historical acquisition readiness
 
-ADR023 is Proposed. This is an offline approval package, not authority to acquire,
+ADR023 is Accepted for offline contracts only. This package grants no authority to acquire,
 train, inspect held-out prices or publish. All existing approved reference files,
 Gold/Silver/Bronze registries and financial evidence remain unchanged.
 
@@ -144,3 +144,45 @@ terms/entitlements/rate limits/licensing/costs, capacity/permissions, raw corpor
 revision policy, calendar/entity applicability, source availability strategy, empirical
 clock, scientific adequacy/inference and independent preregistration/holdout ownership.
 No current package can execute or approve itself. Do not begin Milestone18.
+
+
+## Independent review corrections
+
+ResourceLimits rejects booleans, nonintegers, nonpositive values and values above
+signed int64 (2^63-1). Derived budget overflow also fails closed. The complete limits
+are emitted in resource_limits and enter the plan fingerprint, alongside the original
+raw configuration digest. Nominal and maximum artifact counts are executable estimates.
+
+PageAudit requires keyword-only inspected_at in UTC. Receipt/persistence and lifecycle
+transitions cannot follow that explicit cutoff. It binds the audit identity; it is a
+caller-supplied inspection claim, not an authenticated clock. No wall-clock value is
+silently added. Attempts after terminal pagination and planned-only traces with
+already captured evidence are rejected. Every pagination failure has a controlled
+partial-state reason. Existing adapter HTTP status, redirect/size and retry-budget
+errors are preserved as controlled codes, never raw exception/provider text. Recovery
+remains a new UUID, never an in-place write.
+
+inspect_completed_manifest now requires explicit inspected_at and verifies exact
+retry policy, symbols/bounds, regenerated full calendar metadata, initial/terminal
+metadata consistency, run identity and chronology. Bounded raw response readback
+checks UTC physical schema, page/token/body identity, terminal pagination and SHA;
+reconstructs each observation identity/raw representation/domain validity from the
+original payload; compares physical rows and independently recomputed summary counts;
+and rechecks the immutable inventory. This is raw-evidence inspection, not driver-side
+collection of Spark financial results. Reads are bounded to five pages, 10000 rows/page,
+16MiB payload/page and 256MiB declared uncompressed Parquet content/file.
+
+Bronze v1 preserves only aggregate HTTP attempts and no separate per-page durable
+commit timestamps. The inspector checks aggregate bounds but cannot reconstruct those
+missing clocks or exact per-page retries. It does not invent them. PageAudit's supplied
+commit times remain synthetic/retrospective claims. A fabricated coherent fixture can
+pass integrity checks but gains no authenticated evidence or authority. Explicit cutoffs,
+hashes, local ownership and readback are not signatures or concurrency transactions.
+
+Present-day cohort selection over earlier dates can introduce survivorship/selection
+bias. Full declared coverage does not establish historical listing, entity continuity,
+sector membership or market coverage. Joint session resampling requires justified
+exchangeability/dependence blocks and stable sampling; Holm controls four valid primary
+p-values, not data snooping, invalid resampling or a larger undisclosed testing family.
+The primary across-symbol weighting and missingness estimand require independent review.
+No holdout custody ledger, prospective clock calibration or inference engine is added.

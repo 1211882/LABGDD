@@ -1,6 +1,8 @@
 """Read-only page/manifest and simulated recovery validation; never executes acquisition."""
 
 import hashlib
+import json
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -8,6 +10,7 @@ from uuid import UUID
 
 from labgdd.adapters.alpaca import AcquisitionError
 from labgdd.adapters.bronze import sha256
+from labgdd.adapters.calendar import xnys_snapshot
 from labgdd.adapters.silver import verify_bronze_manifest
 from labgdd.domain.market_bar import ContractError
 from labgdd.ml.acquisition_plan import PlannedRequest
@@ -24,7 +27,14 @@ ERRORS = {
     "repeated_response_page",
     "repeated_page_token",
     "http_failure",
-}
+    "invalid_pagination_chain",
+    "response_page_limit_exceeded",
+    "redirect_rejected",
+    "response_too_large",
+    "invalid_retry_after",
+    "retry_after_exceeds_budget",
+    "storage_failed_uncommitted",
+} | {f"http_{status}" for status in range(100, 600) if status != 200}
 STATES = {
     "planned",
     "running",
@@ -88,6 +98,7 @@ class PageAudit:
     unit: PlannedRequest
     attempt_id: UUID
     pages: tuple[PageEvidence, ...]
+    inspected_at: datetime = field(kw_only=True)
     final_error: str | None = None
     failed_page_attempts: int = 0
     evidence_kind: str = "synthetic_fixture"
@@ -95,7 +106,8 @@ class PageAudit:
     def __post_init__(self) -> None:
         r = self.unit.request
         if (
-            type(self.attempt_id) is not UUID
+            not utc(self.inspected_at)
+            or type(self.attempt_id) is not UUID
             or type(self.pages) is not tuple
             or len(self.pages) + int(self.failed_page_attempts > 0) > r.max_pages
             or self.evidence_kind not in {"synthetic_fixture", "retrospective_observations"}
@@ -118,12 +130,20 @@ class PageAudit:
                 or p.ordinal != i
                 or p.attempts > r.max_attempts
                 or p.received_at < r.end
+                or p.persisted_at > self.inspected_at
                 for i, p in enumerate(self.pages, 1)
             )
             or sum(p.attempts for p in self.pages) + self.failed_page_attempts
             > r.max_pages * r.max_attempts
         ):
             raise ValueError("acquisition evidence: invalid bounded attempt inventory")
+        if self.failed_page_attempts and self.pages:
+            try:
+                _, token = parse_page(self.pages[-1].payload)
+            except AcquisitionError:
+                token = None
+            if token is None:
+                raise ValueError("acquisition evidence: attempted request after terminal page")
 
     @property
     def fingerprint(self) -> str:
@@ -136,6 +156,7 @@ class PageAudit:
                 self.final_error,
                 self.failed_page_attempts,
                 self.evidence_kind,
+                self.inspected_at,
             )
         )
 
@@ -223,11 +244,17 @@ class PageAudit:
 
 
 def inspect_completed_manifest(
-    unit: PlannedRequest, manifest: Path, expected_sha256: str, *, expected_attempt_id: UUID
+    unit: PlannedRequest,
+    manifest: Path,
+    expected_sha256: str,
+    *,
+    expected_attempt_id: UUID,
+    inspected_at: datetime,
 ) -> str:
     """Reuse the physical Bronze verifier, plus exact planned scope; grants no authority."""
     if (
-        type(expected_attempt_id) is not UUID
+        not utc(inspected_at)
+        or type(expected_attempt_id) is not UUID
         or not _sha(expected_sha256)
         or sha256(manifest) != expected_sha256
     ):
@@ -244,7 +271,210 @@ def inspect_completed_manifest(
         or sha256(manifest) != expected_sha256
     ):
         raise ValueError("acquisition evidence: manifest outside planned scope")
+    expected_calendar = xnys_snapshot(unit.request.start.date(), unit.request.end.date()).metadata
+    acquisition = json.loads((manifest.parent / "acquisition.json").read_text(encoding="utf-8"))
+    expected_policy = {
+        "max_pages": unit.request.max_pages,
+        "max_attempts": unit.request.max_attempts,
+        "timeout_seconds": unit.request.timeout_seconds,
+    }
+    if (
+        d.get("calendar") != expected_calendar
+        or d.get("policy") != expected_policy
+        or d.get("symbols") != list(unit.request.symbols)
+        or d.get("run_id") != str(expected_attempt_id)
+        or d.get("project_start_inclusive") != unit.request.start.isoformat()
+        or d.get("project_end_exclusive") != unit.request.end.isoformat()
+        or not isinstance(acquisition, dict)
+        or acquisition.get("status") != "started"
+        or set(acquisition)
+        != {
+            "manifest_version",
+            "observation_identity_version",
+            "schema_version",
+            "acquisition_id",
+            "run_id",
+            "dataset_version",
+            "source",
+            "feed",
+            "timeframe",
+            "adjustment",
+            "parameters",
+            "project_start_inclusive",
+            "project_end_exclusive",
+            "started_at",
+            "calendar",
+            "membership_version",
+            "symbols",
+            "environment_versions",
+            "python_version",
+            "package_source_sha256",
+            "status",
+            "policy",
+        }
+        or not _sha(d.get("package_source_sha256"))
+        or any(d.get(k) != v for k, v in acquisition.items() if k != "status")
+        or d.get("error") is not None
+    ):
+        raise ValueError("acquisition evidence: contradictory acquisition metadata")
+    try:
+        started = datetime.fromisoformat(d["started_at"])
+        finished = datetime.fromisoformat(d["finished_at"])
+    except (ValueError, TypeError, KeyError):
+        raise ValueError("acquisition evidence: invalid manifest clocks") from None
+    if (
+        not utc(started)
+        or not utc(finished)
+        or not unit.request.end <= started <= finished <= inspected_at
+    ):
+        raise ValueError("acquisition evidence: impossible manifest chronology")
+    _inspect_pages(unit, manifest, d, expected_attempt_id, started, finished)
+    if sha256(manifest) != expected_sha256:
+        raise ValueError("acquisition evidence: changed manifest during inspection")
+    verify_bronze_manifest(manifest)
     return expected_sha256
+
+
+def _inspect_pages(
+    unit: PlannedRequest,
+    manifest: Path,
+    doc: Mapping[str, object],
+    identity: UUID,
+    started: datetime,
+    finished: datetime,
+) -> None:
+    """Bounded raw-evidence consistency, not authentication or inferred durable clocks."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    count = doc.get("pages")
+    attempts = doc.get("request_attempts")
+    artifacts = doc.get("artifacts")
+    if (
+        type(count) is not int
+        or not 1 <= count <= unit.request.max_pages
+        or type(attempts) is not int
+        or not count <= attempts <= count * unit.request.max_attempts
+        or not isinstance(artifacts, list)
+        or len(artifacts) != count * 2 + 2
+    ):
+        raise ValueError("acquisition evidence: invalid physical page/attempt inventory")
+    names = {"acquisition.json", "calendar.json"} | {
+        f"{kind}-{i:06d}.parquet"
+        for i in range(1, count + 1)
+        for kind in ("response", "observations")
+    }
+    if {a["path"] for a in artifacts} != names:
+        raise ValueError("acquisition evidence: substituted physical page inventory")
+    response_schema = pa.schema(
+        [
+            ("page", pa.int64()),
+            ("received_at", pa.timestamp("us", tz="UTC")),
+            ("request_token", pa.string()),
+            ("body", pa.binary()),
+            ("body_sha256", pa.string()),
+        ]
+    )
+    expected_token = None
+    previous_received = started
+    bodies: set[str] = set()
+    tokens: set[str] = set()
+    observed: dict[tuple[str, datetime], object] = {}
+    conflicts: set[tuple[str, datetime]] = set()
+    total = invalid = duplicates = 0
+    for i in range(1, count + 1):
+        paths = [
+            manifest.parent / f"{kind}-{i:06d}.parquet" for kind in ("response", "observations")
+        ]
+        files = [pq.ParquetFile(path) for path in paths]
+        if (
+            files[0].schema_arrow != response_schema
+            or files[0].metadata.num_rows != 1
+            or files[1].metadata.num_rows > 10000
+            or any(
+                sum(
+                    f.metadata.row_group(j).total_byte_size
+                    for j in range(f.metadata.num_row_groups)
+                )
+                > 256 * 1024 * 1024
+                for f in files
+            )
+        ):
+            raise ValueError("acquisition evidence: invalid or oversized physical page schema")
+        response = files[0].read().to_pylist()[0]
+        body, digest, received = (response[k] for k in ("body", "body_sha256", "received_at"))
+        if (
+            response["page"] != i
+            or response["request_token"] != expected_token
+            or type(body) is not bytes
+            or len(body) > 16 * 1024 * 1024
+            or not _sha(digest)
+            or hashlib.sha256(body).hexdigest() != digest
+            or digest in bodies
+            or not utc(received)
+            or not previous_received <= received <= finished
+        ):
+            raise ValueError("acquisition evidence: contradictory response identity/clock")
+        bodies.add(digest)
+        previous_received = received
+        try:
+            bars, token = parse_page(body)
+        except AcquisitionError:
+            raise ValueError("acquisition evidence: incomplete response envelope") from None
+        if (
+            sum(map(len, bars.values())) > 10000
+            or (token is None) != (i == count)
+            or token in tokens
+        ):
+            raise ValueError("acquisition evidence: incomplete or repeated pagination")
+        if token is not None:
+            tokens.add(token)
+        expected_token = token
+        expected_rows = []
+        for symbol, values in bars.items():
+            for index, raw in enumerate(values):
+                identifier = observation_id(identity, i, symbol, index, digest)
+                row: dict[str, object] = {
+                    "observation_id": identifier,
+                    "symbol": symbol,
+                    "raw_json": json.dumps(raw, default=str, sort_keys=True),
+                    "event_time": None,
+                    "valid": False,
+                    "reason": None,
+                    "session": "unclassified",
+                }
+                total += 1
+                try:
+                    bar = normalize_observation(raw, symbol, received, identifier)
+                    if symbol not in unit.request.symbols:
+                        raise ContractError("unexpected_symbol")
+                    if not unit.request.start <= bar.event_time < unit.request.end:
+                        raise ContractError("outside_requested_interval")
+                    row.update(event_time=bar.event_time, valid=True, session="regular")
+                    key = (symbol, bar.event_time)
+                    if key in observed:
+                        duplicates += 1
+                        if observed[key] != bar.ohlcv:
+                            conflicts.add(key)
+                    else:
+                        observed[key] = bar.ohlcv
+                except ContractError as error:
+                    row["reason"] = str(error)
+                    invalid += 1
+                expected_rows.append(row)
+        if files[1].read().to_pylist() != expected_rows:
+            raise ValueError("acquisition evidence: observations contradict raw response")
+    summary = {
+        "observations": total,
+        "invalid_observations": invalid,
+        "duplicate_logical_keys": duplicates,
+        "conflicting_logical_keys": len(conflicts),
+        "expected_regular_symbol_minutes": unit.expected_slots,
+        "observed_unique_regular_symbol_minutes": len(observed),
+        "missing_regular_symbol_minutes": unit.expected_slots - len(observed),
+    }
+    if any(type(doc.get(k)) is not int or doc[k] != v for k, v in summary.items()):
+        raise ValueError("acquisition evidence: manifest counts contradict raw evidence")
 
 
 @dataclass(frozen=True, slots=True)
@@ -280,6 +510,8 @@ def validate_lifecycle(
         type(events) is not tuple
         or not events
         or events[0].state != "planned"
+        or any(e.at > audit.inspected_at for e in events)
+        or (len(events) == 1 and (audit.pages or audit.failed_page_attempts))
         or previous_attempt_id is not None
         and (
             type(previous_attempt_id) is not UUID

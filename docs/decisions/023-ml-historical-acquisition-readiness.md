@@ -1,6 +1,6 @@
 # ADR 023: Offline historical acquisition readiness
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 - Depends on: accepted ADRs 014-022; measurement specification 2.0.0
 
@@ -9,7 +9,8 @@
 Provide practical dry-run planning, proposed expanded research membership, bounded
 resource estimates, page/manifest diagnostics and simulated lifecycle validation.
 No authenticated request, acquisition, production write, registry activation, real
-training, holdout inspection or Milestone18 is authorized. ADR023 stays Proposed.
+training, holdout inspection or Milestone18 is authorized. Acceptance is limited to
+the offline contracts; all actual execution and scientific approvals remain separate.
 
 ## Reuse and interfaces
 
@@ -109,3 +110,69 @@ counterfactual estimand, empirical clocks, adequacy/inference/selection and inde
 holdout custody before execution. Current package has eleven blockers and permanent
 execution_authorized=false. Keep accepted ADRs014-022 and all frozen financial
 artifacts/registries unchanged. Do not begin Milestone18.
+
+
+## Independent review correction contract (2026-11-30)
+
+The resource DTO accepts only positive signed-int64 values; derived budget overflow
+fails closed. Full resource ceilings enter canonical output/identity, so changing
+operational decisions cannot leave the plan hash unchanged. Normal nominal/maximum
+artifact counts are now explicit executable estimates, not only prose arithmetic.
+
+PageAudit and manifest inspection require an explicit UTC inspected_at cutoff.
+Receipt, persistence and trace events cannot follow it. This cutoff is supplied evidence,
+not a trusted measured clock. A planned-only trace cannot contain existing page evidence.
+A terminal page cannot be followed by another HTTP attempt. Pagination and existing
+adapter HTTP/redirect/size/retry/storage errors remain controlled, representable partial
+reasons. Partial/interrupted recovery still requires a new UUID and grants no approval.
+
+The manifest inspector additionally binds exact planned retry policy, symbols, bounds,
+regenerated complete calendar metadata, initial/terminal metadata and clock ordering.
+Bounded physical response readback verifies page/schema/body SHA/token chain and terminal
+completion. Original observation IDs and stored raw/validity/session rows are reconstructed
+from captured bytes using existing parsing/domain contracts. Manifest counters must agree.
+Recheck physical inventory and the pinned manifest after inspection. No financial formula,
+frozen schema, existing resolver or authoritative dataset changes.
+
+This inspection grants integrity evidence only. A coherent fabricated fixture remains
+unauthenticated. Bronze v1 cannot reconstruct missing per-page retry/commit facts; no
+synthetic clocks are inserted into original artifacts. Raw diagnostics may read bounded
+source pages in Python; production Spark financial rows are not collected. Local ownership
+and isolation are trusted; these checks are not signatures or a concurrent-writer transaction.
+
+Verified final review identities:
+- Source: 5ba0d5c9cc98682a0d5f6e52b822bcb624a85f76f7b49599a3e5075588572443.
+- Plan: fe8f00b8d7129c55c2841bf3d9dbd7a3213a6f5554404c134bd21fc0b61ce7cb.
+- Source-bound study: b5b8cceec67f5a2b8685d9dda4a52bec00d43a06451ae170d618566ffe8b62fa.
+- Unchanged scope: f7c4f0b2fbfbab6bbcab157f8fc93f30aa6c6f606752f965aeec273bef0b8c40.
+- Proposal JSON: 291c44b6e331f5e195eac42fc81dafe2ca9cf5833c7925043944b7508305c310.
+
+The 15602810880-byte threefold capture/working assumption fits the 17179869184-byte
+16GiB planning ceiling by1577058304bytes. This does not prove actual disk sufficiency,
+compression/JSON amplification, memory usage, network capacity or runtime enforcement.
+Provider limits/licensing/entitlements/costs remain unverified and block acquisition.
+Present-day cohort selection can cause survivorship bias. Historical entity/listing /
+sector truth is not established by complete declared membership. Session-block inference
+requires justified dependence/exchangeability assumptions and valid primary p-values;
+Holm does not repair data snooping or an undisclosed larger testing family. Empirical
+clock, weighting/missingness estimand, block/null method, power and holdout custody remain
+proposed. ADR acceptance covers offline contracts only.
+
+
+## Final independent acceptance evidence
+
+Accepted on 2026-11-30 for offline planning, evidence inspection and scientific protocol
+contracts only. Final exact-source Linux suite:1019 passed, zero skips, nine existing
+PySpark toJSON future-return-type warnings,2132.03s (35m32s), exit0. Network disabled;
+frozen data/source read-only. Includes native Spark physical/manifest, financial parity,
+ML availability/decision-time and prior authority/publication regressions. Focused final
+review:169 passed, one Windows-only native skip,44.20s; native execution is established
+by the complete Linux run, not that skip. Ruff, strict mypy123, dependencies, package,
+clean wheel,258-file security and exact123-Python-file source/index/test/build/wheel
+parity passed. Earlier interrupted run is superseded, never counted as passing.
+
+Acceptance approves no expanded membership, provider entitlement, acquisition, historical
+availability, empirical clock, statistical adequacy, holdout custody, real training,
+scientific registration, dataset/model publication, registry activation or Milestone18.
+The existing proposed study/scope/experiment configurations and all eleven acquisition
+blockers remain unchanged. No authenticated Alpaca request was made.

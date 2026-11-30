@@ -21,6 +21,7 @@ from labgdd.research.universe import ResearchMembership, ResearchUniverse, valid
 from labgdd.sector_policy import _sha
 
 PLAN_VERSION = "ml-acquisition-plan-v1"
+MAX_RESOURCE_INTEGER = 2**63 - 1
 BLOCKERS = (
     "acquisition_execution_not_authorized",
     "expanded_membership_not_approved",
@@ -206,7 +207,8 @@ class ResourceLimits:
     def __post_init__(self) -> None:
         if (
             any(
-                type(getattr(self, f.name)) is not int or getattr(self, f.name) <= 0
+                type(getattr(self, f.name)) is not int
+                or not 0 < getattr(self, f.name) <= MAX_RESOURCE_INTEGER
                 for f in fields(self)
             )
             or self.raw_bytes_per_slot_max < self.raw_bytes_per_slot_min
@@ -369,7 +371,7 @@ class AcquisitionPlan:
                 self.limits.max_capture_working_budget_bytes,
             ),
         )
-        if any(value > ceiling for value, ceiling in ceilings):
+        if any(value > MAX_RESOURCE_INTEGER or value > ceiling for value, ceiling in ceilings):
             raise ValueError("acquisition plan: resource ceiling exceeded")
 
     @property
@@ -379,15 +381,14 @@ class AcquisitionPlan:
     def estimates(self) -> dict[str, int | str]:
         n = self.study.proposed_symbol_minutes
         pages = sum(r.request.max_pages for r in self.requests)
+        nominal_pages = sum((r.expected_slots + 9999) // 10000 for r in self.requests)
         return {
             "logical_requests": len(self.requests),
             "maximum_pages": pages,
             "maximum_http_attempts": sum(
                 r.request.max_pages * r.request.max_attempts for r in self.requests
             ),
-            "nominal_full_grid_pages": sum(
-                (r.expected_slots + 9999) // 10000 for r in self.requests
-            ),
+            "nominal_full_grid_pages": nominal_pages,
             "expected_symbol_minutes": n,
             "raw_bytes_lower_assumed": n * self.limits.raw_bytes_per_slot_min,
             "raw_bytes_upper_assumed": n * self.limits.raw_bytes_per_slot_max,
@@ -409,6 +410,9 @@ class AcquisitionPlan:
             ),
             "bronze_terminal_manifests_per_attempt_inventory": len(self.requests),
             "bronze_response_and_observation_files_max": 2 * pages,
+            "bronze_response_and_observation_files_nominal": 2 * nominal_pages,
+            "bronze_total_files_nominal": 2 * nominal_pages + 3 * len(self.requests),
+            "bronze_total_files_max": 2 * pages + 3 * len(self.requests),
             "logical_session_partitions": len(self.requests),
             "additional_reacquisition_attempts_authorized": 0,
             "spark_assumption": "session_bounded_native_local2_no_driver_financial_collection",
@@ -424,6 +428,7 @@ class AcquisitionPlan:
             "source_sha256": self.study.processing_source_sha256,
             "scope_sha256": self.scope.fingerprint,
             "resource_configuration_sha256": self.resource_configuration_sha256,
+            "resource_limits": asdict(self.limits),
             "memberships": self.scope.membership_inventory(),
             "requests": tuple(r.document() for r in self.requests),
             "estimates": self.estimates(),
