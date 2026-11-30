@@ -1,0 +1,157 @@
+schema_version = "ml-expanded-research-scope-v1"
+status = "proposed_not_approved"
+version = "study-cohort-expanded-proposed-v1"
+valid_from = "2026-09-01T00:00:00+00:00"
+valid_to = "2026-11-28T00:00:00+00:00"
+classification_source = "config/project.toml project-defined research classification"
+limitations = ["listing_and_entity_history_unverified", "sector_classification_unverified", "selection_and_survivorship_bias", "candidate_not_publication_authority"]
+
+[[members]]
+symbol = "BA"
+sector = "Aerospace"
+entity_reference = "unresolved:BA"
+
+[[members]]
+symbol = "GE"
+sector = "Aerospace"
+entity_reference = "unresolved:GE"
+
+[[members]]
+symbol = "HEI"
+sector = "Aerospace"
+entity_reference = "unresolved:HEI"
+
+[[members]]
+symbol = "TDG"
+sector = "Aerospace"
+entity_reference = "unresolved:TDG"
+
+[[members]]
+symbol = "TXT"
+sector = "Aerospace"
+entity_reference = "unresolved:TXT"
+
+[[members]]
+symbol = "GD"
+sector = "Defense"
+entity_reference = "unresolved:GD"
+
+[[members]]
+symbol = "HII"
+sector = "Defense"
+entity_reference = "unresolved:HII"
+
+[[members]]
+symbol = "LMT"
+sector = "Defense"
+entity_reference = "unresolved:LMT"
+
+[[members]]
+symbol = "NOC"
+sector = "Defense"
+entity_reference = "unresolved:NOC"
+
+[[members]]
+symbol = "RTX"
+sector = "Defense"
+entity_reference = "unresolved:RTX"
+
+[[members]]
+symbol = "COP"
+sector = "Energy"
+entity_reference = "unresolved:COP"
+
+[[members]]
+symbol = "CVX"
+sector = "Energy"
+entity_reference = "unresolved:CVX"
+
+[[members]]
+symbol = "OXY"
+sector = "Energy"
+entity_reference = "unresolved:OXY"
+
+[[members]]
+symbol = "SLB"
+sector = "Energy"
+entity_reference = "unresolved:SLB"
+
+[[members]]
+symbol = "XOM"
+sector = "Energy"
+entity_reference = "unresolved:XOM"
+
+[[members]]
+symbol = "BAC"
+sector = "Financials"
+entity_reference = "unresolved:BAC"
+
+[[members]]
+symbol = "GS"
+sector = "Financials"
+entity_reference = "unresolved:GS"
+
+[[members]]
+symbol = "JPM"
+sector = "Financials"
+entity_reference = "unresolved:JPM"
+
+[[members]]
+symbol = "MS"
+sector = "Financials"
+entity_reference = "unresolved:MS"
+
+[[members]]
+symbol = "V"
+sector = "Financials"
+entity_reference = "unresolved:V"
+
+[[members]]
+symbol = "ABBV"
+sector = "Healthcare"
+entity_reference = "unresolved:ABBV"
+
+[[members]]
+symbol = "JNJ"
+sector = "Healthcare"
+entity_reference = "unresolved:JNJ"
+
+[[members]]
+symbol = "LLY"
+sector = "Healthcare"
+entity_reference = "unresolved:LLY"
+
+[[members]]
+symbol = "MRK"
+sector = "Healthcare"
+entity_reference = "unresolved:MRK"
+
+[[members]]
+symbol = "PFE"
+sector = "Healthcare"
+entity_reference = "unresolved:PFE"
+
+[[members]]
+symbol = "AAPL"
+sector = "Technology"
+entity_reference = "unresolved:AAPL"
+
+[[members]]
+symbol = "AMD"
+sector = "Technology"
+entity_reference = "unresolved:AMD"
+
+[[members]]
+symbol = "GOOGL"
+sector = "Technology"
+entity_reference = "unresolved:GOOGL"
+
+[[members]]
+symbol = "MSFT"
+sector = "Technology"
+entity_reference = "unresolved:MSFT"
+
+[[members]]
+symbol = "NVDA"
+sector = "Technology"
+entity_reference = "unresolved:NVDA"

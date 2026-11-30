@@ -1,0 +1,11 @@
+schema_version = "ml-acquisition-resources-v1"
+status = "proposed_not_authorized"
+max_logical_requests = 62
+max_http_attempts = 930
+max_symbol_minutes = 720000
+max_estimated_total_bytes = 5368709120
+max_response_budget_bytes = 6442450944
+max_capture_working_budget_bytes = 17179869184
+raw_bytes_per_slot_min = 512
+raw_bytes_per_slot_max = 2048
+working_multiplier = 3

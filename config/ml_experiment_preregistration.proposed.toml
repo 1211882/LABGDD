@@ -1,0 +1,39 @@
+schema_version = "ml-experiment-preregistration-proposal-v1"
+status = "proposed_not_registered"
+research_mode = "retrospective_counterfactual"
+decision_policy = "unselected_requires_empirical_evidence_and_review"
+strict_pit_ready = false
+models = ["persistence", "training_mean", "intraday_har_ols"]
+horizons = [5, 15, 30, 60]
+primary = "paired_MAE_HAR_minus_persistence_negative_favors_HAR"
+secondary = ["RMSE", "training_mean", "coverage_attrition", "per_symbol_session_horizon"]
+common_samples = "same_eligible_symbol_session_origin_horizon_target_and_label_vintage"
+selection = "development_validation_MAE_only_no_holdout_selection"
+preprocessing = "training_only_per_fold_no_implicit_validation_refit"
+purge = "actual_target_end_by_partition_cutoff"
+embargo = "at_least_60_plus_maximum_staleness_minutes_session_resets"
+resampling = "proposed_joint_all_symbol_session_blocks_with_multisession_sensitivity"
+block_length = "training_only_choice_pending_independent_review"
+multiplicity = "proposed_Holm_FWER_0.05_four_primary_horizons"
+adequacy = "prospective_power_precision_regime_coverage_not_established"
+holdout = "one_use_after_frozen_selection_independent_custody_unassigned"
+holdout_access_status = "unverified_no_access_ledger"
+train_start = "2026-09-01"
+train_end = "2026-10-16"
+validation_start = "2026-10-19"
+validation_end = "2026-10-30"
+test_start = "2026-11-02"
+test_end = "2026-11-27"
+
+[[folds]]
+train_end = "2026-09-18"
+evaluation_start = "2026-09-21"
+evaluation_end = "2026-10-02"
+[[folds]]
+train_end = "2026-10-02"
+evaluation_start = "2026-10-05"
+evaluation_end = "2026-10-16"
+[[folds]]
+train_end = "2026-10-16"
+evaluation_start = "2026-10-19"
+evaluation_end = "2026-10-30"
