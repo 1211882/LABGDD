@@ -3,3 +3,7 @@ docs/reference/PROJECT_AUDIT_AND_REBUILD_CONTEXT.md -text
 
 # Source fingerprints bind raw bytes; keep Python identical across checkouts.
 *.py text eol=lf
+
+# These manifests and configuration inputs are also bound by raw-byte fingerprints.
+config/**/*.toml text eol=lf
+docs/research/MILESTONE_18_PILOT_APPROVAL_PACKAGE.proposed.json text eol=lf

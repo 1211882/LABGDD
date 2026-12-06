@@ -487,7 +487,10 @@ def test_empty_response_is_snapshot_complete_with_gaps(tmp_path: Path, pilot: Pi
     assert b["observations"] == 0 and b["missing_regular_symbol_minutes"] == 780
 
 
-def test_early_close_and_winter_capture_with_explicit_synthetic_proposal(tmp_path: Path) -> None:
+@pytest.mark.parametrize("line_ending", ["\n", "\r\n"], ids=["lf", "crlf"])
+def test_early_close_and_winter_capture_with_explicit_synthetic_proposal(
+    tmp_path: Path, line_ending: str
+) -> None:
     from datetime import date
 
     from labgdd.adapters.calendar import xnys_snapshot
@@ -501,7 +504,7 @@ def test_early_close_and_winter_capture_with_explicit_synthetic_proposal(tmp_pat
         'validation_end = "2026-10-30"': 'validation_end = "2026-11-27"',
         'test_start = "2026-11-02"': 'test_start = "2026-11-30"',
     }
-    text = original.decode()
+    text = original.decode("utf-8").replace("\r\n", "\n").replace("\n", line_ending)
     for a, b in mapping.items():
         text = text.replace(a, b, 1)
     calendar = xnys_snapshot(date(2026, 9, 1), date(2026, 12, 1))
@@ -510,7 +513,8 @@ def test_early_close_and_winter_capture_with_explicit_synthetic_proposal(tmp_pat
         str(calendar.metadata["schedule_sha256"]),
     )
     study = tmp_path / "study.toml"
-    study.write_text(text)
+    study.write_bytes(text.encode("utf-8"))
+    assert study.read_bytes() == text.encode("utf-8")
     scope = tmp_path / "scope.toml"
     scope.write_text(
         (ROOT / "config/research_scope.expanded.proposed.toml")

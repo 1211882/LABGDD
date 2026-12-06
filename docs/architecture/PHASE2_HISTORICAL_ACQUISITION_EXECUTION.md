@@ -103,3 +103,26 @@ SHA-256 binds raw bytes; no fingerprint normalization or tolerance was introduce
 
 Independent final review: 1102 offline Linux tests passed, zero skips, nine existing
 PySpark warnings. Acceptance does not authorize the proposed pilot or a provider adapter.
+
+
+## Windows CI portability follow-up (2026-12-06)
+
+A fresh Windows CRLF checkout reproduced the alternate-calendar fixture failure:
+decoding raw CRLF then using write_text translated existing newlines a second time,
+producing invalid TOML. The fixture now writes its intended UTF-8 bytes directly and
+explicitly exercises both LF and CRLF. Production parsing remains strict and unchanged.
+
+Python checkout bytes already use LF. All config TOML (including nested configurations)
+and the current M18 proposal JSON now also use LF because their raw bytes enter
+provenance. No configuration values, approved registry bytes in Git or financial
+references were changed. Offline Git regressions force file materialization under
+core.autocrlf=false/true and compare exact index bytes, avoiding stat-cache false passes.
+The original byte-preserved historical audit rule is unchanged.
+
+This portability correction does not enable acquisition. The exact pilot remains
+AAPL/MSFT on 2026-09-15 and 2026-10-30, 1560 nominal slots, two logical requests,
+10 maximum pages and 30 attempts. All twelve operational approvals remain unresolved.
+There is no production transport/trust adapter or credential reader reachable from the
+production execution boundary. Authorization alone cannot make the present unconditional
+denial executable: a separately reviewed production integration is also required.
+Technical planning/synthetic readiness must not be reported as operational launch readiness.
