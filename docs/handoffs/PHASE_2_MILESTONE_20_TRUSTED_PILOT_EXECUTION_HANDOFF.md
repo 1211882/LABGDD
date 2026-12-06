@@ -4,8 +4,8 @@ Date: 2026-12-06. VERIFIED facts are directly executed/inspected; pending gates 
 
 ## 1. Executive Summary
 
-Status: Completed for bounded implementation and required local validation; Git/CI delivery
-receipt follows below. Implement the minimum approval-gated orchestration
+Status: Completed for bounded implementation, required local validation, authorized Git
+delivery and successful hosted Linux CI. Implemented the minimum approval-gated orchestration
 for the existing historical pilot, retaining default denial. Shared capture, trusted verifier
 contract, independent inspection and read-only preflight are implemented. No real trust root,
 issuer, signature, approval or production activation is supplied. ADR 026 is Proposed.
@@ -17,8 +17,15 @@ publication is authorized or performed.
 Canonical `C:\Users\Deus\Documents\LABGDD`, branch main; initially clean at
 `b4ea26cc316710e1309ec24bc083e3646b45793b`. Origin fetch/push:
 `https://github.com/1211882/LABGDD.git`. Fetch confirmed matching origin/main and
-fast-forward ancestry. No unrelated initial changes. Delivery is pending validation;
-no commit/tag/push for this task yet. No history rewriting. LABGDD_NEW is untouched.
+fast-forward ancestry. No unrelated initial changes. Implementation commit:
+`0a6601e88d9c0ba8f9ee26b40c1a6b8a5344a6d0`,
+`feat(ml): prepare trusted historical pilot execution`, exactly ten reviewed files.
+Normal push b4ea26cc..0a6601e8 succeeded; HEAD,origin/main and git ls-remote matched;
+working tree was clean. This handoff receives a separately validated documentation-only
+receipt for the verified Git/CI outcome. Its enclosing commit cannot contain its own SHA;
+the final response records exact final HEAD/remote identity and clean-tree confirmation.
+The receipt changes no tested source. No tags,force pushes,rebases or history rewriting.
+LABGDD_NEW is untouched.
 
 ## 3. Initial State and Dependencies
 
@@ -156,7 +163,7 @@ test_checkout_provenance,test_historical_adapter,test_ml_evidence,test_ml_eviden
 Complete network-disabled Linux run: **1235 passed,zero skips,9 warnings in2380.92s**,exit0.
 Warnings concern the future Spark DataFrame.toJSON return type; no test was weakened/skipped.
 Actual command: `docker run --rm --name labgdd-m20-full --hostname labgdd-sector`
-with --network none,--add-host labgdd-sector:127.0.0.1,--user10001; read-only native
+with `--network none --add-host labgdd-sector:127.0.0.1 --user 10001`; read-only native
 tracked-source volume mounted at /workspace and read-only canonical data at /workspace/data;
 working directory /workspace; PYTHONPATH=/workspace/src,PYTHONDONTWRITEBYTECODE=1,
 PYTHONUNBUFFERED=1,SPARK_LOCAL_IP=127.0.0.1 and exact Git safe.directory=/workspace.
@@ -165,8 +172,16 @@ Entrypoint: `python -m pytest -q -p no:cacheprovider` in dedicated test image
 `sha256:f4c471bea6a7a5c0578d2170a44c4ad860b48262b5b9c87f7064d508ad69add9`.
 Actual Linux versions:Python3.11.18,pytest9.0.2,Spark4.3.0,Arrow21.0.0,
 exchange_calendars4.11.2,tzdata2025.2. Native financial parity,authority,ML availability,
-transport/executor and all56 new authorization/orchestration tests executed. New CI receipt
-follows delivery; no earlier full/hosted count is reused.
+transport/executor and all56 new authorization/orchestration tests executed. No earlier
+full/hosted count is reused.
+Hosted [run47710629212](https://github.com/1211882/LABGDD/actions/runs/47710629212),
+head0a6601e88d9c0ba8f9ee26b40c1a6b8a5344a6d0,completed/success. Its only job,
+checks146275208661,and all18 steps completed/success,independently verified through GitHub
+API. This includes the single bounded pytest smoke,Ruff,mypy,security,dependencies,build,
+wheel and check CLIs. No Windows job and no full pytest invocation were added to CI.
+No hosted pytest count or unavailable log contents are inferred from step statuses.
+The documentation-only receipt falls under the existing workflow path exclusions and
+does not change the validated implementation.
 Final logs/state: `%TEMP%\labgdd-m20-final-o9e4yjdq` and `%TEMP%\labgdd-m20-state.json`.
 
 ## 10. Quantitative Results
@@ -195,7 +210,7 @@ environment key names only; nonemptiness/validity is explicitly unverified. Pref
 no UUID, output, write probe or transport and always reports blocked/all twelve requirements.
 Capacity/access are observations, not ownership/write proofs. Frozen authorities are unchanged.
 Fast CI remains Linux-only, one bounded pytest invocation; comprehensive validation stays local.
-Security/staged review is required before authorized normal commit/push; no approval tags.
+Security/staged review passed before the authorized normal commit/push; no approval tags.
 
 ## 13. Problems and Limitations
 
@@ -214,7 +229,8 @@ forecasting/scientific adequacy follows from this infrastructure test.
 ## 14. Current Project State
 
 Implemented/tested orchestration, shared capture, explicit evidence domains and read-only
-preflight; complete local gates passed. Git/CI delivery receipt follows. Public production execution remains
+preflight; complete local gates and hosted Linux CI passed,implementation committed/pushed.
+Public production execution remains
 closed. No new real evidence, publication authority or ML result exists.
 
 ## 15. Recommended Next Step
