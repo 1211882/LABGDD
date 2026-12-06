@@ -26,6 +26,10 @@ class Credentials:
     key: str = field(repr=False)
     secret: str = field(repr=False)
 
+    def headers(self) -> dict[str, str]:
+        """Use the same authentication convention for buffered and streamed requests."""
+        return {"APCA-API-KEY-ID": self.key, "APCA-API-SECRET-KEY": self.secret}
+
     @classmethod
     def from_environment(cls) -> "Credentials":
         key = os.environ.get("ALPACA_API_KEY", "")
@@ -90,10 +94,7 @@ class AlpacaREST:
         params = request.parameters()
         if token is not None:
             params["page_token"] = token
-        headers = {
-            "APCA-API-KEY-ID": self.credentials.key,
-            "APCA-API-SECRET-KEY": self.credentials.secret,
-        }
+        headers = self.credentials.headers()
         for attempt in range(request.max_attempts):
             self.attempts += 1
             try:

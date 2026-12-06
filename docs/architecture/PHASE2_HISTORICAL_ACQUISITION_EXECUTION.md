@@ -126,3 +126,26 @@ There is no production transport/trust adapter or credential reader reachable fr
 production execution boundary. Authorization alone cannot make the present unconditional
 denial executable: a separately reviewed production integration is also required.
 Technical planning/synthetic readiness must not be reported as operational launch readiness.
+
+
+## Milestone 19 proposed transport integration
+
+See Proposed ADR025. AlpacaStreamTransport is an exact-request HTTPS streaming adapter,
+using existing Credentials authentication and HistoricalRequest parameters. Offline tests
+connect the real stdlib HTTP parser over deterministic socket bytes to the accepted
+synthetic executor/Bronze/inspection path. No application import,constructor or dry-run
+reads credentials or opens a connection. No active production authorization,real-evidence
+producer or execution CLI is introduced; execute_production still denies unconditionally.
+The low-level transport's explicit open is an I/O primitive,not a permission boundary,
+like the pre-existing REST transport. Do not call it with live credentials here.
+
+AlpacaREST keeps retry/status ownership. The adapter bounds reads,uses verified fixed-host
+HTTPS,never follows redirects,retains partial bytes and censors credentials in metadata.
+Full operator/entitlement/cost/membership/storage/availability/execution approvals remain
+required. Future real orchestration must authenticate fresh exact scope and produce explicit
+real evidence; never route live capture through a synthetic-labeled test seam.
+
+After authorized capture, inspect Bronze/coverage, approve immutable Silver/individual
+Gold, calculate retrospective ML eligibility,freeze counterfactual timing,govern untouched
+holdout,validate persistence/training-mean/intraday HAR,compare paired MAE/RMSE and assess
+coverage/uncertainty before advanced models. No later operation is implemented or authorized.
