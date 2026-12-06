@@ -4,8 +4,8 @@ Date: 2026-12-06. VERIFIED facts are from this execution; pending checks are exp
 
 ## 1. Executive Summary
 
-Status: Completed for bounded corrections and full local cross-platform validation;
-Git delivery and new remote CI receipts follow below. Continue accepted Milestone 18 by
+Status: Completed for bounded corrections, full local cross-platform validation,
+authorized implementation delivery and successful Ubuntu/Windows GitHub CI. Continue accepted Milestone 18 by
 reproducing Windows pytest failures, applying bounded portability fixes and assessing
 pilot release readiness. A fresh CRLF checkout reproduced invalid TOML in the synthetic
 winter/early-close fixture. Exact checkout tests additionally exposed CRLF changes to
@@ -20,8 +20,13 @@ Canonical C:\Users\Deus\Documents\LABGDD; main; initially clean at
 48c3db0ff496af948e756d8ba3c08251e6625343. Origin fetch/push URL:
 https://github.com/1211882/LABGDD.git. Fetch verified origin/main matched HEAD and
 merge-base --is-ancestor origin/main HEAD returned 0. No unrelated initial changes.
-All five bounded files passed final local gates; implementation commit/push and new
-remote CI receipts will be recorded after authorized delivery.
+Implementation commit:e51734c8f8c3a65a8c4b3d6258b5c0d878edbd5c,
+fix(ci): restore Windows parity for acquisition execution, exactly five reviewed files.
+Normal push succeeded48c3db0f..e51734c8,main->origin/main. LocalHEAD,origin/main and
+independent git ls-remote matched the full implementationSHA; the tree was clean.
+This handoff receives a separately validated documentation-only delivery receipt.
+Its enclosing SHA/final remote identity are recorded in the final response because a
+commit cannot contain its own SHA. Source/test/config bytes remain frozen after gates.
 No tags, force push, rebase or history rewrite. LABGDD_NEW remains untouched.
 
 ## 3. Initial State and Dependencies
@@ -75,6 +80,8 @@ Pilot f72b24efe6d178b286d8c04eea3975c8f43e4f86a7247029a28b88093a29b5c3.
 Canonical proposal regenerated exactly:3562bytes, SHA256
 1ee5ca5e0f7523d1e90cf2b5173732c4e71c5f37f437f0e31b8ba7bfa2a65082.
 Runtime limits SHA256561b02ca3741c134df4aec8b597baabf1e7218264513bfe29a02686cface18d5.
+Unchanged project configuration SHA256:
+3e876b3a5c4bd33ea71a9db79eb71bf0abcc2e1e5a263fc516ec2970bd0c6aae.
 The corrected freshly materialized Windows snapshot matches the index for all128 Python
 files,24TOML configurations and this JSON:153 critical files. Original Python-only
 attributes already preserved all127 inherited Python files, but did not protect TOML/JSON.
@@ -132,8 +139,19 @@ labgdd-portability-test:with-git. Existing Windows native skips are unchanged; n
 was added to hide failures. Build and clean-wheel smoke passed for0.4.0; repository security passed270candidate files.
 All128Python files match exact worktree/index/test-snapshot bytes;61packaged modules
 match the wheel. WheelSHA256:62c07d87ec19c487a9bbf7ff02d3bdcb281658c97a9859c14cf39331cc3cfcbc.
-Both full Windows/Linux gates passed. Repository/staged security passed270files;
-final exact inventory/security/whitespace and remote ancestry are rechecked before commit.
+Both full Windows/Linux gates passed. Final repository/staged security passed270files;
+exact five-file inventory, whitespace and remote ancestry passed before commit.
+A final guard verified source/index/test-snapshot byte equality, unchanged protected
+source/config/ADR/reference files, branch/URLs/baseline and both platform exit0 receipts.
+New implementation CI:https://github.com/1211882/LABGDD/actions/runs/47683413427,
+head e51734c8f8c3a65a8c4b3d6258b5c0d878edbd5c. At the initial post-push check,
+both jobs were in_progress. Final API verification confirmed the workflow and both
+checks(ubuntu-24.04),job146189454132,and checks(windows-latest),job146189453808,
+completed/success on the exact implementation SHA. All required setup, dependency,
+format/lint/mypy,pytest,pip-check,build,clean-wheel,CLI and security gates completed.
+Remote pytest counts/logs were not retrieved; the exact local counts above are separate
+evidence. The documentation-only receipt triggers its own run, reported separately in
+the final response rather than falsely inferred successful.
 
 Commands executed (temporary roots are task-owned disposable directories):
 python -m venv <environment>; python -m pip install --require-hashes -r requirements-dev.lock;
@@ -187,8 +205,8 @@ Security and exact staged inventory are checked before any authorized commit/pus
 Public CI log access is unavailable, so local reproduction is independently verified
 rather than falsely described as retrieved remote traceback. Both final full Windows and offline Linux runs passed. The initial Linux environment
 failure and its exact-path runner correction remain recorded above.
-Fresh local Windows is not the GitHub-hosted runner image; post-push CI is necessary
-separate evidence. Original availability, IEX consolidated coverage, historical listing/
+Fresh local Windows is not the GitHub-hosted runner image; actual post-push Windows
+and Ubuntu CI both completed/success, establishing separate hosted verification. Original availability, IEX consolidated coverage, historical listing/
 sector truth, correction finality and empirical latency remain unverified. Local atomic
 hard links are not proven power-loss durability; synchronous callbacks cannot be forcibly
 preempted; quotas measure admitted bodies/writes, not wire/block allocation.
@@ -196,13 +214,14 @@ preempted; quotas measure admitted bodies/writes, not wire/block allocation.
 ## 14. Current Project State
 
 Confirmed portability defects are corrected. Focused, complete Windows/Linux and all
-local package/security/parity gates passed; Git delivery and new CI receipts follow. Planning and synthetic executor foundations exist,
+local package/security/parity gates passed. Implementation delivery is verified;
+new GitHub Actions passed on Ubuntu and Windows as recorded in section9. Planning and synthetic executor foundations exist,
 but operational real-pilot readiness remains blocked. An approval flag alone cannot
 unlock the unconditional denial or supply a missing reviewed production adapter.
 
 ## 15. Recommended Next Step
 
-Review this bounded fix and its new remote CI outcomes, then separately review the
+Review this bounded fix and its successful remote CI evidence, then separately review the
 trusted production integration and exact operational approval package. Require explicit
 provider/owner/storage/research and execution evidence before any real pilot. Do not
 start a new architecture milestone or acquisition automatically.
