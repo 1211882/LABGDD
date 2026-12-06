@@ -5,8 +5,8 @@ REPORTED evidence from earlier handoffs is identified separately.
 
 ## 1. Executive Summary
 
-Status: Completed for independent review and required local validation; Git delivery and
-hosted CI receipt follow below. Independently reviewed the bounded Alpaca
+Status: Completed for independent review, required local validation, authorized Git
+delivery and successful hosted Linux CI. Independently reviewed the bounded Alpaca
 streaming transport, executor integration, security and real-pilot readiness. Corrected
 five transport/input-integrity defects with deterministic offline regression tests.
 No financial formulas, temporal policies, production authorization or publication
@@ -18,9 +18,16 @@ production credential access, ML fitting, holdout inspection or Milestone 20 occ
 Canonical repository: `C:\Users\Deus\Documents\LABGDD`; branch `main`; starting clean
 HEAD `ad6130dd09844ff0030df142006d0a1bed48bae9`. Origin fetch/push URL:
 `https://github.com/1211882/LABGDD.git`. Initial fetch confirmed origin/main matched HEAD
-and fast-forward ancestry. No unrelated initial changes. Review changes are not yet
-committed/pushed; final Git receipt follows validation. No tags or history rewrites.
-The historical `LABGDD_NEW` repository is untouched.
+and fast-forward ancestry. No unrelated initial changes. Implementation commit:
+`55ab52c1381ea1dcc63a74e476965d3bdd6b82d6`,
+`fix(ml): independently validate Alpaca transport integration`, exactly six reviewed files.
+Normal push `ad6130dd..55ab52c1` succeeded. HEAD, origin/main and `git ls-remote` matched;
+working tree was clean. This handoff receives a separately validated documentation-only
+receipt commit to record the already verified Git/CI outcome. Its enclosing commit cannot
+contain its own SHA; exact final HEAD/remote SHA and clean-tree confirmation are recorded
+in the final response. No tags, rebases, force pushes or history rewrites.
+The historical `LABGDD_NEW` repository is untouched. Source/test bytes are unchanged by
+the receipt, so the complete Linux and hosted CI evidence applies to that implementation.
 
 ## 3. Initial State and Dependencies
 
@@ -156,8 +163,17 @@ PYTHONDONTWRITEBYTECODE=1, SPARK_LOCAL_IP=127.0.0.1 and exact Git safe.directory
 entrypoint `python -m pytest -q -p no:cacheprovider` in /workspace. Dedicated test image
 resolved to `sha256:f4c471bea6a7a5c0578d2170a44c4ad860b48262b5b9c87f7064d508ad69add9`.
 Full/focused/build/wheel logs are under `%TEMP%\labgdd-m19-review-5on07x7n`; temporary
-state is `%TEMP%\labgdd-m19-review-state.json`. CI delivery receipt follows below.
+state is `%TEMP%\labgdd-m19-review-state.json`.
 The previous implementation's 1,157-test result is not claimed for these fixes.
+
+Hosted [run 47700993983](https://github.com/1211882/LABGDD/actions/runs/47700993983),
+head `55ab52c1381ea1dcc63a74e476965d3bdd6b82d6`: completed/success. Its only job,
+`checks` (146244796868), completed/success; all 18 steps concluded success, verified through
+GitHub API. This includes the single bounded pytest smoke, Ruff, mypy, security, dependencies,
+build, wheel and check CLIs. No Windows job and no full pytest invocation were added to CI.
+Detailed hosted log download was unavailable; the job/step statuses, rather than an invented
+hosted test count, are reported. The documentation-only receipt is covered by the existing
+workflow path exclusions; it does not change the validated implementation.
 
 ## 10. Quantitative Results
 
