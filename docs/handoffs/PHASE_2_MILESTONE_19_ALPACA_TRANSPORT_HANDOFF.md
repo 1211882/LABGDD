@@ -4,8 +4,8 @@ Date: 2026-12-06. VERIFIED facts are executed/inspected; pending gates explicit.
 
 ## 1. Executive Summary
 
-Status: Completed for bounded implementation and all required local gates;
-Git delivery/hosted receipt recorded separately after execution. Added Alpaca-compatible HTTPS streaming transport using existing
+Status: Completed for bounded implementation,all required local gates and authorized
+implementation delivery and successful hosted Linux CI. Added Alpaca-compatible HTTPS streaming transport using existing
 request,credential,retry,executor,Bronze and inspector contracts. No new acquisition
 framework. Production remains unconditionally denied. ADR025 is Proposed. No credentials
 read,real acquisition,financial publication,ML fitting,holdout use or Milestone20.
@@ -17,8 +17,11 @@ Canonical C:\Users\Deus\Documents\LABGDD; main; combined task started clean at
 https://github.com/1211882/LABGDD.git. TaskA committed/pushed independently at
 b84679e445127952cb4ff0386d1825e329aef4da,ci: optimize GitHub Actions for fast Linux checks.
 Its Linux-only hosted run47687474088 completed/success before TaskB began.
-All TaskB local gates passed; its separate implementation commit/push and hosted run
-are recorded after authorized delivery. No tags,rewrites,unrelated initial changes
+Task B commit8f7a220b1c0e613c09cb0f5cd4b256ef3513b77c,
+feat(ml): integrate guarded Alpaca transport,exactly eight reviewed files. Normal push
+b84679e4..8f7a220b succeeded; HEAD,origin/main and git ls-remote matched; tree clean.
+This handoff and Task A receipt receive a separately validated documentation-only commit.
+Its enclosing SHA/final remote state are recorded in the final response. No tags,rewrites,unrelated initial changes
 or LABGDD_NEW modifications. Final SHA/push/CI/clean receipts follow after delivery.
 An enclosing documentation receipt cannot embed its own SHA; final response records it.
 
@@ -128,7 +131,14 @@ Final0.4.0sdist/wheel and isolated clean-wheel installation/import/module/consol
 ingestion CLI/pip-check passed. All130Python files match exact worktree/index/test bytes;
 62packaged modules match wheel. Final wheelSHA256:c111a9fbf3da73413389e8b1798f0a62c8fa93d540aae35af24f6ec3371fdbfa.
 Exact current pilot JSON regenerates byte-identically3562bytes. Repository/staged security
-passed276candidate/index files; final staged whitespace/scope/ancestry rechecked at delivery.
+passed276candidate/index files; final staged whitespace/exact8-file scope/ancestry passed.
+Immediately before commit,guards rechecked full Python index/worktree/test bytes,all
+protected files,Proposed025,branch/URL/baseline and passed comprehensive/focused receipts.
+Task B hosted run https://github.com/1211882/LABGDD/actions/runs/47693250689
+completed/success on exact8f7a220b1c0e613c09cb0f5cd4b256ef3513b77c;one Linux
+checks job,all workflow gates completed. This lightweight gate is separate evidence
+from the1157-test complete local suite. No Windows job exists by Task A design.
+The documentation-only receipt matches paths-ignore;no heavy workflow is expected.
 No unexecuted check claimed passed; routine CI remains lightweight and is not full-suite
 substitution. No production-image dependencies added.
 
@@ -181,7 +191,8 @@ ownership/isolation,not hashes as signatures. All production approvals remain un
 ## 14. Current Project State
 
 Transport mechanism implemented and all required focused,complete offline native,
-static,package,security and parity gates passed. Git delivery/hosted receipt follows. No active production path or authenticated trust adapter. More historical bars
+static,package,security and parity gates passed. Implementation commit/push verified;
+new lightweight hosted CI outcome is recorded separately above. No active production path or authenticated trust adapter. More historical bars
 alone cannot establish original PIT availability,statistical power or historical membership.
 
 ## 15. Recommended Next Step

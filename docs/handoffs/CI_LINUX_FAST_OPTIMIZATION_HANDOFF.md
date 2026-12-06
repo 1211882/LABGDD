@@ -4,16 +4,21 @@ Date: 2026-12-06.
 
 ## 1. Executive Summary
 
-Task A is implemented and locally validated: one bounded Linux integration gate replaces
-two routine full-suite platform jobs. No application/scientific behavior changed.
-Git delivery and hosted results are recorded separately after execution.
+Task A Completed:one bounded Linux integration gate replaces two routine full-suite
+platform jobs. No application/scientific behavior changed. Local validation and actual
+Linux-only hosted CI passed; normal commit/push verified before starting Task B.
 
 ## 2. Repository and Git State
 
 Canonical C:\Users\Deus\Documents\LABGDD; main; initially clean at
 03592ea26830fbff4b12f3c7bebfab0ce551b49e. Origin fetch/push:
 https://github.com/1211882/LABGDD.git. Fetch and fast-forward ancestry verified.
-Task A receives its own normal commit/push. No tags, rewrites or unrelated changes.
+Task A commit b84679e445127952cb4ff0386d1825e329aef4da,
+ci: optimize GitHub Actions for fast Linux checks,exactly three files. Normal push
+03592ea2..b84679e4 succeeded; HEAD,origin/main and git ls-remote matched; tree clean.
+Task B subsequently received its own separate8f7a220b1c0e613c09cb0f5cd4b256ef3513b77c.
+A documentation-only receipt updates both handoffs; final response records its SHA.
+No tags, rewrites or unrelated changes.
 An enclosing receipt cannot contain its own SHA; final response records it.
 LABGDD_NEW remains untouched.
 
@@ -65,7 +70,11 @@ confirmed one Ubuntu job/no matrix, one pytest, nine existing unit paths, cache 
 cancellation and representative included/excluded paths. Dedicated Linux smoke ran
 network-none/read-only/nonroot with exact /workspace Git trust:190passed7.55s,zero
 skips,exit0. Ruff format/lint and strict mypy passed128files. Repository scan passed
-271candidates before this report; staged count is recorded at delivery. Whitespace passed.
+271candidates before this report; final staged scan272index files passed. Whitespace,
+exact three-file scope,URL/branch/baseline and normal ancestry passed before commit.
+Hosted run https://github.com/1211882/LABGDD/actions/runs/47687474088 completed/success
+on the exact Task A SHA before Task B started. One Linux checks job; no Windows job.
+Run timestamps18:48:08Z..18:49:33Z:85seconds end-to-end including cold dependency work.
 Complete1105-suite intentionally not rerun for workflow-only changes. A combined
 documentation/staging command was rejected before execution; independent edits/checks
 preserve the same authorized scope without bypassing Git/security controls.
@@ -81,7 +90,8 @@ under tests/unit. Full offline Docker command is in CI_VALIDATION.md.
 
 Two1105-test platform jobs become one190-test routine smoke. Measured smoke7.55s;
 prior Linux2219.48s/Windows2191.03s are historical, not controlled speedup measurements.
-Hosted cold-install/cache-hit duration must be observed; no speedup ratio claimed.
+Actual first hosted workflow85seconds end-to-end. Cache-hit timing not separately
+isolated; no controlled speedup ratio claimed.
 
 ## 11. Architecture Decisions
 
@@ -103,8 +113,9 @@ owners must decide protection policy separately. No cache-hit performance guaran
 
 ## 14. Current Project State
 
-Workflow is locally validated. Hosted CI and Git receipts are separate evidence.
-Task B starts only after successful Task A validation and delivery.
+Workflow validated locally and through actual successful hosted Linux CI. Task B
+started after successful Task A delivery/CI and is documented separately. Routine
+workflow remains unchanged during Task B. Documentation-only receipt matches exclusions.
 
 ## 15. Recommended Next Step
 
