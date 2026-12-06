@@ -64,13 +64,18 @@ class _Stream:
             raise AcquisitionError("cancelled")
         if self._last >= deadline:
             raise AcquisitionError("duration_budget")
-        framing = {k.lower(): v for k, v in response.getheaders()}
+        framing: dict[str, str] = {}
+        for key, value in response.getheaders():
+            name = key.lower()
+            if name in framing and name in _HEADERS | {"transfer-encoding"}:
+                raise AcquisitionError("transport_protocol_error")
+            framing[name] = value
         if "transfer-encoding" in framing and (
             framing["transfer-encoding"].lower() != "chunked" or "content-length" in framing
         ):
             raise AcquisitionError("transport_protocol_error")
         self._closed = False
-        self._failure = False
+        self._failure: str | None = None
         self.status = response.status
         headers: dict[str, str] = {}
         for key, value in response.getheaders():
@@ -90,14 +95,14 @@ class _Stream:
             raise AcquisitionError("transport_protocol_error")
         if self._cancelled():
             raise AcquisitionError("cancelled")
+        if self._failure is not None:
+            raise AcquisitionError(self._failure)
         now = self._monotonic()
         if not math.isfinite(now) or now < self._last:
             raise AcquisitionError("clock_error")
         self._last = now
         if now >= self._deadline:
             raise AcquisitionError("duration_budget")
-        if self._failure:
-            raise AcquisitionError("transport_unavailable")
         if self.complete:
             return b""
         try:
@@ -107,15 +112,27 @@ class _Stream:
         except IncompleteRead as error:
             # Keep any prefix that crossed the boundary; report failure on next read.
             chunk = error.partial
-            self._failure = True
+            self._failure = "transport_unavailable"
             if not chunk:
                 raise AcquisitionError("transport_unavailable") from None
         except (OSError, HTTPException):
             raise AcquisitionError("transport_unavailable") from None
         if type(chunk) is not bytes or len(chunk) > maximum_bytes:
             raise AcquisitionError("transport_protocol_error")
-        self.complete = not self._failure and (not chunk or self._response.length == 0)
-        # Executor captures admitted bytes before its post-read deadline/cancel check.
+        after = self._monotonic()
+        if not math.isfinite(after) or after < self._last:
+            self._failure = "clock_error"
+        else:
+            self._last = after
+            if self._cancelled():
+                self._failure = "cancelled"
+            elif after >= self._deadline:
+                self._failure = "duration_budget"
+        # Return admitted bytes for forensic capture, but force another read to surface
+        # a late/cancelled/invalid attempt before framing can be declared complete.
+        self.complete = self._failure is None and (not chunk or self._response.length == 0)
+        if not chunk and self._failure is not None:
+            raise AcquisitionError(self._failure)
         return chunk
 
     def close(self) -> None:
@@ -149,6 +166,8 @@ class AlpacaStreamTransport:
     ) -> None:
         if type(requests) is not tuple or not 1 <= len(requests) <= 2:
             raise ValueError("stream transport: explicit bounded request inventory required")
+        if any(type(r) is not HistoricalRequest or type(r.symbols) is not tuple for r in requests):
+            raise ValueError("stream transport: immutable request inventory required")
         self._requests = tuple(replace(r) for r in requests)
         if len({tuple(sorted(r.parameters().items())) for r in requests}) != len(requests):
             raise ValueError("stream transport: repeated request inventory")
@@ -162,6 +181,8 @@ class AlpacaStreamTransport:
 
     def open(self, parameters: Mapping[str, str], timeout: float) -> _Stream:
         params = dict(parameters)
+        if any(type(k) is not str or type(v) is not str for k, v in params.items()):
+            raise AcquisitionError("transport_protocol_error")
         token = params.pop("page_token", None)
         matches = [r for r in self._requests if r.parameters() == params]
         if len(matches) != 1 or (
@@ -187,13 +208,17 @@ class AlpacaStreamTransport:
             raise AcquisitionError("clock_error")
         if token is not None:
             params["page_token"] = token
+        try:
+            target = _PATH + "?" + urlencode(sorted(params.items()))
+        except UnicodeError:
+            raise AcquisitionError("transport_protocol_error") from None
         connection: _Connection | None = None
         response: HTTPResponse | None = None
         try:
             connection = self._factory(timeout)
             connection.request(
                 "GET",
-                _PATH + "?" + urlencode(sorted(params.items())),
+                target,
                 headers=self._credentials.headers(),
             )
             sock = connection.sock  # Retain timeout control when HTTP closes/detaches socket.

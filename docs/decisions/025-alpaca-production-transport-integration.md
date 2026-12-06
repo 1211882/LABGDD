@@ -1,6 +1,6 @@
 # ADR 025: Guarded Alpaca-compatible streaming transport
 
-- Status: Proposed
+- Status: Accepted — bounded transport architecture only
 - Date: 2026-12-06
 - Depends on: accepted ADRs014-024; measurement2.0.0
 
@@ -111,7 +111,7 @@ approve new immutable Silver and individual Gold; calculate retrospective featur
 eligibility; freeze a counterfactual timing policy; govern train/validation/untouched
 holdout; run persistence,training-mean,intraday HAR baselines; compare paired MAE and
 secondary RMSE; assess uncertainty/coverage; only then consider advanced models.
-None of those later actions occurs here. ADR025 remains Proposed. No real acquisition,
+None of those later actions occurs here. ADR025 acceptance covers transport only. No real acquisition,
 Sector staging,holdout use,real fitting,financial authority activation or Milestone20.
 
 ## References consulted
@@ -122,3 +122,39 @@ Sector staging,holdout use,real fitting,financial authority activation or Milest
 
 Official provider docs confirm symbol-first pagination, inclusive bounds and limit across
 symbols; do not assume one page contains every requested symbol or every minute has a bar.
+
+
+## Independent review corrections (2026-12-06)
+
+Independent probes reproduced four initial failures:late final-body read could complete,
+conflicting repeated transfer encodings could be collapsed before validation,explicit
+null page_token could become absent,and mutable symbol lists could enter the inventory.
+Two additional Unicode-surrogate probes reproduced uncontrolled encoding errors after
+connection allocation. These are bounded transport/input-integrity defects; none enabled
+production authorization,which remains unchanged and always denies.
+
+Singleton framing/metadata fields are checked before collapsing headers. Only one chunked
+transfer encoding is accepted,with no Content-Length. Request inventory requires exact
+HistoricalRequest objects with immutable symbol tuples. Parameter values must be strings;
+null tokens fail. URL encoding must succeed before allocating the connection.
+
+Reads check the measured monotonic instant after the call as well as before it. Late,
+reversed-clock or cancelled bytes remain captured,but framing cannot become complete;
+a deferred controlled error surfaces without a second socket read. Empty late reads
+raise immediately. Retry policy remains solely AlpacaREST; no epsilon clock tolerance.
+These checks prevent late success,not forced preemption of foreign/DNS/TLS operations.
+
+Offline TLS inspection verifies fixed host/443,CERT_REQUIRED and check_hostname,with no
+socket connection. No account/entitlement or live TLS/provider validation is inferred.
+Independent review gates passed:74 local transport tests,371 focused Linux tests,and the
+complete network-disabled Linux suite(1179 passed,zero skips,9 Spark API warnings),plus
+Ruff,strict mypy,dependency/security checks,build and clean-wheel smoke. See the final
+Milestone19 review handoff for exact evidence and Git/CI receipts.
+
+## Acceptance boundary
+
+Accepted for the bounded transport architecture only. This decision does not authorize
+real acquisition,approve provider entitlement,expand historical membership,verify historical
+PIT,approve publication,permit real ML training or activate production execution.
+execute_production remains unchanged and unconditionally denies. The trusted approval
+verifier and real-capture orchestration remain separately reviewed future release work.

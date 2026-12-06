@@ -8,7 +8,7 @@ ml.acquisition_pilot.execute_production always denies, including approved=True c
 Synthetic fixtures alone invoke ml.acquisition_execution._execute_synthetic with an
 explicit PilotPlan, UUID, existing temporary output root, settings path, RuntimeLimits,
 cooperative injected transport, UTC/monotonic clock and cancellation predicate.
-There is no built-in provider implementation or environment authorization bypass.
+There is no active production orchestration or environment authorization bypass.
 
 ## Proposed pilot and read-only approval package
 
@@ -128,9 +128,9 @@ denial executable: a separately reviewed production integration is also required
 Technical planning/synthetic readiness must not be reported as operational launch readiness.
 
 
-## Milestone 19 proposed transport integration
+## Milestone 19 bounded transport integration
 
-See Proposed ADR025. AlpacaStreamTransport is an exact-request HTTPS streaming adapter,
+See Accepted ADR025(transport architecture only). AlpacaStreamTransport is an exact-request HTTPS streaming adapter,
 using existing Credentials authentication and HistoricalRequest parameters. Offline tests
 connect the real stdlib HTTP parser over deterministic socket bytes to the accepted
 synthetic executor/Bronze/inspection path. No application import,constructor or dry-run
@@ -149,3 +149,49 @@ After authorized capture, inspect Bronze/coverage, approve immutable Silver/indi
 Gold, calculate retrospective ML eligibility,freeze counterfactual timing,govern untouched
 holdout,validate persistence/training-mean/intraday HAR,compare paired MAE/RMSE and assess
 coverage/uncertainty before advanced models. No later operation is implemented or authorized.
+
+
+## Independent Milestone 19 review and pilot release path
+
+Review corrections reject mutable request symbols,null or unencodable tokens before
+connection allocation,and reject repeated response framing headers and late final-read
+completion. Preserve admitted prefixes and surface deferred errors without another socket read. No production guard,
+financial algorithm,quota engine,Bronze schema or authority registry is changed.
+
+Provider evidence classification (official documentation inspected2026-12-06):
+- Confirmed documented interface:fixed HTTPS bars endpoint,APCA headers,1Min,raw,IEX,
+  inclusive bounds,explicit asof,asc,page_token,limit across symbols. Results are ordered
+  by symbol then timestamp; pages may omit other requested symbols. Tokens must be followed.
+- Executable offline evidence:framing,scope,retry,limits,cancellation,cleanup and local
+  persistence/inspection. Synthetic sockets/loopback do not establish live service behavior.
+- Unverified for this account/use:subscription entitlement,actual IEX historical coverage,
+  market-data licensing,effective rate limits/cost exposure and correction finality.
+  Public subscription documentation is not evidence that a specific account has rights.
+- Assumptions pending pilot:continuation reaches a terminal snapshot within approved
+  quotas,and the account accepts these exact dated/asof requests. No minute coverage
+  guarantee or exhaustive provider-history/finality claim.
+
+Shortest remaining release path is a bounded operational integration,not another financial
+engine:establish and independently review a trusted verifier whose authenticated decision
+binds pilot/requests/provider/feed/timeframe,
+source/config/calendar/limits,canonical output root,operator,approval provenance,expiry/
+freshness and new-UUID immutable recovery. A controlled human-reviewed release can supply
+trusted approval evidence; no database or hosted authorization service is inherently
+required. A self-created file/hash/object/flag/environment value is not independent trust.
+Repeat verification before credentials,UUIDs and connection,and before completion.
+
+The release must connect that verified authority to a reviewed real-capture orchestrator
+reusing the accepted budget/Bronze engine and explicit real evidence classification.
+Current execute_production still denies and the existing synthetic seam is not that
+producer. Do not send live requests through it or relabel synthetic manifests. These two
+bounded release pieces and explicit acquisition permission are prerequisites to executing
+exactly the two-session pilot. After the final release code is reviewed,regenerate its
+source-bound pilot package and independently resolve all12checklist items. Approval of an
+earlier source fingerprint cannot authorize modified release code. These pieces are
+documented,not implemented/enabled in this review.
+After capture inspect all evidence/coverage and keep datasets pending independent approval;
+no automatic Silver/Gold authority,ML/holdout work or broader campaign.
+
+Sources:https://docs.alpaca.markets/us/reference/stockbars ;
+https://docs.alpaca.markets/us/docs/about-market-data-api ;
+https://docs.python.org/3.11/library/http.client.html .
