@@ -1,4 +1,4 @@
-"""Internal synthetic executor; production trust/transport are deliberately unavailable."""
+"""Shared bounded capture engine; production trust is supplied only by reviewed orchestration."""
 
 import hashlib
 import json
@@ -26,6 +26,7 @@ from labgdd.sector_policy import _canonical, _sha
 
 VERSION = "ml-acquisition-execution-evidence-v1"
 STOP_CODES = {
+    "authorization_invalid",
     "logical_request_budget",
     "attempt_budget",
     "page_budget",
@@ -63,10 +64,45 @@ class ResponseStream(Protocol):
     def close(self) -> None: ...
 
 
-class SyntheticTransport(Protocol):
-    """Cooperative bounded reader, supplied by tests only; no provider implementation."""
+class CaptureTransport(Protocol):
+    """Cooperative bounded stream; evidence domain and authority are separate."""
 
     def open(self, parameters: Mapping[str, str], timeout: float) -> ResponseStream: ...
+
+
+SyntheticTransport = CaptureTransport  # Compatibility for existing offline fixtures.
+
+
+@dataclass(frozen=True, slots=True)
+class _CaptureContext:
+    kind: str = "synthetic_fixture"
+    authorization_json: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.kind == "synthetic_fixture":
+            if self.authorization_json is not None:
+                raise ValueError("capture: legacy fixture cannot carry execution approval")
+        elif self.kind not in {"production_equivalent_fixture", "provider_capture"} or (
+            self.authorization_json is None or type(json.loads(self.authorization_json)) is not dict
+        ):
+            raise ValueError("capture: invalid evidence context")
+
+    @property
+    def authorized(self) -> bool:
+        return self.kind == "provider_capture"
+
+    @property
+    def stamp(self) -> dict[str, object]:
+        if self.kind == "synthetic_fixture":
+            return {"schema_version": VERSION, "evidence_kind": self.kind}
+        return {
+            "schema_version": "ml-authorized-acquisition-execution-evidence-v1",
+            "evidence_kind": self.kind,
+            "authorization": json.loads(self.authorization_json or "{}"),
+        }
+
+
+_LEGACY_CONTEXT = _CaptureContext()
 
 
 @dataclass(frozen=True, slots=True)
@@ -280,9 +316,12 @@ class _Fetcher:
         transport: SyntheticTransport,
         source_sha256: str,
         configuration_sha256: str,
+        context: _CaptureContext = _LEGACY_CONTEXT,
+        revalidate: Callable[[], None] = lambda: None,
     ):
         self.unit, self.identity, self.budget, self.transport = unit, identity, budget, transport
         self.unit_source, self.configuration_sha256 = source_sha256, configuration_sha256
+        self.context, self.revalidate = context, revalidate
         self.page = self.page_attempt = 0
         self.next_page = True
         self.seen_bodies: set[str] = set()
@@ -326,6 +365,8 @@ class _Fetcher:
                 try:
                     remaining = b.dispatch_ready()
                     started = b.now()
+                    self.revalidate()
+                    remaining = b.dispatch_ready()
                     b.dispatches += 1
                     dispatched = True
                     response = self.transport.open(parameters, min(timeout, remaining))
@@ -434,8 +475,7 @@ class _Fetcher:
                         error = "transport_protocol_error"
         ended = b.now()
         record = {
-            "schema_version": VERSION,
-            "evidence_kind": "synthetic_fixture",
+            **self.context.stamp,
             "request_id": self.unit.request_id,
             "acquisition_id": str(self.identity),
             "page": self.page,
@@ -492,7 +532,38 @@ def _execute_synthetic(
     clock: Clock,
     cancelled: Callable[[], bool] = lambda: False,
 ) -> ExecutionResult:
-    """Private trusted-test seam. No real transport/provider configuration is shipped."""
+    """Legacy offline seam; never used by production orchestration."""
+    return _execute_capture(
+        pilot,
+        execution_id=execution_id,
+        output_root=output_root,
+        settings_path=settings_path,
+        limits=limits,
+        transport=transport,
+        clock=clock,
+        credentials=Credentials("synthetic-fixture", "synthetic-fixture"),
+        context=_CaptureContext(),
+        revalidate=lambda: None,
+        cancelled=cancelled,
+    )
+
+
+def _execute_capture(
+    pilot: PilotPlan,
+    *,
+    execution_id: UUID,
+    output_root: Path,
+    settings_path: Path,
+    limits: RuntimeLimits,
+    transport: CaptureTransport,
+    credentials: Credentials,
+    context: _CaptureContext,
+    revalidate: Callable[[], None],
+    clock: Clock,
+    cancelled: Callable[[], bool] = lambda: False,
+) -> ExecutionResult:
+    """Single capture implementation shared by fixture and gated provider orchestration."""
+    revalidate()
     replace(pilot)  # Revalidate source, selection and holdout boundaries.
     if type(execution_id) is not UUID or output_root.is_symlink() or not output_root.is_dir():
         raise ValueError("execution: explicit UUID and existing owned output root required")
@@ -507,16 +578,15 @@ def _execute_synthetic(
         _json(
             root / "execution.json",
             {
-                "schema_version": VERSION,
+                **context.stamp,
                 "execution_id": str(execution_id),
                 "pilot": pilot.document(),
                 "source_sha256": pilot.parent.study.processing_source_sha256,
                 "configuration_sha256": pilot.parent.study.settings_sha256,
                 "publication_status": "pending_independent_review",
                 "limits": asdict(limits),
-                "evidence_kind": "synthetic_fixture",
                 "status": "running",
-                "execution_authorized": False,
+                "execution_authorized": context.authorized,
             },
             b,
         )
@@ -527,6 +597,7 @@ def _execute_synthetic(
             raise AcquisitionError("configuration_mismatch")
         for unit in pilot.requests:
             b.check()
+            revalidate()
             if sha256(settings_path) != pilot.parent.study.settings_sha256:
                 raise AcquisitionError("configuration_mismatch")
             if b.requests >= limits.max_logical_requests:
@@ -540,10 +611,10 @@ def _execute_synthetic(
                 transport,
                 pilot.parent.study.processing_source_sha256,
                 pilot.parent.study.settings_sha256,
+                context,
+                revalidate,
             )
-            client = AlpacaREST(
-                Credentials("synthetic-fixture", "synthetic-fixture"), fetcher, b.sleep
-            )
+            client = AlpacaREST(credentials, fetcher, b.sleep)
             result = acquire_historical(
                 settings,
                 unit.request,
@@ -568,6 +639,8 @@ def _execute_synthetic(
                 }
             )
         b.check()
+        revalidate()
+        b.check()
         if _source_sha256() != pilot.parent.study.processing_source_sha256:
             raise AcquisitionError("source_mismatch")
     except KeyboardInterrupt:
@@ -585,6 +658,8 @@ def _execute_synthetic(
     if status == "complete":
         try:
             b.check()
+            revalidate()
+            b.check()
             if _source_sha256() != pilot.parent.study.processing_source_sha256:
                 raise AcquisitionError("source_mismatch")
             if sha256(settings_path) != pilot.parent.study.settings_sha256:
@@ -598,7 +673,7 @@ def _execute_synthetic(
             root, None, "partial", "clock_error", b.attempts, b.dispatches, b.received, b.written
         )
     document = {
-        "schema_version": VERSION,
+        **context.stamp,
         "execution_id": str(execution_id),
         "pilot_sha256": pilot.fingerprint,
         "source_sha256": pilot.parent.study.processing_source_sha256,
@@ -606,7 +681,6 @@ def _execute_synthetic(
         "publication_status": "pending_independent_review",
         "limits": asdict(limits),
         "limits_sha256": limits.fingerprint,
-        "evidence_kind": "synthetic_fixture",
         "status": status,
         "error": error,
         "results": results,
@@ -619,7 +693,7 @@ def _execute_synthetic(
         "written_bytes_before_terminal": b.written,
         "elapsed_seconds": b.last_tick - b.started,
         "finished_at": finished,
-        "execution_authorized": False,
+        "execution_authorized": context.authorized,
         "publication_authorized": False,
         "strict_pit_ready": False,
         "original_historical_availability": "unknown",
@@ -643,8 +717,9 @@ def _inspect_execution(
     limits: RuntimeLimits,
     *,
     inspected_at: datetime,
+    context: _CaptureContext = _LEGACY_CONTEXT,
 ) -> dict[str, object]:
-    """Inspect synthetic execution evidence. Does not authenticate or approve it."""
+    """Inspect capture evidence mechanically; does not authenticate or approve it."""
     if (
         manifest.name != "manifest.json"
         or not utc(inspected_at)
@@ -655,20 +730,17 @@ def _inspect_execution(
     d = json.loads(manifest.read_text(encoding="utf-8"))
     identity = UUID(d["execution_id"])
     if (
-        d.get("schema_version") != VERSION
+        any(d.get(k) != v for k, v in context.stamp.items())
         or d.get("pilot_sha256") != pilot.fingerprint
         or d.get("source_sha256") != pilot.parent.study.processing_source_sha256
         or d.get("configuration_sha256") != pilot.parent.study.settings_sha256
         or d.get("publication_status") != "pending_independent_review"
         or d.get("limits") != asdict(limits)
         or d.get("limits_sha256") != limits.fingerprint
-        or d.get("evidence_kind") != "synthetic_fixture"
+        or d.get("execution_authorized") is not context.authorized
         or d.get("original_historical_availability") != "unknown"
         or d.get("status") not in {"partial", "complete"}
-        or any(
-            d.get(k) is not False
-            for k in ("execution_authorized", "publication_authorized", "strict_pit_ready")
-        )
+        or any(d.get(k) is not False for k in ("publication_authorized", "strict_pit_ready"))
     ):
         raise ValueError("execution inspection: inconsistent authority/scope")
     root = manifest.parent
@@ -709,16 +781,15 @@ def _inspect_execution(
     if d["status"] == "complete" and initial != json.loads(
         _canonical(
             {
-                "schema_version": VERSION,
+                **context.stamp,
                 "execution_id": str(identity),
                 "pilot": pilot.document(),
                 "source_sha256": d["source_sha256"],
                 "configuration_sha256": d["configuration_sha256"],
                 "publication_status": "pending_independent_review",
                 "limits": asdict(limits),
-                "evidence_kind": "synthetic_fixture",
                 "status": "running",
-                "execution_authorized": False,
+                "execution_authorized": context.authorized,
             }
         )
     ):
@@ -775,8 +846,7 @@ def _inspect_execution(
             or r.get("source_sha256") != d["source_sha256"]
             or r.get("configuration_sha256") != d["configuration_sha256"]
             or r.get("pilot_sha256") != pilot.fingerprint
-            or r.get("evidence_kind") != "synthetic_fixture"
-            or r.get("schema_version") != VERSION
+            or any(r.get(k) != v for k, v in context.stamp.items())
             or r.get("original_historical_availability") != "unknown"
         ):
             raise ValueError("execution inspection: attempt provenance")
@@ -971,7 +1041,7 @@ def _inspect_execution(
         raise ValueError("execution inspection: concurrent manifest change")
     return {
         "status": d["status"],
-        "evidence_kind": "synthetic_fixture",
+        "evidence_kind": context.kind,
         "publication_authorized": False,
         "strict_pit_ready": False,
         "manifest_sha256": expected_sha256,
@@ -985,11 +1055,12 @@ def inspect_execution(
     limits: RuntimeLimits,
     *,
     inspected_at: datetime,
+    context: _CaptureContext = _LEGACY_CONTEXT,
 ) -> dict[str, object]:
     """Controlled read-only inspection; untrusted malformed claims never grant authority."""
     try:
         return _inspect_execution(
-            manifest, expected_sha256, pilot, limits, inspected_at=inspected_at
+            manifest, expected_sha256, pilot, limits, inspected_at=inspected_at, context=context
         )
     except (ValueError, TypeError, KeyError, OSError, OverflowError, AcquisitionError):
         raise ValueError("execution inspection: invalid or substituted evidence") from None

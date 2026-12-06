@@ -55,6 +55,8 @@ def main() -> None:
                 "import labgdd.ml.acquisition_plan; import labgdd.ml.acquisition_evidence; "
                 "import labgdd.runners.acquisition_plan; "
                 "import labgdd.ml.acquisition_pilot; import labgdd.ml.acquisition_execution; "
+                "import labgdd.ml.acquisition_production; "
+                "import labgdd.runners.acquisition_preflight; "
                 "print('All package imports passed; zero mandatory runtime dependencies')",
             ],
             cwd=root,

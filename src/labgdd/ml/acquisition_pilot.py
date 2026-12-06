@@ -3,12 +3,16 @@
 import tomllib
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from labgdd.historical_config import HistoricalRequest
 from labgdd.ml.acquisition_plan import AcquisitionPlan
 from labgdd.processing.expected_gold import _source_sha256
 from labgdd.processing.sector_execution import _digest
 from labgdd.sector_policy import _sha
+
+if TYPE_CHECKING:
+    from labgdd.ml.acquisition_production import ProductionResult
 
 REQUIREMENTS = (
     "exact_inventory",
@@ -155,8 +159,8 @@ def approval_checklist(
     return {**definition, "decision_sha256": _digest(definition)}
 
 
-def execute_production(*args: object, **kwargs: object) -> None:
-    """No approval flag, environment setting or injected transport enables production."""
-    raise PermissionError(
-        "pilot: trusted provider and independent execution authorization unavailable"
-    )
+def execute_production(*args: object, **kwargs: object) -> "ProductionResult":
+    """Resolve only code-owned deployment trust; unconfigured releases always deny."""
+    from labgdd.ml.acquisition_production import _entry
+
+    return _entry(args, kwargs)

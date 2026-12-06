@@ -195,3 +195,45 @@ no automatic Silver/Gold authority,ML/holdout work or broader campaign.
 Sources:https://docs.alpaca.markets/us/reference/stockbars ;
 https://docs.alpaca.markets/us/docs/about-market-data-api ;
 https://docs.python.org/3.11/library/http.client.html .
+
+## Milestone 20 operational integration (Proposed ADR 026)
+
+The production gate now delegates to a code-owned deployment resolver. That resolver is
+unconfigured and returns no services: public execution still unconditionally denies, even
+when given approval flags, receipt objects or injected verifiers. No production trust root,
+key, issuer, signature, approval file or activation CLI is supplied.
+
+`ml.acquisition_production` prepares an exact source/config/calendar/limits/output/operator
+binding and requires a separately authenticated Authority verifier plus durable atomic
+single-use consumption. UUID assignment belongs to that authority after verification.
+The offline fixture authority exists only in tests. It provides no production permission.
+Private Python interfaces assume trusted code and cannot sandbox an in-process attacker.
+
+Authorized orchestration calls the shared `_execute_capture`, not `_execute_synthetic`.
+Existing retry/budget/fetcher/Bronze/inspection behavior is reused. Legacy synthetic schema
+is retained. New companion evidence explicitly distinguishes production-equivalent fixtures
+from any future provider capture; both remain pending, publication_authorized=false and
+strict_pit_ready=false. Repeated verification and independent post-capture inspection are
+required. Failed inspection never reports operation success or rewrites immutable evidence.
+
+Run the read-only preflight from the canonical repository with ingestion dependencies:
+
+```powershell
+python -m labgdd.runners.acquisition_preflight --config config/project.toml --operator unassigned
+```
+
+Exit 2/status blocked is expected. The report lists both requests, 1560 nominal slots,
+fingerprints, quotas, output/capacity/write requirements, existing execution names and all
+twelve approvals. Credential environment names may be reported; values, .env contents,
+nonemptiness and account validity are not inspected. No output directory, UUID or HTTP
+request is created. Capacity/access results are observations, not a permission/write proof.
+
+The output namespace is V2-owned data/historical_pilots. Failed/ambiguous consumption or
+capture requires independent authority resolution and a new authorization/UUID; no in-place
+resume, overwriting or automatic publication. A complete immutable capture can remain
+unverified if its independent inspection fails; the operation result must report failure.
+
+Next release requires independent ADR026 review, a real externally trusted issuer/verifier
+and durable revocation/consume deployment, final proposal regeneration after any code
+change, all twelve operational approvals and separate explicit acquisition authorization.
+No real capture or production activation occurs in Milestone 20.
