@@ -1,0 +1,11 @@
+{
+  "schema_version": "ml-pilot-trust-v1",
+  "issuer": "UNASSIGNED",
+  "operator_uid": 0,
+  "source_sha256": "0d0a208f2666b8174dbbbe7088f17fae4f6c40902b6deb3e68074d30de04397c",
+  "ledger_instance": "UNASSIGNED",
+  "allowed_signers": "/etc/labgdd/allowed-signers",
+  "release_root": "/etc/labgdd/releases",
+  "ledger": "/var/lib/labgdd/pilot/authority.sqlite",
+  "review_reference": "unattested"
+}

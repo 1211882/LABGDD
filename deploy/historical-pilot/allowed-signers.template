@@ -1,0 +1,3 @@
+# No trust key is provisioned. This comment-only template cannot verify a release.
+# An independent reviewer supplies the actual public key and issuer principal.
+# Restrict its namespace to labgdd-historical-pilot-v1. Never place private keys here.

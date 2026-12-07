@@ -1,0 +1,3 @@
+# Render the existing, independently assigned Linux account name; validate with visudo.
+Defaults:__OPERATOR_NAME__ env_reset,secure_path="/usr/sbin:/usr/bin:/sbin:/bin"
+__OPERATOR_NAME__ ALL=(root) NOPASSWD: NOSETENV: /usr/local/libexec/labgdd-pilot-authority verify *, /usr/local/libexec/labgdd-pilot-authority consume *

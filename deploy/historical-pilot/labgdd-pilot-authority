@@ -1,0 +1,3 @@
+#!/bin/sh
+# Install root-owned at the fixed path only after independent provisioning approval.
+exec /opt/labgdd/pilot/venv/bin/python -I -m labgdd.runners.pilot_authority "$@"

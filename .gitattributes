@@ -7,3 +7,6 @@ docs/reference/PROJECT_AUDIT_AND_REBUILD_CONTEXT.md -text
 # These manifests and configuration inputs are also bound by raw-byte fingerprints.
 config/**/*.toml text eol=lf
 docs/research/MILESTONE_18_PILOT_APPROVAL_PACKAGE.proposed.json text eol=lf
+
+# Linux deployment helpers/templates must remain executable with LF after Windows checkout.
+deploy/historical-pilot/** text eol=lf

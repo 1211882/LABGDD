@@ -1,0 +1,31 @@
+# Isolated verification only; never use this fixture image as production trust.
+ARG BASE_IMAGE=labgdd-authority-test:review
+FROM ${BASE_IMAGE}
+USER root
+COPY assets/requirements.lock /test-assets/requirements.lock
+COPY labgdd_v2-0.4.0-py3-none-any.whl /test-assets/
+RUN python -m pip download --only-binary=:all: --require-hashes \
+      -r /test-assets/requirements.lock -d /test-wheelhouse \
+    && python -m venv --copies /opt/labgdd/pilot/venv \
+    && /opt/labgdd/pilot/venv/bin/python -m pip install --no-index --no-compile \
+      --find-links=/test-wheelhouse --require-hashes -r /test-assets/requirements.lock \
+    && /opt/labgdd/pilot/venv/bin/python -m pip install --no-index --no-deps --no-compile \
+      /test-assets/labgdd_v2-0.4.0-py3-none-any.whl
+COPY assets /test-assets
+COPY config /opt/labgdd/pilot/project/config
+RUN install -d -m 0755 /usr/local/libexec /etc/labgdd/releases \
+    && install -d -m 0700 /var/lib/labgdd/pilot \
+    && install -m 0755 /test-assets/labgdd-pilot-authority /usr/local/libexec/labgdd-pilot-authority \
+    && install -m 0644 /test-assets/verify_installation.py /opt/labgdd/pilot/verify_installation.py \
+    && install -d -m 0700 -o 10001 -g 10001 /opt/labgdd/pilot/project/data
+RUN python - <<'PY'
+import pathlib,pwd,subprocess
+name=pwd.getpwuid(10001).pw_name
+raw=pathlib.Path('/test-assets/sudoers.template').read_text().replace('__OPERATOR_NAME__',name)
+path=pathlib.Path('/etc/sudoers.d/labgdd-pilot')
+path.write_text(raw);path.chmod(0o440)
+subprocess.run(['/usr/sbin/visudo','-cf',str(path)],check=True)
+PY
+USER 10001
+WORKDIR /opt/labgdd/pilot/project
+ENTRYPOINT ["/opt/labgdd/pilot/venv/bin/python"]
