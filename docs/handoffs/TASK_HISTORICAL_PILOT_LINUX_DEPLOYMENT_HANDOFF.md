@@ -5,8 +5,9 @@ scientific-suite results are inherited, not repeated. No production deployment i
 
 ## 1. Executive Summary
 
-Status: Completed for preparation and local offline verification; Git delivery is being
-finalized. Prepared minimum deployment
+Status: Completed for preparation, local offline verification, normal Git delivery and
+successful fast Linux CI.
+Prepared minimum deployment
 assets for an independently administrator-controlled Debian 12 VM or host, reusing ADR 026.
 Current Docker Desktop remains test-only: Windows/daemon control is not independent
 custody. No application/scientific code, accepted ADR, pilot or publication authority changed.
@@ -18,10 +19,14 @@ occurred. External provisioning, role assignments and execution approvals remain
 Canonical path `C:\Users\Deus\Documents\LABGDD`, branch main, initially clean at expected
 `7e9856bd560dc500575cb5c1eb214cc5a485a186`. Origin fetch/push is
 `https://github.com/1211882/LABGDD.git`; fetch confirmed matching origin/main. Bounded
-templates/documentation Git delivery is authorized only after validation; actual commit,
-normal push and final HEAD/remote/clean-tree facts will be recorded at completion. A commit
-cannot contain its own SHA. No unrelated initial changes, tags or history rewriting.
-LABGDD_NEW is untouched.
+templates/documentation Git delivery followed validation. Implementation commit:
+`a3106ab3767d91429988e43f651efe3267563351`,
+`feat(deploy): prepare protected historical pilot Linux assets`, exactly 12 reviewed files.
+Normal push `7e9856bd..a3106ab3` succeeded; HEAD, origin/main and git ls-remote matched and
+the tree was clean. This handoff receives a separately validated documentation-only Git/CI
+receipt. Its own SHA cannot be embedded in that commit; final HEAD/remote SHA and clean-tree
+facts are recorded in the final response. No unrelated initial changes, tags, force pushes
+or history rewriting. LABGDD_NEW is untouched.
 
 ## 3. Initial State and Dependencies
 
@@ -142,6 +147,13 @@ src/tests/scripts plus deploy/historical-pilot/verify_installation.py. Full scie
 suite/build was not repeated because application source/contracts and the wheel are unchanged.
 Fast Linux-only hosted workflow is unchanged; no full-suite/Windows jobs introduced.
 
+Hosted run [47863782601](https://github.com/1211882/LABGDD/actions/runs/47863782601),
+at exact implementation commit a3106ab3767d91429988e43f651efe3267563351, completed/success.
+Its single Ubuntu 24.04 checks job 146784547527 completed/success, verified through the GitHub
+API. This is the existing bounded smoke/quality/build/security workflow, not a hosted
+scientific-suite run. Subsequent receipt changes only this handoff, is excluded by existing
+workflow path filters and leaves every tested Python/build asset unchanged.
+
 ## 10. Quantitative Results
 
 Ten pinned ingestion dependencies; 13 installed distributions in isolated venv; 66 unchanged
@@ -189,8 +201,8 @@ remain unchanged. No claim of entitlement, correction finality, original PIT or 
 
 Deployment assets and isolated verification are complete; no production deployment or
 pilot execution. Public configuration template is disabled. Prior financial/publication
-authority stays frozen. Required local checks passed; documentation/Git delivery is being
-finalized. External target provisioning and execution permission remain unapproved.
+authority stays frozen. Required local checks passed and reviewed assets were committed/
+pushed. External target provisioning and execution permission remain unapproved.
 
 ## 15. Recommended Next Step
 
