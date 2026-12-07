@@ -21,9 +21,11 @@ Canonical repository `C:\Users\Deus\Documents\LABGDD`, main, initially clean at
 changes. Implementation commit: `faaea8bc2ce604cfbba79838ecc92997b0bb9982`,
 `feat(ml): validate and prepare trusted pilot release`, exactly 14 reviewed files. Normal
 push `072de9af..faaea8bc` succeeded; local HEAD, origin/main and git ls-remote matched,
-and the tree was clean. This handoff receives a separately validated documentation-only
-receipt recording those Git/CI outcomes; it changes no tested source. The enclosing receipt
-cannot contain its own SHA; the final response records the final HEAD/remote commit and
+and the tree was clean. Documentation receipt
+`0f3b511973d64d8a100d6e77233e47bb6100c370` recorded those Git/CI outcomes and was
+normally pushed with matching remote and clean tree. The final scope clarification also
+changes only this handoff. Its enclosing commit cannot contain its own SHA; the final
+response records the final HEAD/remote commit and
 clean-tree result explicitly. No tags, rebases, force pushes or history rewrites.
 The historical `LABGDD_NEW` repository is untouched.
 
@@ -186,7 +188,8 @@ receipt is excluded by existing workflow path filters and does not change tested
 
 ## 10. Quantitative Results
 
-Exact proposed pilot: two dates/requests, AAPL/MSFT, 1,560 nominal slots, IEX/1Min/raw,
+Exact proposed pilot: sessions 2026-09-15 and 2026-10-30, AAPL/MSFT in each session,
+two logical requests, 1,560 nominal slots, IEX/1Min/raw,
 session-date asof, 10000/asc, regular XNYS 13:30–20:00UTC/inclusive19:59:59.999999.
 Caps remain 10 pages, 30 HTTP attempts, 1,200s, 32 MiB received, 128 MiB cumulative writes,
 16 MiB per response, 64 KiB diagnostics and 64 MiB free margin. No scope expansion.
