@@ -5,11 +5,11 @@ prerequisites remain unverified. Evidence below binds the final frozen source.
 
 ## 1. Executive Summary
 
-Status: Completed for independent review, bounded implementation and local validation;
-authorized Git delivery is being finalized. Independently reviewed
+Status: Completed for independent review, bounded implementation, required local validation,
+authorized Git delivery and successful hosted Linux CI. Independently reviewed
 the M20 orchestration and added the minimal local signed-release deployment adapter behind
 the existing Authority interface. No production trust root, real release, credential access,
-market acquisition, publication, real model fitting or holdout inspection occurred. ADR026
+market acquisition, publication, real model fitting or holdout inspection occurred. ADR 026
 is Accepted for architecture/offline integration only. Scientific contracts and approved
 authority are unchanged; operational activation requires external dependencies and approval.
 
@@ -18,19 +18,23 @@ authority are unchanged; operational activation requires external dependencies a
 Canonical repository `C:\Users\Deus\Documents\LABGDD`, main, initially clean at
 `072de9afe871691cc4e9f038ac3c59765e798dd8`. Origin fetch/push is
 `https://github.com/1211882/LABGDD.git`; initial fetch/ancestry matched. No initial unrelated
-changes. Current implementation is staged but not committed/pushed; final identities and
-CI will be recorded after required gates. No tag, rebase or history rewrite is planned.
-The historical `LABGDD_NEW` repository is untouched. An enclosing commit cannot contain its
-own SHA; the final response records the final receipt commit explicitly.
+changes. Implementation commit: `faaea8bc2ce604cfbba79838ecc92997b0bb9982`,
+`feat(ml): validate and prepare trusted pilot release`, exactly 14 reviewed files. Normal
+push `072de9af..faaea8bc` succeeded; local HEAD, origin/main and git ls-remote matched,
+and the tree was clean. This handoff receives a separately validated documentation-only
+receipt recording those Git/CI outcomes; it changes no tested source. The enclosing receipt
+cannot contain its own SHA; the final response records the final HEAD/remote commit and
+clean-tree result explicitly. No tags, rebases, force pushes or history rewrites.
+The historical `LABGDD_NEW` repository is untouched.
 
 ## 3. Initial State and Dependencies
 
-Inherited accepted ADRs014–025, measurement2.0.0, shared capture engine, fixed-host Alpaca
+Inherited accepted ADRs 014–025, measurement 2.0.0, shared capture engine, fixed-host Alpaca
 streaming adapter, immutable Bronze/inspection, planning and twelve operational blockers.
-Read AGENTS, current ADR026, prior M19/M20 handoffs, architecture and relevant implementations.
-Prior hosted run47710629212 was independently checked completed/success; it is historical
-evidence, not validation of these changes. Local Python3.11.9 and dedicated Linux Python3.11.18,
-Spark4.3.0, PyArrow21, exchange_calendars4.11.2 and tzdata2025.2 are used. OpenSSH and sudo
+Read AGENTS, current ADR 026, prior M19/M20 handoffs, architecture and relevant implementations.
+Prior hosted run 47710629212 was independently checked completed/success; it is historical
+evidence, not validation of these changes. Local Python 3.11.9 and dedicated Linux Python 3.11.18,
+Spark 4.3.0, PyArrow 21, exchange_calendars 4.11.2 and tzdata 2025.2 are used. OpenSSH and sudo
 are new optional Linux release prerequisites, installed only in isolated test containers.
 No Python dependency, service, production image or hosted CI workflow changed.
 
@@ -71,7 +75,7 @@ new signed reference and UUID; no destructive resume or automatic retry of the o
 ## 6. Scientific and Mathematical Contracts
 
 No scientific formulas, eligibility, missingness, financial schemas or UTC/XNYS semantics
-changed. Preserve measurement2.0.0, H={5,15,30,60}, RV=sqrt(sum(r²)), full histories and
+changed. Preserve measurement 2.0.0, H={5,15,30,60}, RV=sqrt(sum(r²)), full histories and
 ADR022 A/B/C decision clocks. Historical REST receipt now cannot prove original publication
 or client receipt; strict PIT stays false. The unchanged thirty-symbol/six-sector cohort is
 declared research membership, not verified historical entity/listing/classification evidence.
@@ -120,27 +124,27 @@ test snapshots remain outside Git; test signatures are generated only in isolate
 
 ## 9. Validation Evidence
 
-Passed so far: Windows/Linux Ruff format/check; strict mypy138 files; dependency consistency;
-repository/index scanner289 files; actual canonical staged/working whitespace checks;
+Passed: Windows/Linux Ruff format/check; strict mypy (138 files); dependency consistency;
+repository/index scanner: 289 snapshot files and 290 final files; actual canonical staged/working whitespace checks;
 Linux package build and clean wheel installation/import/module/console/check-only ingestion
-CLI/pip checks outside the repository. All66 wheel Python modules match exact source bytes;
-wheel SHA25612e58357cfb38ab2bae08332aae51e03199ac59a3816d040f0b0c1c395223710.
-The focused run completed390 passed/one Spark setup error in1,063.42s. The error was
+CLI/pip checks outside the repository. All 66 wheel Python modules match exact source bytes;
+wheel SHA-256: 12e58357cfb38ab2bae08332aae51e03199ac59a3816d040f0b0c1c395223710.
+The focused run completed with 390 passed/one Spark setup error in 1,063.42s. The error was
 container hostname DNS (UnknownHostException), caused by omitting the isolated loopback
 hostname configuration from that command. Rerunning the exact affected test with
 --hostname labgdd-sector --add-host labgdd-sector:127.0.0.1 and SPARK_LOCAL_IP=127.0.0.1
-passed in13.97s. All391 focused cases are therefore covered by passing executions;
+passed in 13.97s. All 391 focused cases are therefore covered by passing executions;
 the initial errored invocation is explicitly not a passing suite. Zero focused skips.
-The full suite used that configuration from the start and passed1,258 tests, zero skips,
-nine existing pinned-PySpark toJSON API warnings in2,590.07s (43m10s), exit0. It covers
+The full suite used that configuration from the start and passed 1,258 tests, zero skips,
+nine existing pinned-PySpark toJSON API warnings in 2,590.07s (43m10s), exit 0. It covers
 the complete transport/executor/Bronze/authorization suite, native physical/financial parity,
 publication/authority regressions and scientific availability contracts against exact source.
 
 Executed final isolated root privilege probe: actual root-protected config/key/helper/ledger,
 actual sudo authentication, successful synthetic capture with two mocked provider opens,
 zero real market requests, denied replay and unchanged capture. Source matched final SHA.
-Initial twenty signature tests passed in285.06s before three additional second-transaction
-regressions; all23 pass within the final focused run. Tests include foreign key/namespace/signature,
+Initial twenty signature tests passed in 285.06s before three additional second-transaction
+regressions; all 23 pass within the final focused run. Tests include foreign key/namespace/signature,
 changed scope/source/limits/destination/operator, expiry/revocation, missing/corrupt/state
 instance mismatch, spawned concurrent consumers and killed durable reservation.
 Inherited orchestration tests additionally cover credentials failure, HTTP/errors/budgets,
@@ -153,7 +157,7 @@ layer, without changing production; initial-index whitespace checking misclassif
 historical reference line endings, corrected by checking the real canonical parent diff.
 No frozen reference bytes were changed or security failure suppressed. Git-normalized
 non-bound text and raw-bound source/config bytes are distinguished. Source/index/snapshot
-raw parity covers138 Python files;289 tracked snapshot files match exact index bytes.
+raw parity covers 138 Python files; 289 tracked snapshot files match exact index bytes.
 
 Actual commands include python -m ruff format --check ., python -m ruff check ., python -m
 mypy, python -m pip check, python scripts/check_repository.py [--staged], python -m build
@@ -162,29 +166,37 @@ config/project.toml, git diff --cached --check and git diff --check. Linux conta
 with --network none, source/data read-only; signing fixtures are temporary and synthetic.
 
 The full container executes `python -m pytest -q -p no:cacheprovider` from the exact
-Git-index snapshot, --user10001, --hostname labgdd-sector,
+Git-index snapshot, --user 10001, --hostname labgdd-sector,
 --add-host labgdd-sector:127.0.0.1, SPARK_LOCAL_IP=127.0.0.1, PYTHONPATH=/workspace/src,
 PYTHONDONTWRITEBYTECODE=1 and explicit Git safe.directory=/workspace. Full collection
-independently returned1,258 tests. The dedicated authority-test image identity is
+independently returned 1,258 tests. The dedicated authority-test image identity is
 sha256:0bd0aaf499277e3f179fab988aca08ebaffb7307b3e07b592ad5b584e353e046.
 The root probe executes `python scripts/probe_pilot_privileges.py` in that image with
---network none, --user0, read-only snapshot and LABGDD_ISOLATED_AUTHORITY_PROBE=1. It
+--network none, --user 0, read-only snapshot and LABGDD_ISOLATED_AUTHORITY_PROBE=1. It
 provisions only that disposable container. The additional tools layer installs the existing
 requirements-dev.lock with --require-hashes; network is disabled again for all validation.
+
+Hosted evidence: [GitHub Actions 47721118478](https://github.com/1211882/LABGDD/actions/runs/47721118478)
+at exact implementation commit faaea8bc2ce604cfbba79838ecc92997b0bb9982 completed/success;
+the single Ubuntu 24.04 `checks` job 146308775777 completed/success, verified through the
+GitHub API. The unchanged fast workflow runs bounded core smoke and quality/build/security
+steps. No Windows job and no hosted full-suite run exist by design. The 1,258-test full
+result is local offline Linux evidence, not an invented hosted count. The documentation-only
+receipt is excluded by existing workflow path filters and does not change tested source.
 
 ## 10. Quantitative Results
 
 Exact proposed pilot: two dates/requests, AAPL/MSFT, 1,560 nominal slots, IEX/1Min/raw,
-session-date asof, 10000/asc, regular XNYS13:30–20:00UTC/inclusive19:59:59.999999.
-Caps remain10 pages,30 HTTP attempts,1,200s,32MiB received,128MiB cumulative writes,
-16MiB per response,64KiB diagnostics and64MiB free margin. No scope expansion.
+session-date asof, 10000/asc, regular XNYS 13:30–20:00UTC/inclusive19:59:59.999999.
+Caps remain 10 pages, 30 HTTP attempts, 1,200s, 32 MiB received, 128 MiB cumulative writes,
+16 MiB per response, 64 KiB diagnostics and 64 MiB free margin. No scope expansion.
 Actual real market requests/records/acquisitions/publications/models: zero.
 Concurrent test accepts one consumer and rejects the other; killed reservation retains
 NULL UUID/reserved state. These are execution integrity results, not financial statistics.
 
 ## 11. Architecture Decisions
 
-ADR026 Accepted on2026-12-07, limited to architecture/offline integration after all required
+ADR 026 Accepted on 2026-12-07, limited to architecture/offline integration after all required
 local gates passed. No material orchestration defect was reproduced in this final review;
 the actual missing deployment adapter was the execution prerequisite addressed. Material
 failure scenarios are independently exercised with real signatures, disk/process state and
@@ -194,7 +206,7 @@ Root-protected local helper plus standard SSHSIG and embedded SQLite supplies th
 separate ownership boundary without a cloud service or cluster. Rejected signature-only,
 executor-writable or in-memory-only consumption because they cannot prevent durable replay.
 Production provisioning, human signing, operational/account rights and execution approval
-remain separate. Accepted ADRs014–025 and approved financial authority remain unchanged.
+remain separate. Accepted ADRs 014–025 and approved financial authority remain unchanged.
 
 ## 12. Security and Governance
 
@@ -204,7 +216,11 @@ No private key or real signed approval is tracked. Root test infrastructure exis
 ephemeral offline containers. No Alpaca/network acquisition, registry mutation, real
 authorization, source-repository modification, destructive resume or holdout access occurs.
 Only official provider/SSH/SQLite documentation supports general interface claims; account
-entitlements, licenses and costs remain unverified. GitHub delivery requires final gates.
+entitlements, licenses and costs remain unverified. See the runbook's direct links to
+[US stock bars](https://docs.alpaca.markets/us/reference/stockbars),
+[OpenSSH signatures](https://man.openbsd.org/ssh-keygen.1) and
+[SQLite atomic commit](https://www.sqlite.org/atomiccommit.html).
+Git delivery used a fetched ancestry check and normal fast-forward push after local gates.
 
 ## 13. Problems and Limitations
 
@@ -244,7 +260,7 @@ Architecture/offline acceptance is not permission for any of these operations.
 
 ## 17. Next-Agent Continuation Instructions
 
-Work only in canonical LABGDD/main; never change LABGDD_NEW. Read AGENTS, ADR026, this report,
+Work only in canonical LABGDD/main; never change LABGDD_NEW. Read AGENTS, ADR 026, this report,
 runbook, acquisition_production/pilot_release and signature/orchestration tests. Verify Git
 and final source hash before trusting these results. Reuse final offline evidence only if
 source bytes match; changed source requires package regeneration/review/new signature.
