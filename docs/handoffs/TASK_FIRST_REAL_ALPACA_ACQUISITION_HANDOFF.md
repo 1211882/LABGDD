@@ -17,8 +17,13 @@ Earlier September14 real evidence is separate and was not reacquired or modified
 Canonical C:\Users\Deus\Documents\LABGDD, main, initially clean at
 `e99d163b6f7d92b45544e9390deb67a94431069e`. Origin:
 https://github.com/1211882/LABGDD.git. Only the two operational scripts, focused test file,
-results document and this handoff are intended for Git. Delivery identities are recorded
-after validation. No tags, unrelated changes, history rewrite or LABGDD_NEW modifications.
+results document and this handoff were committed as
+`b440673bb9443c985eb5a7831ad5a4a9f17cdf5c`,
+`feat(research): acquire and validate real exploratory pilot`. Normal push
+`e99d163b..b440673b` succeeded after fetch/ancestry validation. HEAD and remote main matched
+and the tree was clean. This handoff's delivery receipt is a separately validated docs-only
+commit; its own SHA cannot be embedded, so the final response records the final HEAD/remote
+identity and status. No tags, unrelated changes, history rewrite or LABGDD_NEW modifications.
 
 ## 3. Initial State and Dependencies
 
@@ -125,6 +130,10 @@ scans passed318 candidate/index files; whitespace checks passed. Exact five-file
 inventory, all17 handoff sections, unchanged source0d0a208f... and committed script bytes
 matching executed fingerprints were verified. .env/data are ignored and untracked; no
 source/config/workflow/ADR/registry changes were staged. Git delivery is recorded below.
+Hosted fast Linux CI completed successfully for implementation b440673b: run47909713881,
+Ubuntu checks job146943559649, verified via GitHub API. No Windows job was introduced.
+https://github.com/1211882/LABGDD/actions/runs/47909713881
+The handoff-only delivery receipt is excluded by the unchanged workflow's paths-ignore.
 
 Executed live exactly once:
 `python scripts/acquire_exploratory_pilot.py --execute-exploratory --confirm-account-rights
