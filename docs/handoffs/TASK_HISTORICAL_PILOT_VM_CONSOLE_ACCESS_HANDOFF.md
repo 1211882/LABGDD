@@ -19,8 +19,13 @@ clean at `91af37d37bc2ea3aaba821fcfd4bbd347dedbf9c`; origin fetch/push is
 https://github.com/1211882/LABGDD.git. Fetch confirmed matching origin/main. The original
 deployment request's `22cf25d284759968cb3449882be769db7628948e` was followed by the already
 documented existing-VM discovery commits; application source remains unchanged.
-Git delivery will be updated after exact staged validation. No tags, unrelated changes,
-history rewriting or LABGDD_NEW modifications are authorized or performed.
+Implementation commit `47df265cf6cc2ba1657b24baa8fbacb8d7274daf`,
+`feat(deploy): prepare Python on existing VirtualBox VM`, contains exactly the four files
+listed below. After fetch/ancestry validation, normal push `91af37d3..47df265c` succeeded;
+HEAD, origin/main and `git ls-remote` matched and the tree was clean at that checkpoint.
+This delivery receipt is a separately validated documentation-only commit; its own SHA
+cannot be embedded here, so the final response records the final HEAD/remote SHA and status.
+No tags, unrelated changes, history rewriting or LABGDD_NEW modifications.
 
 ## 3. Initial State and Dependencies
 
@@ -103,6 +108,7 @@ Initial Python3.11 lookup failed and ssh.service was absent; these were actual p
 not evidence of an application defect. The installer returned 0; official archive checksum,
 required imports ssl/sqlite3/ctypes/bz2/lzma/zlib/readline/venv and installed `pip check` passed.
 An independent prefix metadata scan found zero unsafe entries. System Python stayed 3.12.3.
+After cached authentication invalidation, `sudo -n true` returned1, as intended.
 
 Console keyboard layout initially distorted punctuation; cancelled before execution.
 Later diagnostics had SyntaxError/invalid-hex failures from input transport; paced chunks
@@ -111,6 +117,11 @@ An old temporary state JSON required PowerShell's encoding-aware reader, not a d
 Full scientific tests, new application build/install, Spark/container tests, complete OS
 vulnerability audit, actual-VM application verifier, authority fixtures, restart/durability
 tests and operational application preflight were not executed. No application source changed.
+Fast Linux-only CI was preserved. Implementation run47897379107, Ubuntu `checks` job
+146903501682, initially in_progress, subsequently completed with conclusion success, verified
+through the GitHub API for the exact implementation SHA:
+https://github.com/1211882/LABGDD/actions/runs/47897379107.
+The handoff-only delivery receipt is excluded by the unchanged workflow's paths-ignore.
 
 ## 10. Quantitative Results
 
