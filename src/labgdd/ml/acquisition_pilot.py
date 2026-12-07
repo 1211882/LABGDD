@@ -1,4 +1,4 @@
-"""Explicit unapproved pilot scope; production execution always denied."""
+"""Explicit proposed pilot scope; execution requires separately provisioned trusted approval."""
 
 import tomllib
 from dataclasses import asdict, dataclass, replace
@@ -154,7 +154,7 @@ def approval_checklist(
         "operational_owner": "unassigned",
         "provider_configuration": "unverified",
         "research_use": "retrospective_counterfactual_infrastructure_only",
-        "production_trust_adapter": "unavailable",
+        "production_trust_adapter": "unconfigured_requires_independent_linux_provisioning",
     }
     return {**definition, "decision_sha256": _digest(definition)}
 

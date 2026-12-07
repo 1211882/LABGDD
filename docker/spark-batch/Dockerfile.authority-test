@@ -1,0 +1,6 @@
+# Dedicated test tooling only; production image is unchanged.
+FROM labgdd-portability-test:with-git
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-client sudo \
+    && rm -rf /var/lib/apt/lists/*
+USER 10001

@@ -80,7 +80,7 @@ class Authority(Protocol):
     verify must authenticate independently, reject foreign/forged/revoked/expired grants,
     and permit a consumed grant only for its previously assigned execution_id.
     consume must atomically consume once and assign a globally unique UUID, never replay.
-    No implementation or production issuer is configured here.
+    The optional Linux broker requires separately provisioned protected trust and state.
     """
 
     def verify(
@@ -127,10 +127,30 @@ class _Services:
 
 
 def _deployment() -> _Services | None:
-    # No issuer, key, approval file, environment toggle, setter or CLI activation exists.
-    # A separately reviewed deployment must supply authenticated external verification
-    # and durable atomic consume/revocation. Caller-created objects are never consulted.
-    return None
+    # Only independently provisioned root-owned Linux trust assets can configure it.
+    # This task installs none. Caller objects, environment flags and local JSON cannot.
+    if os.name != "posix":
+        return None
+    try:
+        from labgdd.ml.pilot_release import (
+            BROKER,
+            SUDO,
+            BrokerAuthority,
+            effective_uid,
+            load_config,
+            protected,
+        )
+
+        config = load_config()
+        if effective_uid() != config.operator_uid:
+            return None
+        protected(BROKER)
+        protected(SUDO)
+        if not os.access(BROKER, os.X_OK) or not os.access(SUDO, os.X_OK):
+            return None
+        return _Services(BrokerAuthority(config), config.issuer, _SystemClock())
+    except Exception:
+        return None
 
 
 def _entry(args: tuple[object, ...], kwargs: Mapping[str, object]) -> ProductionResult:
@@ -375,14 +395,33 @@ def operational_preflight(intent: ExecutionIntent) -> dict[str, object]:
         ancestor = ancestor.parent
     free = shutil.disk_usage(ancestor).free
     names = set(os.environ)  # Iterating _Environ decodes keys, not secret values.
+    services = _deployment()
+    approval = "missing"
+    validation = "not_attested_by_trusted_configuration"
+    configuration = "unconfigured_or_untrusted"
+    if services is not None:
+        configuration = "protected_linux_broker_configured"
+        validation = "current_source_attested_in_protected_configuration"
+        if intent.approval_reference is not None:
+            try:
+                grant = services.authority.verify(
+                    intent.approval_reference, execution_id=None, at=services.clock.utc()
+                )
+                if grant.binding_sha256 != _digest(binding) or grant.operator != intent.operator:
+                    raise ValueError
+                approval = "signature_scope_expiry_operator_revocation_unused_verified"
+            except Exception:
+                approval = "invalid_expired_revoked_consumed_or_unavailable"
     return {
         "status": "blocked",
         "pilot_sha256": pilot.fingerprint,
         "binding_sha256": _digest(binding),
         "binding": binding,
         "expected_slots": sum(u.expected_slots for u in pilot.requests),
-        "approval_status": "trusted_deployment_unconfigured",
-        "blockers": REQUIREMENTS,
+        "approval_status": "trusted_deployment_unconfigured" if services is None else approval,
+        "blockers": REQUIREMENTS
+        if not approval.endswith("unused_verified")
+        else ("credential_validation_and_explicit_execution_pending",),
         "production_enabled": False,
         "credential_environment_names_present": sorted(
             names & {"ALPACA_API_KEY", "ALPACA_API_SECRET"}
@@ -398,4 +437,17 @@ def operational_preflight(intent: ExecutionIntent) -> dict[str, object]:
         "execution_collisions": sorted(p.name for p in output.glob("execution=*")),
         "execution_authorized": False,
         "publication_authorized": False,
+        "release_stages": {
+            "technically_implemented": True,
+            "independent_validation": validation,
+            "operational_configuration": configuration,
+            "external_approval": approval,
+            "ready_to_execute": False,
+            "credential_validation": "deferred_until_authorized_execution_values_unread",
+        },
+        "approval_requirements": {
+            name: "externally_attested" if approval.endswith("unused_verified") else "unverified"
+            for name in REQUIREMENTS
+        },
+        "single_use_revocation_status": approval,
     }

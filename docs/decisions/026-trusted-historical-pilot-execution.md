@@ -1,10 +1,11 @@
 # ADR 026: Trusted historical pilot execution integration
 
-- Status: Proposed
+- Status: Accepted — architecture and offline integration only
 - Date: 2026-12-06
+- Independent final review: 2026-12-07
 - Governing contracts: accepted ADRs 014–025; financial measurement 2.0.0.
 
-## Decision proposed
+## Decision
 
 Separate operational intent, independent authorization, capture completion, inspection and
 publication. Reuse the accepted planner, Alpaca streaming transport/REST retry owner,
@@ -12,10 +13,12 @@ budget/fetcher, immutable Bronze writer and inspectors. There is one shared capt
 production orchestration never invokes `_execute_synthetic`.
 
 `acquisition_pilot.execute_production` resolves only code-owned deployment services through
-`acquisition_production._entry`. `_deployment()` returns None in this release. Thus every
-public execution call still denies before interpreting caller objects, accessing credentials,
-assigning UUIDs, creating outputs or opening transport. No flag, environment value, approval
-file, caller-supplied verifier or locally constructed Authorization object enables it.
+`acquisition_production._entry`. `_deployment()` returns None unless an independent
+administrator has provisioned protected Linux trust configuration and a privileged helper.
+This task provisions none: public execution remains denied before interpreting caller
+objects, accessing credentials, assigning UUIDs, creating outputs or opening transport.
+No flag, environment value, arbitrary approval file, caller-supplied verifier or locally
+constructed Authorization object enables it.
 The private injected orchestration path is an offline integration seam, not a public trust
 configuration mechanism. Python private APIs do not sandbox hostile in-process code.
 
@@ -33,12 +36,13 @@ completion. Different source bytes require a new proposal and approval.
 
 ## Trust root and single use
 
-Authority is a protocol, not an implemented approval authority. A future independently
-reviewed deployment must pin an actual issuer and authenticate its approval evidence using
-separately provisioned trust material or a controlled independently owned approval service.
-No issuer, key, signature, human approval or production trust material is invented here.
-Self-written files and matching hashes are insufficient. No signed authorization or bearer
-credential is persisted; capture metadata contains only the verifier's audit receipt.
+Authority remains the interface. The minimal local deployment adapter uses an externally
+reviewed canonical manifest with an OpenSSH detached signature, separately root-provisioned
+allowed_signers, fixed namespace `labgdd-historical-pilot-v1`, source-bound root configuration
+and a root-owned helper. The application cannot sign or provision trust. No real issuer,
+key, signature, human approval or production trust material is supplied here. Self-written
+files and matching hashes are insufficient. External signed files remain in protected
+deployment storage, never capture metadata or Git; captures retain only an audit receipt.
 
 The external authority must implement authenticated fresh verify and durable atomic consume
 with revocation and single-use state. Verify rejects forged/foreign/expired approvals, checks
@@ -55,9 +59,39 @@ Verification repeats after consumption and before effects, each open and after i
 Grant loss, revocation, expired approval or an ambiguous consume result never enables retry
 with the old reference. Resolve externally; use a new authorization and UUID for recovery.
 
-The private test authority is an in-memory fixture, not a proposed production ledger.
-The unavailable deployment adapter must be supplied and independently reviewed before any
-real operation; no production activation is authorized by implementation or passing tests.
+`pilot_release` implements real detached verification using the OS OpenSSH binary, without
+a new Python dependency. A fixed root-owned sudo helper authenticates the original SUDO_UID
+against the configured positive operator UID. An operator string is never identity proof.
+The helper's interpreter, installed package, dependencies and import paths must also be
+root-owned and unmodifiable by the executor; this is a provisioning prerequisite.
+Client and helper environments omit credential values. Private signing keys remain outside
+the application. Root trust/configuration/release parents reject symlinks and group/world
+writes. The executor must be unprivileged; direct-root execution is not an acquisition role.
+
+A private root-owned local SQLite file records ledger instance, reservations, consumed
+UUIDs and revocations. It is not a service or cluster. BEGIN IMMEDIATE serializes writes;
+rollback journal DELETE and synchronous FULL commit a reservation before UUID assignment,
+then revalidate signature/expiry/revocation before committing consumed UUID4 and replying.
+Reopening uses mode=rw/ro, never automatic creation or repair. A crash after reservation
+burns the reference even before a UUID exists. Parallel consumption grants at most once.
+Missing/corrupt/wrong-instance state denies. The executor cannot modify/reset the ledger.
+
+An interruption before the first durable reservation can leave no trace; no filesystem
+can prove that an unrecorded attempt never began. Operational policy requires external
+resolution/revocation and a new signed reference for every ambiguous result, never automatic
+retry. Root/admin compromise or rollback, hostile trusted Python, incorrect sudo policy,
+filesystem locking/fsync defects and hardware lies are outside this model. Use reliable
+local storage; this is not a distributed-consensus or arbitrary power-loss guarantee.
+Checks are repeated before effects but cannot revoke already-received bytes.
+
+Rejected alternatives: a ledger writable by the execution UID permits replay by reset;
+signature-only files cannot prove consumption; in-memory state cannot survive process loss;
+a cloud authority/database cluster is unnecessary for the bounded single-host operator model.
+The separate local helper is the minimum privilege boundary, with no daemon/network service.
+Existing in-memory fixture tests remain useful core orchestration tests, but durable claims
+are additionally verified with actual signatures, disk state, spawned competing/killed
+processes and a real root-to-unprivileged sudo boundary in an isolated offline container.
+No production activation is authorized by implementation or passing tests.
 
 ## Capture and inspection
 
@@ -91,7 +125,11 @@ limits/output, filesystem requirements, existing execution names and all twelve 
 It iterates environment names only. Presence does not prove a nonempty or valid credential;
 values and .env are unread. No UUID, output, HTTP request or approval activation occurs.
 Capacity and os.access are observational checks, not a write probe or ownership proof.
-The command returns exit 2/status blocked while deployment trust is unavailable.
+The command returns exit 2/status blocked; code implementation, protected source-review
+attestation, operational configuration, signed external approval and execution readiness
+are distinct. An optional public approval reference verifies without consuming. Twelve
+approval items remain unverified until externally signed; credential validation stays
+deferred. Even a verified preflight does not execute or prove account entitlement/rights.
 
 ## Scientific boundary and release requirements
 
@@ -102,8 +140,19 @@ No training, predictions, holdout labels, expanded membership approval, Sector s
 registry activation occurs. Provider entitlement/licensing, coverage, cost/rate limits and
 correction finality remain unverified. Missing expected minutes are not synthesized.
 
-Before a future operation: independently review this Proposed ADR and release code, configure
+Before a future operation: independently review the release code, configure
 reviewed authenticated authority/revocation/atomic-consume infrastructure and operator trust,
 regenerate the final source-bound proposal, resolve all twelve operational approvals and
 obtain explicit human authorization for only this pilot. Never reuse approval from earlier
 source. Frozen financial authority is unrelated to execution permission and remains unchanged.
+
+See `docs/operations/HISTORICAL_PILOT_RELEASE.md` for exact schemas, protected paths,
+administrator setup, independent signing, account checks and recovery. Final offline Linux
+validation passed 1,258 tests, zero skips, nine existing Spark API warnings in 2,590.07s.
+All 391 focused cases have passing executions: 390 initially passed and one native setup
+error due to the isolated container's missing loopback hostname passed on the exact rerun.
+Actual SSH signatures, persistent/reopened consumption, spawned concurrency/process death,
+and the real root/sudo/unprivileged boundary passed without market requests. Ruff, strict
+mypy138, dependency/security checks, build, clean wheel and source/index/snapshot parity passed.
+Acceptance is limited to this architecture and offline integration. It never grants real
+requests, historical membership approval, original PIT evidence or production activation.

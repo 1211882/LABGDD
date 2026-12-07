@@ -196,7 +196,7 @@ Sources:https://docs.alpaca.markets/us/reference/stockbars ;
 https://docs.alpaca.markets/us/docs/about-market-data-api ;
 https://docs.python.org/3.11/library/http.client.html .
 
-## Milestone 20 operational integration (Proposed ADR 026)
+## Milestone 20 initial operational integration (historical implementation state)
 
 The production gate now delegates to a code-owned deployment resolver. That resolver is
 unconfigured and returns no services: public execution still unconditionally denies, even
@@ -237,3 +237,55 @@ Next release requires independent ADR026 review, a real externally trusted issue
 and durable revocation/consume deployment, final proposal regeneration after any code
 change, all twelve operational approvals and separate explicit acquisition authorization.
 No real capture or production activation occurs in Milestone 20.
+
+## Milestone 20 independent review and local signed release
+
+The final review supersedes the initial implementation's permanently empty resolver;
+earlier milestone descriptions above record their historical state. ADR026 governs the
+architecture/offline acceptance boundary. Production remains disabled in this workspace:
+no trust root, real release, root helper or ledger is provisioned. The adapter can resolve
+only independently protected Linux configuration at `/etc/labgdd/pilot-release.json`, a
+fixed root-owned helper, positive authenticated operator UID and matching source review.
+Windows release activation is unsupported; planning and read-only preflight remain available.
+
+`ml.pilot_release` verifies externally signed canonical exact-scope JSON through OpenSSH
+SSHSIG with fixed namespace and root-provisioned allowed_signers. The application cannot
+sign or choose a trust path. A separate local sudo helper authenticates SUDO_UID and owns
+the private SQLite ledger, preventing the executor from resetting consumption. No cloud
+service, daemon, database cluster or new Python dependency is needed. A signature without
+protected durable state and an executor-writable ledger were rejected as insufficient.
+
+The ledger uses local rollback-journal FULL synchronous transactions. It first reserves
+the reference durably, then rechecks signature, expiry and revocation and commits UUID4
+consumption before replying. Concurrent callers cannot both consume. Process death after
+reservation leaves the grant unusable; missing/corrupt/wrong-instance state denies, never
+auto-initializes. Root/admin rollback, compromised privileged code, unreliable locking/
+fsync/hardware and the instant before any durable record are explicit trust limitations.
+An ambiguous call requires admin investigation/revocation and a new signed reference/UUID,
+not automatic retry. No destructive resume or publication approval is added.
+
+Preflight reports implementation, protected review attestation, configuration, external
+approval and readiness separately. Optional `--approval-reference` verifies without
+consuming. It reports environment names only, remains read-only/exit2 and never declares
+credential validity or execution readiness from tests. The twelve approvals retain
+independent provider entitlement/licensing, cost, research use, operator, destination,
+availability, correction and explicit permission requirements. A signer attests these
+decisions; software cannot infer account-specific rights from public documentation.
+
+Offline tests exercise actual generated test signatures, persistent/reopened state,
+concurrent spawned processes, killed consumption, replay/revocation/expiry and exact
+scope rejection. A separate network-disabled root container checks the actual sudo
+principal and protected file/ledger boundary before a fully synthetic capture. Test
+keys never leave isolated fixtures; no production key, signature or credential is used.
+Existing transport/executor/Bronze/inspection behavior and frozen financial contracts
+are preserved. Historical receipt now never proves original PIT availability.
+
+For the concrete future administrator, independent reviewer and operator procedure,
+see `docs/operations/HISTORICAL_PILOT_RELEASE.md`. Operational prerequisites and real
+execution require separate authorization; this review does not acquire or publish data.
+
+ADR026 is Accepted for architecture/offline integration only after the final exact-source
+Linux suite passed1,258 tests, zero skips and nine existing Spark API warnings in2,590.07s.
+All391 focused cases have passing executions (one isolated hostname setup error required
+the exact native rerun), and the actual privileged-helper probe passed. This is not a live
+provider result or operational activation; external trust/account/human prerequisites remain.
