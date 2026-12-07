@@ -1,5 +1,10 @@
 # Historical pilot Linux deployment preparation
 
+**Existing-VM selection update (2026-12-07):** the user selected the existing VirtualBox
+VM LABGDD. Do not create a replacement VM or Docker production deployment. See
+`HISTORICAL_PILOT_EXISTING_VM.md` for verified discovery and access blockers. Debian12
+below describes the tested fixture/reference model, not verified guest OS or reimage permission.
+
 Date: 2026-12-07. Prepared assets are not production provisioning or acquisition permission.
 Use accepted ADR 026 and the existing HISTORICAL_PILOT_RELEASE.md and
 HISTORICAL_PILOT_OPERATIONAL_READINESS.md. No accepted ADR, application source, inventory,

@@ -1,0 +1,17 @@
+# Local connection template only. Replace placeholders after independent verification.
+# No endpoint, login, key material or administrative permission is supplied.
+Host labgdd-existing-vm
+    HostName __VERIFIED_EXISTING_VM_HOST__
+    Port __VERIFIED_SSH_PORT__
+    User __APPROVED_SSH_LOGIN__
+    UserKnownHostsFile "__VERIFIED_KNOWN_HOSTS_FILE__"
+    BatchMode yes
+    StrictHostKeyChecking yes
+    CanonicalizeHostname no
+    PermitLocalCommand no
+    ProxyCommand none
+    ProxyJump none
+    ForwardAgent no
+    ForwardX11 no
+    ClearAllForwardings yes
+    RequestTTY no
