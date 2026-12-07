@@ -5,6 +5,11 @@ container production environment, replacement OS or additional infrastructure is
 This document supersedes the earlier *proposal* to select a dedicated Debian VM/host;
 accepted ADR 026 and its trust boundary are unchanged. Reuse deploy/historical-pilot assets.
 
+Single-owner review preparation: ADR027 is **Proposed**, not accepted. See
+`HISTORICAL_PILOT_SINGLE_OWNER_PREPARATION.md` for reduced-assurance limits and unexecuted
+administrator commands. The user confirms password rotation remains outstanding. This
+proposal does not waive ADR026 or activate authority on the VM.
+
 ## Current console-verified update (2026-12-07)
 
 The user requested access through their PC. Direct VirtualBox console access succeeded;
