@@ -2,8 +2,11 @@
 
 **Existing-VM selection update (2026-12-07):** the user selected the existing VirtualBox
 VM LABGDD. Do not create a replacement VM or Docker production deployment. See
-`HISTORICAL_PILOT_EXISTING_VM.md` for verified discovery and access blockers. Debian12
-below describes the tested fixture/reference model, not verified guest OS or reimage permission.
+`HISTORICAL_PILOT_EXISTING_VM.md` for current console-verified discovery and prerequisite
+status. The actual guest is Ubuntu 24.04.4 LTS; Debian12 below describes the earlier tested
+fixture/reference model, not the actual guest OS or reimage permission. The optional
+administrator-run `install_python311.sh` asset prepares a separately pinned CPython 3.11.18
+without replacing Ubuntu's Python. Console access does not establish independent custody.
 
 Date: 2026-12-07. Prepared assets are not production provisioning or acquisition permission.
 Use accepted ADR 026 and the existing HISTORICAL_PILOT_RELEASE.md and

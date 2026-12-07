@@ -5,7 +5,88 @@ container production environment, replacement OS or additional infrastructure is
 This document supersedes the earlier *proposal* to select a dedicated Debian VM/host;
 accepted ADR 026 and its trust boundary are unchanged. Reuse deploy/historical-pilot assets.
 
-## 1. Verified local discovery and access blocker
+## Current console-verified update (2026-12-07)
+
+The user requested access through their PC. Direct VirtualBox console access succeeded;
+SSH is not a prerequisite for this initial inspection. The earlier discovery below is
+historical: its VM UUID no longer resolves. Re-discovery found one running VM named LABGDD,
+UUID `d81fba48-af26-420b-8fda-45db1a8a54f6`, four CPUs and 10392 MiB configured RAM.
+Do not target the retired UUID or infer actual guest OS from the VirtualBox OS label.
+
+Verified in the visible guest terminal, without reading credentials:
+
+- `hostnamectl`: Ubuntu 24.04.4 LTS, Linux 7.0.0-44-generic, x86-64, Oracle virtualization.
+- `id`: vboxuser UID/GID 1000, groups include sudo. This is the current administrative
+  login, not an approved dedicated acquisition operator or proof of independent custody.
+- `python3`: CPython 3.12.3. `which python3.11` found no executable on PATH.
+- `apt-cache policy python3.11`: current configured package index cannot locate that package;
+  this does not establish availability in every possible repository.
+- `which`: `/usr/bin/ssh` and `/usr/bin/sudo`; sshd was not on PATH, `/usr/sbin/sshd`
+  was absent or inaccessible, and `systemctl status ssh` reported unit not found.
+- `ip address`: enp0s3 has guest NAT IPv4 10.0.2.15/24. This is not a verified Windows
+  SSH endpoint. Host-side discovery still found no NAT forwarding rule.
+- `df`: root `/dev/sda2`, 25623780 KiB total, 18396404 KiB available at inspection;
+  `lsblk` showed a 25G root partition. `findmnt -n -o FSTYPE,SOURCE,TARGET /` verified
+  ext4 on `/dev/sda2`; `stat -f`'s generic ext2/ext3 label was insufficient by itself.
+- `/opt` and `/var/lib`: root:root, mode 0755. Selected LABGDD roots, fixed helper and
+  trust paths were absent or inaccessible to the login; their contents were not read.
+- `sudo -n true`: exit 1. Interactive administrator authentication is required.
+
+The initial punctuation-bearing keyboard command was distorted by the guest keyboard
+layout and stopped at a shell continuation prompt. It was cancelled with Ctrl+C before
+execution. Subsequent inspected commands used plain alphanumeric input or terminal Unicode
+entry for punctuation; read-only Python payloads were hex-encoded only for reliable typing,
+not to hide their behavior. No keyboard-layout configuration was changed.
+
+The user subsequently authorized prerequisite installation and authenticated locally at
+`sudo -v`. Never send the password in chat, repeat it in reports, or inject commands while
+a password prompt is active. Additional input entered after authentication became visible
+in the Python console; it was not reproduced in repository files. Its temporary screenshot
+was deleted and bare numeric entries were removed from the active Python history. This does
+not revoke exposure: change the VM password locally before production use.
+
+`deploy/historical-pilot/install_python311.sh` prepares a bounded administrator operation
+for this Ubuntu 24.04 guest. It uses configured signed OS repositories for build dependencies,
+downloads [official CPython 3.11.18](https://www.python.org/downloads/release/python-31118/)
+over HTTPS, verifies the published XZ SHA256
+`9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290`, and builds under a
+private root-owned temporary directory. It installs with
+[`make altinstall`](https://docs.python.org/3.11/using/unix.html#building-python) into
+`/opt/labgdd/python/3.11.18`, preserving system Python. Existing targets and unsafe parent
+ownership/modes/symlinks are rejected; build logs are retained. Run only the reviewed script
+with an administrator-controlled copy and clean environment. A failed partial installation
+requires inspection, not deletion or automatic overwrite. This script installs no LABGDD
+application, operator, trust, ledger, signing material or SSH service.
+
+**Executed result:** reviewed installer SHA256
+`b3be2754248179b12faaa8e2873ca2791bfd5334af6f2b12a797c2042167a45c` was checked before
+launch under `sudo -n /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /bin/sh`.
+The installer completed with exit 0. The official archive checksum passed. The installed
+CPython reports 3.11.18, GCC 13.3.0, OpenSSL 3.0.13 and SQLite 3.45.1; required imports
+ssl/sqlite3/ctypes/bz2/lzma/zlib/readline/venv passed, as did installed `pip check`.
+The interpreter is `/opt/labgdd/python/3.11.18/bin/python3.11`. A read-only scan of 10528
+prefix entries found zero non-root ownership or non-symlink group/world-write violations;
+the current login cannot directly write the prefix. `/usr/bin/python3` remains 3.12.3.
+Post-install root capacity was 26238750720 bytes total, 17793310720 bytes available (29% used).
+Build/source/configure/install logs are retained in a private root-owned
+`/var/tmp/labgdd-python311.*` directory; the bounded command log is a local 0600
+`/tmp/labgdd-python311-install-*.log`. Neither is tracked or copied to the repository.
+Later read-only console diagnostics suffered dropped/reordered input and a malformed
+hex transfer; these failed before executing their payloads. Pacing input and short chunks
+allowed verification to complete. The hash-checked installer itself was executed only once.
+
+Independent host/root custody, a dedicated non-admin acquisition account, trusted application
+installation, protected trust/ledger and actual restart/durability tests remain deployment
+gates. The current sudo-capable desktop login is unsuitable as the final acquisition account.
+No Alpaca request, real signing or publication is authorized by console access or installation.
+The user confirmed that the same current administrator will perform acquisitions. This is
+**REPORTED role overlap**, supported by verified sudo capability and local VM control; it
+does not satisfy independent custody. Root-owned file modes cannot prevent that person from
+using administrator/hypervisor privileges. Keep production trust and acquisition disabled;
+resolve custody on the existing VM or request explicit architecture review of a different
+threat model. Do not silently relax accepted ADR 026 or create another environment.
+
+## 1. Initial local discovery (historical; current update above supersedes it)
 
 Canonical repository was clean on main at 22cf25d284759968cb3449882be769db7628948e;
 fetched origin/main matched. Origin is https://github.com/1211882/LABGDD.git.
@@ -66,7 +147,7 @@ forward on the existing running VM. Replace both ports with actually chosen/veri
 the following is an **unexecuted example**, not an existing rule:
 
 ```text
-VBoxManage controlvm 4ddd033b-6c86-4252-a942-d2ad52485203 natpf1 "labgdd-ssh,tcp,127.0.0.1,<chosen-unused-host-port>,,<actual-guest-ssh-port>"
+VBoxManage controlvm d81fba48-af26-420b-8fda-45db1a8a54f6 natpf1 "labgdd-ssh,tcp,127.0.0.1,<chosen-unused-host-port>,,<actual-guest-ssh-port>"
 ```
 
 Do not delete/replace existing rules, add a bridged/host-only adapter or expose SSH on all
@@ -159,7 +240,7 @@ Pilot remains AAPL/MSFT on 2026-09-15 and 2026-10-30, XNYS 13:30–20:00UTC/incl
 max 10 pages/30 attempts/1,200s/32MiB received/128MiB writes. No source or scientific contract
 changed. Current VM installation/configuration identities are unknown until guest access.
 
-## 7. Current outcome and remaining user tasks
+## 7. Initial outcome and remaining user tasks (see current console update above)
 
 **VM discovered; deployment BLOCKED by missing verified SSH access and role/custody evidence.**
 The existing VM is running, but suitability, installation, ownership, trust and persistent
