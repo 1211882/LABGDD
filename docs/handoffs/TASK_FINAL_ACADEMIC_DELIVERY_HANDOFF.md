@@ -14,8 +14,12 @@ Report formatting and course acceptance still require human review.
 Canonical repository: `C:\Users\Deus\Documents\LABGDD`, branch `main`.
 Starting HEAD: `500927be8d6425e2aabab3c4930c24364da092ce`; initially clean.
 Remote: `origin`, `https://github.com/1211882/LABGDD.git`.
-Implementation commit, push, final HEAD and CI receipts are recorded below after
-validation. No tags are requested. No unrelated initial changes existed.
+Implementation commit: `f2a9074d4b6e328d01cc423225a71cbe7ee9a71c`,
+`feat(delivery): assemble audited academic submission assets`, 24 bounded files.
+Normal fast-forward push succeeded; fetch and `git ls-remote origin refs/heads/main`
+verified that exact commit on GitHub, with a clean working tree. This final
+handoff-only receipt is a separate authorized documentation commit; its SHA is
+recorded in the final response after push. No tags were created. No unrelated initial changes existed.
 `LABGDD_NEW` was not modified. A commit cannot contain its own final SHA; the
 final response supplies the documentation receipt's exact identity.
 
@@ -147,7 +151,16 @@ were not retrospectively rewritten. Dedicated Linux snapshot: `docker run --rm -
 `labgdd-pilot-deployment:review` image, exact staged tracked inventory extracted
 into /tmp/ci, nine core unit files plus both delivery integration files:
 **209 passed, zero skips, 17.14s**; repository scanner **354 candidates passed**.
-No development tools were added to a production image. GitHub CI receipt follows. The prior full native suite reported
+No development tools were added to a production image. GitHub Actions run [48157463277](https://github.com/1211882/LABGDD/actions/runs/48157463277)
+verified implementation commit `f2a9074d4b6e328d01cc423225a71cbe7ee9a71c`.
+Ubuntu 24.04 job `checks` (147800633877) **SUCCESS**, all 18 steps successful,
+20:45:52-20:47:09 UTC (77s). This includes locked dependency installation,
+Ruff, strict mypy, focused tests, pip consistency, `python -m build --no-isolation`,
+`python scripts/smoke_wheel.py dist/labgdd_v2-0.4.0-py3-none-any.whl --config config/project.toml`,
+`python -m labgdd.runners.check --config config/project.toml`,
+`python -m labgdd.runners.ingest --check` and repository security checks.
+Windows was intentionally not a CI target. The following receipt changes only
+this handoff and is excluded by the existing documentation path filter. The prior full native suite reported
 1,282 passed, 10 optional frozen-data skips, 9 PySpark warnings in 2,538.68s;
 it was **not rerun** or presented as new verification of changed helper code.
 Prior passing implementation CI: run 48129382552. No Windows CI was introduced.
