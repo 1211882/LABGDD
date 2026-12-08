@@ -1,0 +1,415 @@
+{
+  "authority_scope": "new delivery only; existing approved registries remain populated",
+  "coverage": 0.9976190476190476,
+  "eligible_fixed": 9827,
+  "eligible_returns": 32521,
+  "eligible_rolling": 115538,
+  "export_manifest_sha256": "61e935d01859925175488c99ebc2cd55bb0b4da28c3a5b12b3093ab056d004b5",
+  "invalid": 0,
+  "measurement_manifest_sha256": "3e82244b8768c3557f4e3251ec8b203cfc2fe8608075a2755e5a954d27b506a2",
+  "metrics": [
+    {
+      "MAE": 0.0003681899557622623,
+      "RMSE": 0.0005033660691048929,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 5848,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.0003460318054090326,
+      "RMSE": 0.0004646816552402564,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 3184,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0003946732705988552,
+      "RMSE": 0.0005460178550587128,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 2664,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0003685107150990224,
+      "RMSE": 0.0005063739801206357,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 5848,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.00034505217766115867,
+      "RMSE": 0.0004358254263208344,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 3184,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0003965482463310637,
+      "RMSE": 0.0005795344641313976,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 2664,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.00029475149623480916,
+      "RMSE": 0.00041970175949834884,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 5848,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.0002769108359157835,
+      "RMSE": 0.00037294229508382876,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 3184,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.00031607456772721817,
+      "RMSE": 0.00046951870810853273,
+      "horizon": 5,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 2664,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0004329765832170132,
+      "RMSE": 0.00059504472297843,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 5597,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.0004046408658687393,
+      "RMSE": 0.0005297734683642491,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 3074,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.00046750056067582974,
+      "RMSE": 0.0006659807784972534,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 2523,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0005172875539964191,
+      "RMSE": 0.000688111499418786,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 5597,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.00048279504116131107,
+      "RMSE": 0.0005847988102671162,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 3074,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0005593129144621829,
+      "RMSE": 0.0007960686617496176,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 2523,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.00036685007169188317,
+      "RMSE": 0.0005098787704980948,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 5597,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.00034216927708065055,
+      "RMSE": 0.0004427864420191489,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 3074,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.00039692092489637345,
+      "RMSE": 0.0005812500923117824,
+      "horizon": 15,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 2523,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0005262927902840678,
+      "RMSE": 0.0007178264886657963,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 5264,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.00048231173652647254,
+      "RMSE": 0.0006237523361367677,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 2909,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0005806201301485453,
+      "RMSE": 0.000819251138722584,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 2355,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0006692728601774044,
+      "RMSE": 0.0008660074705300293,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 5264,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.0006179883382550946,
+      "RMSE": 0.0007301918916987891,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 2909,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0007326217664500154,
+      "RMSE": 0.0010088389191201517,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 2355,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.00044031267501653165,
+      "RMSE": 0.0006029191399149508,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 5264,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.00040619499764902835,
+      "RMSE": 0.0005238502791026829,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 2909,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0004824563367838638,
+      "RMSE": 0.0006881586477879585,
+      "horizon": 30,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 2355,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0009287974408549096,
+      "RMSE": 0.0013753042697052281,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 4635,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.0007977395573822108,
+      "RMSE": 0.001052223263776912,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 2579,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0010931934921565099,
+      "RMSE": 0.0016956577038257448,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "persistence",
+      "reliable_performance_claim": false,
+      "samples": 2056,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0008730701888830191,
+      "RMSE": 0.0010807000262384864,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 4635,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.0007905810562093293,
+      "RMSE": 0.0009179532564307994,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 2579,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0009765426952864463,
+      "RMSE": 0.0012553602551653117,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "training_mean",
+      "reliable_performance_claim": false,
+      "samples": 2056,
+      "symbol": "MSFT"
+    },
+    {
+      "MAE": 0.0005826470269174012,
+      "RMSE": 0.0007841817903927297,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 4635,
+      "symbol": "ALL"
+    },
+    {
+      "MAE": 0.000513026985791842,
+      "RMSE": 0.0006557767347586636,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 2579,
+      "symbol": "AAPL"
+    },
+    {
+      "MAE": 0.0006699768353137131,
+      "RMSE": 0.0009202569759340064,
+      "horizon": 60,
+      "mode": "retrospective_development_only",
+      "model": "intraday_har_ols",
+      "reliable_performance_claim": false,
+      "samples": 2056,
+      "symbol": "MSFT"
+    }
+  ],
+  "missing": 78,
+  "ml_audit": {
+    "coefficients_refitted": false,
+    "native_dax_executed": false,
+    "paired_samples_per_model": {
+      "15": 5597,
+      "30": 5264,
+      "5": 5848,
+      "60": 4635
+    },
+    "strict_pit_eligible": 0,
+    "training_sessions": 32,
+    "validation_sessions": 10
+  },
+  "native_powerbi_authoring": false,
+  "new_delivery_authorities": 0,
+  "november_holdout_accessed": false,
+  "predictions": 64032,
+  "real_bars": 32682,
+  "scheduled_slots": 32760,
+  "script_sha256": "1d44332a41854b4ddaf4dace2c9bac8ecadc6246557e39d7189706a6d3b5a83b",
+  "silver_manifest_sha256": "24e5a88aa053122e8a3544a57f88947ba3853916cc4abdfd67182c81be079440",
+  "status": "verified",
+  "strict_pit_eligible": 0,
+  "submission": {
+    "bundle": "data/submission/run=54ffc18a-e0af-438c-a893-55c5b473d55f/bundle/run=7d0ac214-ac9a-4f3d-b8e6-58171e14e021",
+    "bytes": 176924193,
+    "dax_expected_contexts": 128,
+    "dax_measures": 20,
+    "files": 47,
+    "manifest_sha256": "a21bb2ab917cfba1d91e76e8222502c79623e39f5e465c68def821c20346f1ab",
+    "native_dax_runtime": false,
+    "native_word_readonly_reopen": "verified; selected DOCX byte-identical to reopened report",
+    "pdf_pages": 10,
+    "report_docx_sha256": "47c5a4f13e7adff36d72229d93d424ea41dbe376cdf818bbdcd8fb49f23e6045",
+    "report_pdf_sha256": "4561743702a8efd456efbd47248281b9116e025bbaa16beb0c038e48a76b8062"
+  },
+  "unchanged_registry_hashes": {
+    "config/bronze_publications.toml": "87872458f765223dfbd3619c3ab054584f7967889d645a5053c1c28f0f89c439",
+    "config/gold_publications.toml": "2f9aaf217ead86fea588dc6fb25f4faa9e4ceb8ed832545218ecf9ac95badf51",
+    "config/silver_publications.toml": "969309c9d1df647095351cd7069f6be19c97d09940cd07f816f2bcf71affdc2a"
+  },
+  "verified_capture_artifacts": 505
+}

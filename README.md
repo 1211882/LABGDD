@@ -33,6 +33,13 @@ able to read the original v1.0 singleton contract.
 
 ## December 2026 academic delivery
 
+Start the final academic presentation with the
+[submission checklist](docs/delivery/FINAL_SUBMISSION_CHECKLIST.md) and
+[seven-minute offline demo](docs/delivery/DEMO_RUNBOOK.md). A native Word/PDF technical report
+and verified private package are prepared. Native Power BI authoring and actual live streaming
+remain explicit gaps; do not present the historical replay as a live feed. No new acquisition
+or model refit is needed for the demonstration. Git excludes the private market series.
+
 The real exploratory delivery covers AAPL/MSFT over 42 sessions: 32,682 canonical bars,
 verified native Spark/Python measurements, retrospective baselines, import-ready Power BI
 exports and a working Prometheus/Grafana historical-replay demonstration. These are

@@ -9,8 +9,8 @@ script; no synthetic lineage is assigned to these real observations.
 
 ## Data, features and split
 
-AAPL/MSFT, 42 explicitly selected XNYS sessions September 1?October 30, excluding September14.
-Training: 32 dates through October16; validation: 10 dates October19?30. Both symbols share
+AAPL/MSFT, 42 explicitly selected XNYS sessions September 1-October 30, excluding September14.
+Training: 32 dates through October16; validation: 10 dates October19-30. Both symbols share
 identical chronological boundaries. No shuffled split, November read, final test or tuning.
 All training labels end before October17; validation starts October19, exceeding maximum H60.
 Within-validation labels overlap and are serially dependent; row counts are not independent
@@ -20,7 +20,7 @@ experimental replications. No uncertainty/significance or out-of-sample deployme
 have complete trailing history plus forward labels. 43583 are excluded financially;0 strict
 PIT candidates. Eligible H5/15/30/60 counts:24198/23090/21533/18636. Missing minutes remain
 absent; missing history/labels never become zero. Warm-up requires60 consecutive returns;
-features end at origin t, forward target is sqrt(sum(r?)) for endpoints t+1 through t+H,
+features end at origin t, forward target is sqrt(sum(r^2)) for endpoints t+1 through t+H,
 inside the same session. Session-boundary returns are ineligible.
 
 Twelve existing feature definitions are exported; HAR uses four trailing RV predictors

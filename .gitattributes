@@ -4,6 +4,7 @@ docs/reference/PROJECT_AUDIT_AND_REBUILD_CONTEXT.md -text
 # Source fingerprints bind raw bytes; keep Python identical across checkouts.
 *.py text eol=lf
 scripts/plot_delivery.ps1 text eol=lf
+scripts/render_academic_delivery.ps1 text eol=lf
 deploy/delivery-observability/** text eol=lf
 
 # These operational scripts have already executed and are referenced by raw-byte

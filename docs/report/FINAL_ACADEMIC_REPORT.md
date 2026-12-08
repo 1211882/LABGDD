@@ -68,8 +68,8 @@ abs1e-12/rel1e-10 tolerances. UTC physical Parquet and manifest checksums were v
 ## Retrospective ML demonstration
 
 Twelve existing trailing features and four forward RV horizons are exported. Warm-up needs
-60 consecutive eligible returns. Features end at origin; targets follow it and stay in the
-same session. Of 131,040 slots, 87,457 are financially complete. Original historical
+60 consecutive eligible returns. Features end at origin; eligible targets follow it and stay in the
+same session. Out-of-session candidate slots are excluded, with null targets. Of 131,040 slots, 87,457 are financially complete. Original historical
 availability clocks are unknown: all strict-PIT flags are false and availability fields
 null. Existing approved ML/publication gates are unchanged. An explicit operational flag
 enables counterfactual diagnostics assuming bar-close knowledge; it does not assert actual
@@ -120,6 +120,89 @@ registry activation or real financial publication occurred.
 Final submission should pair this synthesis with reconciled local BI pages, actual Grafana
 replay evidence, exact manifest/source fingerprints and the complete validation handoff.
 Further research needs separately reviewed data/evaluation authority.
+
+## Big Data scope and technology choices
+
+The engineering problem combines time-indexed OHLCV, missing/revised observations, temporal
+membership and reproducible transformations. Historical batch supports bounded, independently
+checkable recomputation; immutable Parquet permits columnar typed storage and checksum audits.
+Bronze retains provider observations/responses, Silver resolves canonical bar identity/quality,
+and exploratory Gold applies versioned measurements. Completion and external authority are separate.
+Spark is retained for compatibility with the validated pipeline and future scale. The present
+32682-bar sample is small: it does not demonstrate distributed-scale necessity, cluster speedup,
+production throughput, or superiority over a local Python calculation. Scalar Python is the
+independent numerical reference, not a purported distributed execution engine.
+
+## Original streaming objective and delivery gap
+
+The preserved reference audit explicitly describes a research objective integrating historical
+batch and real-time streaming. No independent course rubric or existing formatted submission
+was found in the canonical repository. The user's acknowledgement to proceed does not establish
+that a historical replay satisfies a genuine live-streaming requirement. Actual live streaming
+therefore remains a delivery gap against that documented objective. The implemented replay is
+an honest offline demonstration of ordering, bounded backpressure, deduplication and observability;
+it does not establish WebSocket connectivity, reconnection, Spark Structured Streaming, streaming
+financial parity or live inference. No new authenticated requests are authorized by this QA task.
+
+## BI validation and native-authoring limitation
+
+An independent offline audit matched immutable manifests, physical Parquet and all exported
+financial values; checked every candidate's feature/label intervals and financial eligibility;
+recomputed training-only means/scales; reconstructed predictions from stored model coefficients;
+and recalculated all36 per-symbol/aggregate MAE/RMSE comparisons. No coefficient was refitted.
+The model has32training/10validation sessions and zero additional paired exclusions. This validates
+the stored arithmetic and lineage, not native Power BI DAX execution or statistical significance.
+
+Power BI Desktop and a supported connected authoring session were unavailable. Four precise
+page layouts, typed Power Query functions, guarded DAX, dimensions and separated summary
+populations are delivered instead. A missing canonical price export is now supplied from the
+pinned Silver evidence. Explicit en-US numeric conversion prevents decimal-locale errors.
+COALESCE makes the empty strict-PIT subset display0; mixed-model/horizon errors remain BLANK.
+Native relationship/slicer/render validation and saving/reopening a PBIX remain manual steps.
+
+## Demonstration evidence and submission qualifications
+
+The observability stop/start cycle was executed; Grafana became unreachable after stop and
+was restarted from the existing configuration. The replay and panel queries are independently
+checked in this QA task. Browser screenshot launch was rejected by automatic approval review
+as blocked by policy; no Grafana screenshot is fabricated or claimed. Actual API evidence and
+versioned dashboard configuration support a live local demonstration.
+
+The native Word technical report and PDF are generated from this Markdown using installed
+Word16, with tables and verified figures. No pre-existing DOCX/PDF was found in the canonical
+project; no historical report, bibliography or immutable audit was overwritten. Institutional
+format/template, author details and examiner acceptance still require final human review.
+Derived row-level BI data remains local/private; Git contains recipes and aggregate evidence.
+The submission is an engineering demonstration with explicit live-streaming/native-BI/PIT gaps,
+not proof that every original research ambition has been completed.
+
+
+## Verified quantitative results
+
+| Evidence | Count | Interpretation |
+| --- | ---: | --- |
+| Real canonical bars | 32682 | 32760 scheduled minus 78 absent |
+| Eligible returns | 32521 | Session starts and missingness excluded |
+| Eligible rolling SD | 115538 | Four distinct horizons |
+| Eligible fixed RV | 9827 | Complete windows only |
+| Prediction rows | 64032 | Three model kinds, four horizons |
+| Strict-PIT rows | 0 | Original availability unknown |
+| New delivery authorities | 0 | Existing approved registries remain populated |
+
+| H | Paired n/model | Model | MAE | RMSE |
+| ---: | ---: | --- | ---: | ---: |
+| 5 | 5848 | persistence | 0.0003681900 | 0.0005033661 |
+| 5 | 5848 | training_mean | 0.0003685107 | 0.0005063740 |
+| 5 | 5848 | intraday_har_ols | 0.0002947515 | 0.0004197018 |
+| 15 | 5597 | persistence | 0.0004329766 | 0.0005950447 |
+| 15 | 5597 | training_mean | 0.0005172876 | 0.0006881115 |
+| 15 | 5597 | intraday_har_ols | 0.0003668501 | 0.0005098788 |
+| 30 | 5264 | persistence | 0.0005262928 | 0.0007178265 |
+| 30 | 5264 | training_mean | 0.0006692729 | 0.0008660075 |
+| 30 | 5264 | intraday_har_ols | 0.0004403127 | 0.0006029191 |
+| 60 | 4635 | persistence | 0.0009287974 | 0.0013753043 |
+| 60 | 4635 | training_mean | 0.0008730702 | 0.0010807000 |
+| 60 | 4635 | intraday_har_ols | 0.0005826470 | 0.0007841818 |
 
 ## References and reproduction
 

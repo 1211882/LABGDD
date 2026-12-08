@@ -1,5 +1,60 @@
 # Final delivery reproduction guide
 
+## Academic submission QA and native report
+
+Use only canonical LABGDD and an existing hash-locked Python3.11 environment. No credentials,
+additional acquisition, model refit, November labels or publication activation are required.
+An independent audit and private export preparation were executed with:
+
+```powershell
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:PYTHONUTF8='1'
+$env:PYTHONPATH="$PWD/src;$PWD"
+.venv/Scripts/python -m scripts.prepare_academic_submission
+```
+
+This verifies exact pinned inputs, every exported financial value, feature/target bounds,
+training-only parameters and all36error groups. It creates a new owned `data/submission/run=UUID`
+and private BI CSVs including canonical prices. It never trains a model or accesses a provider.
+The selected audit root is `run=54ffc18a-e0af-438c-a893-55c5b473d55f`.
+
+Microsoft Word16 was available; Power BI Desktop/connected PBIX authoring was not. Native
+report rendering uses scripts/render_academic_delivery.ps1 with the explicit submission root
+and audit SHA-256. It creates fresh render/run=UUID outputs, not overwritten documents.
+The renderer accepts optional VerifiedFiguresManifest/FiguresManifestSha256 arguments to
+reuse six checksum-verified figures bound to the same audit, without recalculating models.
+Windows .NET Charting and Word COM are authoring tools, not application dependencies.
+
+```powershell
+$submission='data/submission/run=54ffc18a-e0af-438c-a893-55c5b473d55f'
+$auditHash=(Get-FileHash -LiteralPath "$submission/audit.json" -Algorithm SHA256).Hash.ToLowerInvariant()
+./scripts/render_academic_delivery.ps1 -SubmissionRoot $submission -AuditSha256 $auditHash
+```
+
+Initial COM argument conversion/cleanup problems were corrected with scalar path variables,
+by-reference close options and inventorying after Word closes. Completed final rendering
+was executed successfully. Old recovery/partial render folders remain preserved and must
+not be selected for submission. Native DAX and Power BI visual execution remain untested.
+
+Finalize only an explicitly selected completed render, using its manifest SHA-256:
+
+```powershell
+.venv/Scripts/python -m scripts.finalize_academic_submission --submission <exact-submission-root> --render <exact-complete-render-root> --render-sha256 <verified-render-manifest-sha256> --bundle-id <new-UUID>
+```
+
+Replace placeholders with the explicit identities in FINAL_SUBMISSION_CHECKLIST.md and the
+academic QA handoff. This command verifies the DOCX/PDF, six figures, BI dimensions and every
+DAX measure's arithmetic expectation; it copies only allowlisted files into a new private
+bundle and records all checksums. Arithmetic reconciliation does not execute the native DAX
+engine. It rejects extra/private files and refuses existing output identities.
+
+The package contains a ten-page PDF, native DOCX, six figures, results, BI assets, dashboard
+configuration, instructions and private derived CSVs. Startup commands still run from the
+canonical repository: copied observability configuration is evidence, not a standalone backend.
+Follow PRIVATE_DATA_TRANSFER.md before moving data. No transfer or upload was performed.
+Browser screenshot automation was blocked by automatic approval review; actual API evidence,
+not an invented screenshot, is delivered. Use DEMO_RUNBOOK.md for the offline presentation.
+
 December 8, 2026. Run from canonical `C:\Users\Deus\Documents\LABGDD`.
 Never modify LABGDD_NEW. Reuse existing data; acquisition authorization is already consumed.
 Do not run the acquisition script again as reproduction. Additional requests require approval.

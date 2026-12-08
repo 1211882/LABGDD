@@ -719,7 +719,11 @@ def replay(
         state.update(
             running=False, duration_seconds=time.monotonic() - started, completed_at=time.time()
         )
-        state["records_per_second"] = state["processed"] / state["duration_seconds"]
+        state["records_per_second"] = (
+            state["processed"] / state["duration_seconds"]
+            if state["duration_seconds"] > 0
+            else None
+        )
         state["queue_wait_seconds_p95"] = float(np.quantile(waits, 0.95)) if waits else None
         state["processing_latency_seconds_p95"] = (
             float(np.quantile(latencies, 0.95)) if latencies else None

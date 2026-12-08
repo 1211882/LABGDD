@@ -1,0 +1,51 @@
+# Final academic submission checklist
+
+Date: December8,2026. Deadline: Sunday December13. Overall academic closure: **PARTIAL**.
+The executable evidence and technical report are prepared; native BI and real-streaming
+requirements are not silently considered satisfied.
+
+## Explicit evidence
+
+- Export: `data/delivery/run=40f07218-43ae-422b-8d82-da40c4de84a8/`.
+- Export manifest SHA-256: `61e935d01859925175488c99ebc2cd55bb0b4da28c3a5b12b3093ab056d004b5`.
+- Independent QA: `data/submission/run=54ffc18a-e0af-438c-a893-55c5b473d55f/audit.json`.
+- Selected complete report render:
+  `data/submission/run=54ffc18a-e0af-438c-a893-55c5b473d55f/render/run=6a09b34a-dc78-476a-829d-417a63d03ed8/`.
+- Selected final bundle:
+  `data/submission/run=54ffc18a-e0af-438c-a893-55c5b473d55f/bundle/run=7d0ac214-ac9a-4f3d-b8e6-58171e14e021/`.
+  Its package manifest inventories every file. Checksums are in the academic QA handoff
+  and summary. Never select a run by filesystem recency.
+
+## Deliverable classification
+
+| Deliverable | State | Tested evidence / remaining action |
+| --- | --- | --- |
+|Pinned real-data reconciliation|COMPLETE|Manifests/checksums;32682bars/32760slots/78missing|
+|Financial exports|COMPLETE|32521eligible returns/115538rolling/9827fixed; CSV equals Parquet|
+|ML audit|COMPLETE|64032predictions;32train/10validation; targets/features/parameters and36comparisons checked; no refit|
+|Native Word/PDF technical report|COMPLETE as technical artifacts|Two result tables, six figures; native Word16 DOCX/PDF export|
+|Institutional formatting/author approval|PARTIAL|No course template/rubric or prior formatted report was supplied; human review required|
+|Power BI fallback assets|COMPLETE|Typed M,20guarded DAX measures, four exact pages, keys and expected arithmetic|
+|Native PBIX and native M/DAX execution|BLOCKED|Desktop/connected authoring unavailable; assemble, reopen and reconcile manually|
+|Observable historical replay|COMPLETE|Stop/start;1575received/1560unique/15injected copies/0failures;14actual panel queries|
+|Grafana screenshot|BLOCKED|Headless browser launch rejected by automatic approval review; no fake capture|
+|Genuine live streaming|BLOCKED|Documented real-time research objective remains unmet; no new authenticated authorization|
+|Strict-PIT/final holdout/statistical significance|BLOCKED|Unknown availability; November untouched; no inference claim|
+|Private package and transfer procedure|COMPLETE locally|No upload/transfer/publication; rights must permit any future recipient|
+
+## Before handing in
+
+- Open/review the PDF and DOCX on the presentation device; verify tables, captions and symbols.
+- Verify every package checksum; do not include partial/recovery render directories.
+- Confirm institutional format, author/institution details and required live-streaming scope.
+- Build the actual PBIX if required, using FOUR_PAGE_REPORT.md, and validate every visual/card
+  against results/dax_expected.csv. Native execution has not been certified by Python arithmetic.
+- Rehearse DEMO_RUNBOOK.md offline in5-8minutes. Do not make Alpaca requests or refit models.
+- Present all outputs as exploratory/retrospective; only two project-declared Technology symbols.
+- Clarify zero **new delivery** authorities: existing approved project registries remain populated.
+- Keep proprietary series outside Git and public uploads. Follow PRIVATE_DATA_TRANSFER.md.
+- Resolve the live-streaming requirement with the course reviewer; acknowledgement to proceed
+  with this QA task is not evidence that replay fulfills the requirement.
+
+No immutable evidence, source contract, registry, holdout label or historical repository was
+changed to complete this checklist. No next milestone is authorized by submission preparation.

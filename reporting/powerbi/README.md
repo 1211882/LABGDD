@@ -1,44 +1,42 @@
-# Power BI delivery implementation
+# Power BI final academic delivery
 
-No PBIX was created: Power BI Desktop/native editing was unavailable. The actual generated
-CSV/Parquet exports remain in the explicitly selected local `data/delivery/run=<uuid>/`.
-Raw provider data and derived proprietary series are not redistributed in Git.
+**Native PBIX authoring and native M/DAX execution were unavailable in this session.**
+These are implementation assets and independently reconciled expected arithmetic,
+not a claim that a finished PBIX or validated native report exists.
 
-1. Verify the run's manifest artifact SHA-256 values before importing. Set a text parameter
-   `DeliveryFolder` to that exact absolute run directory. Never select newest by filename.
-2. Create function `LoadDeliveryCsv` from `LoadDeliveryCsv.pq`. Call it for `coverage.csv`,
-   `returns.csv`, `rolling.csv`, `fixed.csv`, `feature_candidates.csv`, `predictions.csv`,
-   `model_comparisons.csv`, `model_status.csv`, `dim_symbol.csv`, `dim_date.csv`,
-   `dim_horizon.csv`. Import as separate tables. UTF-8 BOM, comma delimiter, decimal dot.
-3. Set symbol/sector/model/session_id/sample_id/reason to text, horizon/counts to whole
-   numbers, financial values/errors to decimal numbers, eligibility booleans to logical.
-   For numeric conversion use **Change Type → Using Locale → English (United States)**,
-   regardless of the Desktop display locale. CSV decimals use a dot; Portuguese defaults
-   must not reinterpret it as a thousands separator. Equivalent M is
-   `Table.TransformColumnTypes(Source, {{"prediction", type number}}, "en-US")`.
-   Parse Python CSV `True`/`False` case-insensitively. Parse UTC timestamps with
-   `DateTimeZone.FromText`; preserve UTC when making chart timestamps. Empty fields are NULL,
-   never zero. Empty model files with headers indicate blocked training, not zero error.
-4. Relate dim_symbol[symbol] and dim_date[session_id] one-to-many, single direction, to
-   each fact table. Relate dim_horizon[horizon] to rolling/fixed/candidates/predictions/
-   comparisons/status. Do not join facts to facts or create bidirectional relationships.
-   Sector is a declared research attribute on dim_symbol, NOT historically verified.
-   Split model_comparisons into per-symbol rows and a separate ALL summary table before
-   relating symbols; ALL is an aggregate label, not a third symbol. Never total both levels.
-   Do not combine prediction-level and summary comparison metrics into the same measure.
-5. Add measures from Measures.dax. Keep single-select model/horizon slicers for errors.
-   Calculate pooled MAE/RMSE from individual paired errors; never average subgroup RMSEs.
-   Volatility is nonadditive: use explicit line/median/distribution measures, never SUM(RV).
-6. Build pages: (a) coverage by symbol/date with missing counts; (b) UTC returns histogram
-   and rolling SD/fixed RV over time; (c) paired model MAE/RMSE by horizon and symbol;
-   (d) prediction versus actual, sorted symbol/origin; (e) lineage and limitations.
-   Show `model_status` including exclusions, not just successful models.
-7. Place a prominent label on every page: **EXPLORATORY RETROSPECTIVE DEVELOPMENT ? NOT
-   STRICT POINT-IN-TIME, NOT FINAL HOLDOUT, NOT APPROVED FINANCIAL PUBLICATION**.
-   Both symbols are Technology; no six-sector population claim or sector metrics are justified.
-8. Reconcile coverage totals, null eligibility and per-horizon comparison counts against
-   the selected run manifest. Do not import November observations or holdout labels.
+Start with [FOUR_PAGE_REPORT.md](FOUR_PAGE_REPORT.md). It specifies the exact four pages,
+tables, relationships, filters, visuals, units and remaining native validation steps.
 
-Expected deliverable is an import-ready model recipe plus genuine local exports, not a
-claimed finished PBIX. The final analyst must open Desktop, implement pages, reconcile
-numbers and save the PBIX locally. Original availability timestamps remain unknown.
+## Use the prepared submission data
+
+Set DeliveryFolder to the explicit verified submission package's **private_data** directory,
+not the older data/delivery export root. Preparation adds canonical_prices, dim_model and
+qa_summary and separates ALL versus per-symbol comparisons. These additions are required
+by the current DAX and four-page model. The older export alone is insufficient.
+
+Create functions LoadDeliveryCsv and TypedDeliveryTable from their .pq files. Create each
+documented table with TypedDeliveryTable("name.csv"). Use en-US numeric conversion even on
+a Portuguese Desktop; preserve UTC and nulls. Never replace missing financial values by zero.
+
+Do not import combined model_comparisons.csv. Only model_comparisons_symbol.csv and
+model_comparisons_all.csv are provided in the final package, preventing overlapping totals.
+ALL is an aggregate label, not a third stock. Dimension keys are unique and relationships
+must be single-direction 1:many, without fact-to-fact or bidirectional relationships.
+
+Create the twenty measures in Measures.dax separately. Error measures require one horizon
+and one model; mixed totals are deliberately BLANK. Strict-PIT empty eligibility displays0
+through COALESCE. Global QA cards remain disconnected and visibly labeled GLOBAL.
+Use results/dax_expected.csv for all twenty measures, all36MAE/RMSE groups and mixed-context
+guards. Arithmetic reconciliation does not certify native row/filter context or rendering.
+
+Import theme.json and build Data Overview, Market and Volatility Analysis, Machine Learning,
+and Data Engineering Quality. Every page states EXPLORATORY / RETROSPECTIVE / IEX /
+NOT STRICT PIT / NOT PUBLISHED. Only AAPL/MSFT and project-declared Technology are represented.
+
+The final analyst must assemble/save/reopen the PBIX in Desktop and verify every card/slicer/
+chart against pinned evidence. Do not claim six-sector conclusions, strict PIT, significance,
+live streaming or authoritative publication. Never import November data or publicly upload series.
+
+Microsoft documents [COUNTROWS empty-set BLANK behavior](https://learn.microsoft.com/en-us/dax/countrows-function-dax),
+[COALESCE](https://learn.microsoft.com/en-us/dax/coalesce-function-dax), and
+[explicit-culture type conversion](https://learn.microsoft.com/en-us/powerquery-m/table-transformcolumntypes).

@@ -178,3 +178,26 @@ def test_replay_conflict_fails_closed(tmp_path: Path, monkeypatch: pytest.Monkey
         delivery.replay(tmp_path / "snapshot.json", consumer_delay=0)
     result = json.loads((tmp_path / "snapshot.json").read_text())
     assert result["success"] is False and result["failures"] > 0 and result["running"] is False
+
+
+def test_replay_zero_duration_preserves_conflict(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    time = datetime(2026, 9, 15, 13, 30, tzinfo=UTC)
+    bar = dict(
+        symbol="AAPL",
+        event_time=time,
+        selected_observation_id="fixture",
+        open=100,
+        high=101,
+        low=99,
+        close=100,
+        volume=1,
+    )
+    monkeypatch.setattr(delivery, "load_evidence", lambda *a: ([bar, dict(bar, close=101)], [], {}))
+    monkeypatch.setattr("time.monotonic", lambda: 1.0)
+    with pytest.raises(ValueError, match="conflicting_replay_observation"):
+        delivery.replay(tmp_path / "snapshot.json", consumer_delay=0)
+    result = json.loads((tmp_path / "snapshot.json").read_text())
+    assert result["success"] is False and result["failures"] > 0
+    assert result["duration_seconds"] == 0 and result["records_per_second"] is None

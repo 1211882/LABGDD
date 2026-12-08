@@ -1,0 +1,86 @@
+{
+  "dashboard": "HTTP 200",
+  "exporter": "HTTP 200",
+  "grafana": "HTTP 200",
+  "grafana_screenshot": "blocked_by_automatic_approval_review",
+  "live_alpaca": false,
+  "new_authenticated_requests": 0,
+  "panels": [
+    {
+      "panel": "Exporter heartbeat age (seconds)",
+      "value": 0.08201837539672852
+    },
+    {
+      "panel": "Canonical records: last completed exploratory batch",
+      "value": 32682.0
+    },
+    {
+      "panel": "Financially complete candidates (NOT strict PIT)",
+      "value": 87457.0
+    },
+    {
+      "panel": "Strict PIT candidates",
+      "value": 0.0
+    },
+    {
+      "panel": "Retrospective prediction rows",
+      "value": 64032.0
+    },
+    {
+      "panel": "Replay processed (NOT live Alpaca)",
+      "value": 1560.0
+    },
+    {
+      "panel": "Replay injected copies dropped",
+      "value": 15.0
+    },
+    {
+      "panel": "Replay throughput (records/s)",
+      "value": 367.05882352941177
+    },
+    {
+      "panel": "Replay queue depth",
+      "value": 0.0
+    },
+    {
+      "panel": "Replay backpressure events",
+      "value": 1498.0
+    },
+    {
+      "panel": "Replay queue wait p95 seconds",
+      "value": 0.18800000000192085
+    },
+    {
+      "panel": "Replay processing p95 seconds",
+      "value": 0.01600000000325963
+    },
+    {
+      "panel": "Replay success (1/0)",
+      "value": 1.0
+    },
+    {
+      "panel": "Replay running (1/0)",
+      "value": 0.0
+    }
+  ],
+  "prometheus_health": "HTTP 200",
+  "prometheus_ready": "HTTP 200",
+  "replay": {
+    "backpressure": 1498,
+    "duplicates": 15,
+    "duration_seconds": 4.25,
+    "event_log_sha256": "60e4fe5b2d4f52c6c6ece3d37ef95fde475ab745df4bd76c342bce330244df5e",
+    "failures": 0,
+    "injected_duplicates": 15,
+    "mode": "historical_replay_not_live_alpaca",
+    "processed": 1560,
+    "processing_latency_seconds_p95": 0.01600000000325963,
+    "queue_peak": 64,
+    "queue_wait_seconds_p95": 0.18800000000192085,
+    "received": 1575,
+    "records_per_second": 367.05882352941177
+  },
+  "screenshot_policy_reason": "blocked by policy; no additional reason supplied",
+  "stop_start_test": "passed",
+  "verified_at": "2026-12-08T20:12:44.523899+00:00"
+}
