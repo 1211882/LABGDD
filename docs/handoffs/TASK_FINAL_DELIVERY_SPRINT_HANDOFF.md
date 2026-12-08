@@ -6,7 +6,7 @@ regression fixtures are separate.
 
 ## 1. Executive Summary
 
-Status: Partial pending the full Linux suite and final Git/CI receipt. The December 13 academic
+Status: Completed for the bounded exploratory delivery. The December 13 academic
 delivery now has real expanded acquisition, native batch/scalar parity, retrospective ML
 diagnostics, deterministic real-history replay, working local monitoring, Power BI import
 assets and a scientific synthesis. All new data remains exploratory and non-authoritative.
@@ -18,11 +18,23 @@ approval and any additional authenticated acquisition remain separate requiremen
 Canonical: `C:\Users\Deus\Documents\LABGDD`, branch `main`, starting clean at
 `bafeb0e079d5e61b9b3da5538d768dcfe6ed2663`. Origin:
 `https://github.com/1211882/LABGDD.git`. Initial fetch verified origin/main at that same SHA
-and normal fast-forward ancestry. No unrelated initial changes. Implementation commit/push,
-final HEAD, clean-tree confirmation and actual new CI evidence are pending this receipt.
-No tags, history rewrites or LABGDD_NEW modifications are authorized or performed.
-An eventual documentation receipt cannot embed its own commit hash; that self-reference
-must be reported externally in the final response and recovered with `git log -1`.
+and normal fast-forward ancestry. No unrelated initial changes.
+
+Implementation commit: `e9209bd3958c6159ed28350e68ac21134b5f93b6`,
+`feat(delivery): complete real-data academic demonstration` (27 files). The normal push
+advanced origin/main from the starting commit to this implementation commit. A fresh fetch
+verified local HEAD=origin/main at that SHA; the working tree was clean before this receipt.
+
+GitHub Actions run [48129382552](https://github.com/1211882/LABGDD/actions/runs/48129382552)
+completed SUCCESS for that exact implementation commit. Job `checks` (147701120228),
+Ubuntu24.04, started18:22:24UTC and completed18:23:19UTC onDecember8:55seconds. All18steps
+completed successfully. Windows is not configured under the existing fast Linux-only policy.
+
+This separate documentation-only receipt changes only this handoff. Its own final commit
+SHA cannot be embedded in the same commit; final HEAD, normal receipt-push verification and
+clean-tree confirmation are reported externally in the final response and recoverable with
+`git log -1`/`git ls-remote origin refs/heads/main`. No source/data changed after validation.
+No tags, history rewrites or LABGDD_NEW modifications were performed.
 
 ## 3. Initial State and Dependencies
 
@@ -192,6 +204,9 @@ Executed with Windows Python 3.11.9 tooling unless stated otherwise:
 - All fourteen dashboard expressions returned actual data from Prometheus: PASS.
 - NOT EXECUTED: Power BI M/DAX runtime, native PBIX layout/reconciliation (no editor),
   live WebSocket subscription, production release/publication or November final-test scoring.
+- Actual GitHub Actions run48129382552: completed SUCCESS, Ubuntu24.04 job `checks`.
+  Formatting, lint, strict typing, focused smoke, dependencies, build, clean-wheel smoke,
+  offline CLI checks and repository security all completed successfully. No Windows wait.
 
 The Windows-mounted full suite was interrupted for filesystem latency; an attempted local
 history clone encountered Git ownership checks/slow history transfer before tests. Final
@@ -281,8 +296,8 @@ retrospective baselines, CSV/SVG exports and observable replay have been execute
 model/page assets and scientific synthesis are documented. Genuine financial publication,
 trusted production deployment, strict-PIT evaluation and final holdout remain unactivated.
 Local demo services run on ports19100/19090/13000; explicit stop commands are documented.
-Full suite passed with the explicit optional-data skips above; Git/CI closure is pending
-this report's final receipt.
+Full suite passed with the explicit optional-data skips above. The implementation is
+committed/pushed and Linux CI completed successfully; only this documentation receipt follows.
 
 ## 15. Recommended Next Step
 
@@ -310,6 +325,6 @@ four raw-byte-bound files and verify their staged hashes. After documentation-on
 do not rerun expensive scientific tests. Stop on identity/checksum/security failures.
 No automatic next milestone or phase progression.
 
-**Review status:** NEEDS ATTENTION
+**Review status:** READY FOR REVIEW
 
 **Next phase:** NOT STARTED
