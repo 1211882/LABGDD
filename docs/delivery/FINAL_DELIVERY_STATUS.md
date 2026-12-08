@@ -1,3 +1,14 @@
+# Closure update - December8,2026
+
+Overall: PARTIAL. COMPLETE: native PBIP import/refresh/save;128 DAX and84symbol/date
+contexts;26single-direction many-to-one relationships; WebSocket adapter and offline
+harness; separate9-panel streaming dashboard. PARTIAL: actual PBIX save/reopen,
+all visual interactions/theme, live bar reception and academic acceptance.
+One separately authorized120s IEX connection authenticated/subscribed successfully
+but received0bars after regular close. No automatic repeat or historical REST
+request. Prior14-panel historical replay dashboard and frozen authorities remain.
+The earlier table below is historical; it does not describe this closure's new evidence.
+
 # Final delivery status — December 8, 2026
 
 ## Academic QA closure

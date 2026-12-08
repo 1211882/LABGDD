@@ -1,3 +1,35 @@
+# Native BI and WebSocket closure
+
+Use existing pinned private evidence; never reacquire or refit.
+`python -m scripts.build_powerbi_project` creates a fresh PBIP after verifying all15
+input CSVs against the pinned previous package manifest. Selected project:
+`data/submission/powerbi=959aa157-5fb0-4c20-90bd-4123711765fd/LABGDD.pbip`.
+Desktop2.160.1233.0 imported/refreshed it. Native DAX128contexts and84symbol/date
+checks passed. Reopen PBIP, refresh locally and run scripts/verify_powerbi_native.ps1
+with that Desktop model's local port, pinned dax_expected.csv and fresh owned
+EvidenceOutput. Native Save As PBIX and final theme/visual review remain manual.
+
+Offline protocol demonstration: `python -m scripts.run_streaming_delivery`.
+Only a loopback WebSocket uses dummy credentials. Synthetic rows stay distinct
+from historical replay and actual live data. Optional websockets==15.0.1 is
+hash-locked; the base package retains zero mandatory runtime dependencies.
+
+`python -m scripts.run_streaming_delivery --live-authorized --seconds 120`
+was executed once under separate explicit consent on December8,21:10:04-21:12:04UTC:
+1connection, authenticated/subscribed,3control frames,0bars. DO NOT repeat it as
+ordinary reproduction. New live execution requires explicit scope/entitlement/cost
+authorization. Existing process/project.env credential loading is reused without
+logging. Bounds: AAPL/MSFT IEX bars only, maximum300s,2connections,1000frames/events,
+64queued events,65536bytes/frame; fail closed on overflow. No automatic publication.
+
+Grafana `/d/labgdd-streaming` separates `authenticated_live_iex` connection evidence
+from `simulated_websocket`; original replay remains `/d/labgdd-delivery`.
+Zero live samples means undefined latency, not measured zero. Event age is not
+network latency. Historical source hashes describe the old executed bytes, never
+later source changes. Old packages/renders/captures remain preserved.
+
+Earlier offline audit/report instructions follow.
+
 # Final delivery reproduction guide
 
 ## Academic submission QA and native report

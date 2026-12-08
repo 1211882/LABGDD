@@ -22,3 +22,5 @@ docs/research/MILESTONE_18_PILOT_APPROVAL_PACKAGE.proposed.json text eol=lf
 
 # Linux deployment helpers/templates must remain executable with LF after Windows checkout.
 deploy/historical-pilot/** text eol=lf
+
+scripts/verify_powerbi_native.ps1 text eol=lf

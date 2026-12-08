@@ -1,3 +1,18 @@
+# Native closure update - December8,2026
+
+Desktop Store2.160.1233.0 imported/refreshed and saved the native project:
+`data/submission/powerbi=959aa157-5fb0-4c20-90bd-4123711765fd/LABGDD.pbip`.
+128native DAX contexts,84symbol/date checks and26 single-direction many-to-one
+relationships passed. A .pbix has not been located/reopened; project import is not
+PBIX completion. Shortest remaining procedure: open that PBIP, review all4pages,
+apply theme.json if absent, review interactions using FOUR_PAGE_REPORT.md, then
+File > Save As > Browse this device > Power BI report (*.pbix). Close/reopen that
+actual file and rerun verify_powerbi_native.ps1 with the reopened local engine
+port, pinned dax_expected.csv and a new owned evidence path. Never rename an
+extension to claim conversion. Do not publish/upload private provider data.
+
+The earlier CSV import guide follows as historical context.
+
 # Power BI final academic delivery
 
 **Native PBIX authoring and native M/DAX execution were unavailable in this session.**

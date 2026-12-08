@@ -5,6 +5,8 @@ param(
     [string]$FiguresManifestSha256 = ''
 )
 $ErrorActionPreference = 'Stop'
+$AuditSha256=$AuditSha256.ToLowerInvariant()
+$FiguresManifestSha256=$FiguresManifestSha256.ToLowerInvariant()
 Add-Type -AssemblyName System.Windows.Forms.DataVisualization
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $ownedRoot = (Resolve-Path -LiteralPath (Join-Path $projectRoot 'data/submission')).Path

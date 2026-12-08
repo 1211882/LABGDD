@@ -1,3 +1,22 @@
+# Closure acceptance addendum - December8,2026
+
+- COMPLETE: native PBIP import/refresh/save;128native DAX and84symbol/date contexts;
+  26single-direction many-to-one relationships; streaming adapter/offline validation.
+- COMPLETE: genuine IEX connection authenticated/subscribed for AAPL/MSFT,120s,
+  3control frames,0bars. Connection evidence does not establish live bar ingestion.
+- COMPLETE: loopback WebSocket received3synthetic bars,1duplicate,1out-of-order;
+  separate9-panel streaming dashboard, existing14-panel historical replay preserved.
+- PARTIAL: PBIX save/reopen, all visuals/interactions/theme, live bar reception,
+  course streaming acceptance and final author/institution details.
+- BLOCKED: screenshot automation remains unavailable from prior policy review.
+- No new historical REST, holdout evaluation, fit or authority activation.
+
+Selected project: `data/submission/powerbi=959aa157-5fb0-4c20-90bd-4123711765fd/`.
+Live run `0467a27b-c9a2-479f-8bb0-a157aca85f64`;
+simulation `c5c6452f-fa7f-4bab-a622-7bdea665a566`.
+Final closure package identities are recorded in the closure handoff.
+The prior checklist below remains historical evidence, not current closure status.
+
 # Final academic submission checklist
 
 Date: December8,2026. Deadline: Sunday December13. Overall academic closure: **PARTIAL**.

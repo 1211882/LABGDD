@@ -1,7 +1,8 @@
 # Four-page Power BI Desktop implementation
 
-Native PBIX authoring is unavailable in this session. These are exact authoring instructions,
-not a claim that a PBIX or native DAX execution exists. Use only a verified submission folder.
+Desktop2.160.1233.0 imported/refreshed the native PBIP and128native DAX contexts passed.
+PBIX save/reopen and exhaustive visual acceptance remain unverified. These instructions
+govern remaining manual review. Use only a verified submission folder.
 
 ## Model, queries and relationships
 
@@ -82,7 +83,7 @@ Reconciliation table:32760expected-78absent=32682observed; returns32521eligible;
 rolling115538eligible; fixed9827eligible. Show reason counts from eligible=false facts.
 Provenance text: capture ff4f4002..., processing c72233dc..., export40f07218..., measurement2.0.0.
 Replay metrics are separate execution evidence, not market observations or live subscriptions.
-Use the actual Grafana screenshot plus measured replay result from the submission evidence;
+Use the actual Grafana dashboard and measured replay result from the submission evidence;
 do not bind a fabricated realtime ticker or infer ingestion latency from historical event ages.
 
 ## Final native validation (still manual)

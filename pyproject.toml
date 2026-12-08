@@ -11,6 +11,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = []
 
 [project.optional-dependencies]
+streaming = ["websockets==15.0.1"]
 ingestion = [
     "exchange-calendars==4.11.2", "pyarrow==21.0.0", "numpy==2.3.4",
     "pandas==2.3.3", "tzdata==2025.2",

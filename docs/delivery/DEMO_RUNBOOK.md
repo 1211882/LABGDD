@@ -1,3 +1,15 @@
+# Closure demo addendum
+
+Open the existing native PBIP in Desktop; use source private_data paths explicitly.
+128native DAX contexts and84symbol/date checks passed. Native PBIX conversion/reopen
+and exhaustive visual review remain manual. Show separate Grafana dashboard
+http://127.0.0.1:13000/d/labgdd-streaming for actual connection vs simulation metrics.
+The authorized IEX session authenticated/subscribed but received0bars; never imply
+synthetic or historical bars came from that session. Run only offline
+`python -m scripts.run_streaming_delivery` for a repeatable loopback protocol demo.
+A new authenticated session requires new authorization. The existing real historical
+replay remains the reliable financial-data fallback. Original seven-minute sequence:
+
 # Seven-minute academic demonstration
 
 Run only in canonical `C:\Users\Deus\Documents\LABGDD`, with the existing Python3.11

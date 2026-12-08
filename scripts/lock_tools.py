@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import TypedDict, cast
 
 DIRECT = [
+    "websockets==15.0.1",
     "pytest==9.0.2",
     "ruff==0.14.3",
     "mypy==1.18.2",

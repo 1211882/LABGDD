@@ -101,7 +101,8 @@ Replay throughput includes artificial consumer delay and is not a production ben
 
 Exports contain quality, UTC returns/volatility, candidates, paired predictions/errors,
 comparisons and dimensions. M/DAX and star-schema instructions support Power BI Desktop.
-No native PBIX was created because the editor was unavailable. Row-level exports and SVG
+Desktop2.160.1233.0 subsequently imported/refreshed a native PBIP. A saved-and-reopened
+PBIX has not yet been independently verified. Row-level exports and SVG
 figures remain private/local; repository documents contain aggregates.
 Three additional 1600×900 scientific PNGs use the existing .NET Charting renderer with UTC
 axes and 325 paired AAPL H5 validation observations on October 19 per model. The HAR overlay
@@ -133,16 +134,31 @@ Spark is retained for compatibility with the validated pipeline and future scale
 production throughput, or superiority over a local Python calculation. Scalar Python is the
 independent numerical reference, not a purported distributed execution engine.
 
-## Original streaming objective and delivery gap
+## Genuine WebSocket implementation and bounded live evidence
 
-The preserved reference audit explicitly describes a research objective integrating historical
-batch and real-time streaming. No independent course rubric or existing formatted submission
-was found in the canonical repository. The user's acknowledgement to proceed does not establish
-that a historical replay satisfies a genuine live-streaming requirement. Actual live streaming
-therefore remains a delivery gap against that documented objective. The implemented replay is
-an honest offline demonstration of ordering, bounded backpressure, deduplication and observability;
-it does not establish WebSocket connectivity, reconnection, Spark Structured Streaming, streaming
-financial parity or live inference. No new authenticated requests are authorized by this QA task.
+The preserved reference audit describes historical batch and real-time streaming.
+A thin exploratory WebSocket adapter now connects only to Alpaca v2 IEX and subscribes
+only to approved AAPL/MSFT minute bars. It reuses canonical OHLCV validation; records
+event/arrival times separately; retains invalid bars, numeric-equivalent duplicates,
+conflicting revisions and out-of-order events without imputing or assuming revision order.
+Queues, reconnects, frames/events, elapsed time and storage are bounded. Cancellation,
+sanitized error codes and mode-labelled metrics support controlled shutdown and audit.
+No authoritative Bronze/Gold publication, streaming analytics or inference is performed.
+
+Offline protocol fixtures and a real loopback WebSocket server test rejection,
+interruption/reconnection, duplicates, malformed input, backpressure/overflow and cancellation.
+These are synthetic messages, distinct from real historical replay and genuine live data.
+
+The user separately authorized one IEX AAPL/MSFT session and attested entitlement,
+personal academic use and no additional cost. December8,21:10:04-21:12:04UTC:
+one actual TLS/WebSocket connection authenticated and confirmed the requested subscription.
+The120-second capture received3control frames and0bars; XNYS regular trading had closed
+at21:00UTC. This verifies genuine connectivity/authentication/subscription, not reception
+of live financial observations or live financial parity. No automatic repeat was made.
+A separate9-panel Grafana dashboard exposes actual connection and simulated-event counters.
+Event age includes bar aggregation/market age and must not be interpreted as network latency.
+The original real-time objective is partially demonstrated; live bar reception during a
+separately authorized active session and the course's exact acceptance remain unresolved.
 
 ## BI validation and native-authoring limitation
 
@@ -151,14 +167,20 @@ financial values; checked every candidate's feature/label intervals and financia
 recomputed training-only means/scales; reconstructed predictions from stored model coefficients;
 and recalculated all36 per-symbol/aggregate MAE/RMSE comparisons. No coefficient was refitted.
 The model has32training/10validation sessions and zero additional paired exclusions. This validates
-the stored arithmetic and lineage, not native Power BI DAX execution or statistical significance.
+the stored arithmetic and lineage. Subsequent native DAX results are recorded below;
+none of these checks establishes statistical significance.
 
-Power BI Desktop and a supported connected authoring session were unavailable. Four precise
-page layouts, typed Power Query functions, guarded DAX, dimensions and separated summary
-populations are delivered instead. A missing canonical price export is now supplied from the
-pinned Silver evidence. Explicit en-US numeric conversion prevents decimal-locale errors.
-COALESCE makes the empty strict-PIT subset display0; mixed-model/horizon errors remain BLANK.
-Native relationship/slicer/render validation and saving/reopening a PBIX remain manual steps.
+Power BI Desktop2.160.1233.0 imported, refreshed and saved the prepared native PBIP:
+15tables,26single-direction many-to-one relationships,20guarded measures and4pages.
+All128native DAX contexts matched pinned expectations at max(1e-12,abs(expected)*1e-10)
+tolerance, including mixed-horizon/model BLANK guards. Another84symbol/date contexts
+reconciled observed/expected/missing minutes. Nulls remain null; UTC timestamps normalize
+before Desktop removes timezone metadata. ALL comparisons do not represent a third symbol.
+
+A saved-and-reopened PBIX has not been independently verified. The user's reported PBIX
+was not found at the supplied folder, which contains LABGDD.pbip. Final chart rendering,
+slicer interactions, theme acceptance and native Save As/reopen remain human checks.
+Native numeric validation does not certify every visual. No PBIX or screenshot is fabricated.
 
 ## Demonstration evidence and submission qualifications
 
@@ -173,7 +195,7 @@ Word16, with tables and verified figures. No pre-existing DOCX/PDF was found in 
 project; no historical report, bibliography or immutable audit was overwritten. Institutional
 format/template, author details and examiner acceptance still require final human review.
 Derived row-level BI data remains local/private; Git contains recipes and aggregate evidence.
-The submission is an engineering demonstration with explicit live-streaming/native-BI/PIT gaps,
+The submission is an engineering demonstration with explicit live-bar/PBIX/visual-acceptance/PIT gaps,
 not proof that every original research ambition has been completed.
 
 

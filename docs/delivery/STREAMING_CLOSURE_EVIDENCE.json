@@ -1,0 +1,206 @@
+{
+  "application_source_at_observability_audit_sha256": "466f64f3c51d73c76b43087c3d6f5e8d2bf563487cf5eb601671c744fd085e05",
+  "authorization": "separate explicit user consent, entitlement and zero additional cost user-attested",
+  "dashboard_uid": "labgdd-streaming",
+  "live_session_consumed": true,
+  "live_source_hashes_are_historical": true,
+  "new_authorities": 0,
+  "new_historical_requests": 0,
+  "no_automatic_retry": true,
+  "panels": 9,
+  "queries": [
+    {
+      "query": "labgdd_stream_subscribed{mode=\"authenticated_live_iex\"}",
+      "results": 1,
+      "title": "Authenticated subscriptions (connection evidence, not bars)",
+      "values": [
+        "1"
+      ]
+    },
+    {
+      "query": "labgdd_stream_received",
+      "results": 2,
+      "title": "Received bar events by mode",
+      "values": [
+        "3",
+        "0"
+      ]
+    },
+    {
+      "query": "labgdd_stream_duplicates or labgdd_stream_conflicts",
+      "results": 2,
+      "title": "Duplicate and conflicting revisions",
+      "values": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "query": "labgdd_stream_out_of_order or labgdd_stream_invalid",
+      "results": 2,
+      "title": "Out of order / invalid records",
+      "values": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "query": "labgdd_stream_queue_peak or labgdd_stream_backpressure",
+      "results": 2,
+      "title": "Queue peak / backpressure",
+      "values": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "query": "labgdd_stream_queue_overflow or labgdd_stream_failures",
+      "results": 2,
+      "title": "Queue overflow / failures",
+      "values": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "query": "labgdd_stream_queue_wait_sum / labgdd_stream_queue_wait_count",
+      "results": 2,
+      "title": "Mean queue wait (seconds)",
+      "values": [
+        "0",
+        "NaN"
+      ]
+    },
+    {
+      "query": "labgdd_stream_processing_sum / labgdd_stream_processing_count",
+      "results": 2,
+      "title": "Mean processing (seconds)",
+      "values": [
+        "0",
+        "NaN"
+      ]
+    },
+    {
+      "query": "labgdd_stream_event_age_sum / labgdd_stream_event_age_count",
+      "results": 2,
+      "title": "Historical event age (not network latency)",
+      "values": [
+        "7285223.8552543335",
+        "NaN"
+      ]
+    }
+  ],
+  "status": "implemented_offline_validated_live_connected_zero_bars",
+  "streams": [
+    {
+      "adapter_sha256": "49bfb491f06989065e23cf6f04ca83654e26c6be7473fd67fdc03ec9dc5f16e8",
+      "authenticated": 1,
+      "backpressure": 0,
+      "conflicts": 0,
+      "connections": 1,
+      "duplicates": 0,
+      "duration_seconds": 120.15699999999924,
+      "ended_at": "2026-12-08T21:12:04.541114+00:00",
+      "event_age_count": 0,
+      "event_age_sum": 0.0,
+      "failures": 0,
+      "feed": "iex",
+      "frames": 3,
+      "invalid": 0,
+      "live_observations_verified": false,
+      "malformed": 0,
+      "manifest_sha256": "53d93d6f3453659530fc0872753a021a6bb65349bdd4b5fea3b840832808882b",
+      "mode": "authenticated_live_iex",
+      "observations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "out_of_order": 0,
+      "processing_count": 0,
+      "processing_sum": 0.0,
+      "publication_authorized": false,
+      "queue_overflow": 0,
+      "queue_peak": 0,
+      "queue_wait_count": 0,
+      "queue_wait_sum": 0.0,
+      "received": 0,
+      "reconnects": 0,
+      "run": "0467a27b-c9a2-479f-8bb0-a157aca85f64",
+      "schema_version": "exploratory-websocket-evidence-v1",
+      "scope": {
+        "max_connections": 2,
+        "max_events": 1000,
+        "max_frames": 1000,
+        "queue_capacity": 64,
+        "seconds": 120.0,
+        "symbols": [
+          "AAPL",
+          "MSFT"
+        ]
+      },
+      "script_sha256": "73adff20e8d5194785d47c2dc0565facf69e8cf61d5b9b6be3cfec934e632901",
+      "source": "alpaca",
+      "started_at": "2026-12-08T21:10:04.383887+00:00",
+      "status": "completed_scope",
+      "subscribed": 1,
+      "symbols": [
+        "AAPL",
+        "MSFT"
+      ],
+      "timeframe": "1Min",
+      "valid": 0
+    },
+    {
+      "adapter_sha256": "49bfb491f06989065e23cf6f04ca83654e26c6be7473fd67fdc03ec9dc5f16e8",
+      "authenticated": 1,
+      "backpressure": 0,
+      "conflicts": 0,
+      "connections": 1,
+      "duplicates": 1,
+      "duration_seconds": 0.0,
+      "ended_at": "2026-12-08T21:10:03.857921+00:00",
+      "event_age_count": 3,
+      "event_age_sum": 21855671.565763,
+      "failures": 0,
+      "feed": "iex",
+      "frames": 4,
+      "invalid": 0,
+      "live_observations_verified": false,
+      "malformed": 0,
+      "manifest_sha256": "50beeea867a56211b463998953174d90f7675adef9f3b52f1f234b0e4baf9a7d",
+      "mode": "simulated_websocket",
+      "observations_sha256": "cb0c6390b02158f05b655144399f8229214ee2681b07342ad366b42195586c6c",
+      "out_of_order": 1,
+      "processing_count": 3,
+      "processing_sum": 0.0,
+      "publication_authorized": false,
+      "queue_overflow": 0,
+      "queue_peak": 0,
+      "queue_wait_count": 3,
+      "queue_wait_sum": 0.0,
+      "received": 3,
+      "reconnects": 0,
+      "run": "c5c6452f-fa7f-4bab-a622-7bdea665a566",
+      "schema_version": "exploratory-websocket-evidence-v1",
+      "scope": {
+        "max_connections": 2,
+        "max_events": 3,
+        "max_frames": 1000,
+        "queue_capacity": 64,
+        "seconds": 120,
+        "symbols": [
+          "AAPL",
+          "MSFT"
+        ]
+      },
+      "script_sha256": "73adff20e8d5194785d47c2dc0565facf69e8cf61d5b9b6be3cfec934e632901",
+      "source": "alpaca",
+      "started_at": "2026-12-08T21:10:03.784094+00:00",
+      "status": "completed_scope",
+      "subscribed": 1,
+      "symbols": [
+        "AAPL",
+        "MSFT"
+      ],
+      "timeframe": "1Min",
+      "valid": 3
+    }
+  ]
+}

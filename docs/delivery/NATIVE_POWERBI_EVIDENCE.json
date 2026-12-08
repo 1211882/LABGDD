@@ -1,0 +1,17 @@
+{
+  "all_visuals_validated": false,
+  "dax_evidence_sha256": "04c86ed1cd999db0709812e256102b7d1e1fc721b9f4726702e2ea913c3f22c7",
+  "desktop_version": "2.160.1233.0",
+  "measures": 20,
+  "native_dax_contexts": 128,
+  "pbix_found": false,
+  "pbix_reopened": false,
+  "private_input_missing_incident": "temporarily absent; user restored; original manifest and all47 checksums verified",
+  "project": "data/submission/powerbi=959aa157-5fb0-4c20-90bd-4123711765fd",
+  "relationship_evidence_sha256": "b633ab7a2642111567f92386c21435965bed59d7ca58fdf7dd127a1fc83ae385",
+  "relationships": 26,
+  "status": "native_pbip_validated_pbix_unverified",
+  "symbol_date_contexts": 84,
+  "tables": 15,
+  "theme_manually_accepted": false
+}

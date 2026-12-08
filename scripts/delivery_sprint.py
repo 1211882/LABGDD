@@ -753,6 +753,15 @@ def metrics_text(snapshot: Path) -> str:
                 f'labgdd_batch_{key}{{mode="last_completed_exploratory_build"}} '
                 f"{float(latest[key])}"
             )
+    from labgdd.adapters.alpaca_websocket import metrics as stream_metrics
+
+    for mode in ("simulated_websocket", "authenticated_live_iex"):
+        stream = snapshot.parent / f"streaming-{mode}.json"
+        if stream.is_file():
+            state = json.loads(stream.read_text(encoding="utf-8"))
+            if state.get("mode") != mode:
+                raise ValueError("stream_snapshot_mode_mismatch")
+            lines.append(stream_metrics(state))
     if not snapshot.is_file():
         return "\n".join([*lines, "labgdd_delivery_snapshot_available 0", ""])
     state = json.loads(snapshot.read_text())
