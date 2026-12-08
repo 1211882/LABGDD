@@ -1,0 +1,308 @@
+{
+  "uid": "labgdd-delivery",
+  "title": "LABGDD exploratory batch + historical replay (NOT LIVE)",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "5s",
+  "timezone": "utc",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Exporter heartbeat age (seconds)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "time() - labgdd_exporter_heartbeat_unixtime",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Canonical records: last completed exploratory batch",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_batch_canonical_records",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Financially complete candidates (NOT strict PIT)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_batch_financially_complete_candidates",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Strict PIT candidates",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_batch_strict_pit_candidates",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Retrospective prediction rows",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_batch_predictions",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Replay processed (NOT live Alpaca)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_records_processed_total",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Replay injected copies dropped",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_duplicates_dropped_total",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Replay throughput (records/s)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 21,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_records_per_second",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Replay queue depth",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_queue_depth",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Replay backpressure events",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_backpressure_total",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Replay queue wait p95 seconds",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_queue_wait_seconds_p95",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Replay processing p95 seconds",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 35,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_processing_latency_seconds_p95",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Replay success (1/0)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_success",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Replay running (1/0)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 42,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "delivery-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "labgdd_replay_running",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

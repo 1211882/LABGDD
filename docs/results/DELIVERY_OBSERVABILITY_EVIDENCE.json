@@ -1,0 +1,104 @@
+{
+  "compose_sha256": "c3f4b28353439a9129ca9920ecbfea351da2ea5aeafe2ee130b2623b2ef040cf",
+  "dashboard_sha256": "1c0d430938a10e02db1392c7bbc1db160bd95750acdfaa24b954378541bd5609",
+  "dashboard_uid": "labgdd-delivery",
+  "grafana_health": {
+    "commit": "df5de8219b41d1e639e003bf5f3a85913761d167",
+    "database": "ok",
+    "version": "12.1.1"
+  },
+  "live_alpaca": false,
+  "observed_batch_canonical_records": 32682,
+  "observed_replay_processed_records": 1560,
+  "prometheus_up": 1,
+  "replay": {
+    "backpressure": 1497,
+    "duplicates": 15,
+    "duration_seconds": 4.327999999997701,
+    "event_log_sha256": "5979c50874912fd6d62dea70546235c875d31ee4bf5f9177455848941e45ef32",
+    "failures": 0,
+    "injected_duplicates": 15,
+    "mode": "historical_replay_not_live_alpaca",
+    "processed": 1560,
+    "processing_latency_seconds_p95": 0.01599999999962165,
+    "queue_peak": 64,
+    "queue_wait_seconds_p95": 0.25,
+    "received": 1575,
+    "records_per_second": 360.44362292070906,
+    "success": true
+  },
+  "replay_operational_script_sha256": "c129637b26dfb3aaa4fb23944492dfd69eb02f0bd1ce4dfe7b4d58a13c6cd94a",
+  "verified_at": "2026-12-08T17:54:05.846898+00:00",
+  "verified_dashboard_panels": [
+    {
+      "expression": "time() - labgdd_exporter_heartbeat_unixtime",
+      "panel": "Exporter heartbeat age (seconds)",
+      "value": 0.11025118827819824
+    },
+    {
+      "expression": "labgdd_batch_canonical_records",
+      "panel": "Canonical records: last completed exploratory batch",
+      "value": 32682.0
+    },
+    {
+      "expression": "labgdd_batch_financially_complete_candidates",
+      "panel": "Financially complete candidates (NOT strict PIT)",
+      "value": 87457.0
+    },
+    {
+      "expression": "labgdd_batch_strict_pit_candidates",
+      "panel": "Strict PIT candidates",
+      "value": 0.0
+    },
+    {
+      "expression": "labgdd_batch_predictions",
+      "panel": "Retrospective prediction rows",
+      "value": 64032.0
+    },
+    {
+      "expression": "labgdd_replay_records_processed_total",
+      "panel": "Replay processed (NOT live Alpaca)",
+      "value": 1560.0
+    },
+    {
+      "expression": "labgdd_replay_duplicates_dropped_total",
+      "panel": "Replay injected copies dropped",
+      "value": 15.0
+    },
+    {
+      "expression": "labgdd_replay_records_per_second",
+      "panel": "Replay throughput (records/s)",
+      "value": 360.44362292070906
+    },
+    {
+      "expression": "labgdd_replay_queue_depth",
+      "panel": "Replay queue depth",
+      "value": 0.0
+    },
+    {
+      "expression": "labgdd_replay_backpressure_total",
+      "panel": "Replay backpressure events",
+      "value": 1497.0
+    },
+    {
+      "expression": "labgdd_replay_queue_wait_seconds_p95",
+      "panel": "Replay queue wait p95 seconds",
+      "value": 0.25
+    },
+    {
+      "expression": "labgdd_replay_processing_latency_seconds_p95",
+      "panel": "Replay processing p95 seconds",
+      "value": 0.01599999999962165
+    },
+    {
+      "expression": "labgdd_replay_success",
+      "panel": "Replay success (1/0)",
+      "value": 1.0
+    },
+    {
+      "expression": "labgdd_replay_running",
+      "panel": "Replay running (1/0)",
+      "value": 0.0
+    }
+  ]
+}

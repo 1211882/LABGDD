@@ -1,5 +1,11 @@
 # Original historical pilot: real exploratory Alpaca results
 
+December 8 follow-up: the original evidence below is preserved and reused. The separately
+authorized 40-session addition is documented in [extended real results](REAL_DATA_RESULTS.md),
+[ML diagnostics](ML_BASELINE_RESULTS.md) and the
+[delivery reproduction guide](../delivery/REPRODUCTION_GUIDE.md). No original artifact or
+approved registry was replaced.
+
 2026-12-07. **SUCCESS: 1560 real observations, verified Bronze and native Spark processing.**
 These are exploratory research results, not approved production captures or financial authority.
 Earlier September14 evidence is separate and was neither reacquired nor modified.

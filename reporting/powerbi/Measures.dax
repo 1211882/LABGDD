@@ -1,0 +1,9 @@
+// Import the typed tables described in README.md; do not aggregate horizons/models together.
+Observed Minutes = SUM(coverage[observed_minutes])
+Expected Minutes = SUM(coverage[expected_minutes])
+Coverage Fraction = DIVIDE([Observed Minutes], [Expected Minutes])
+Missing Minutes = SUM(coverage[missing_minutes])
+Paired MAE = CALCULATE(AVERAGE(predictions[absolute_error]), predictions[paired_evaluation_eligible] = TRUE())
+Paired RMSE = SQRT(CALCULATE(AVERAGE(predictions[squared_error]), predictions[paired_evaluation_eligible] = TRUE()))
+Prediction Rows = COUNTROWS(predictions)
+Strict PIT Candidates = CALCULATE(COUNTROWS(feature_candidates), feature_candidates[strict_pit_eligible] = TRUE())

@@ -3,6 +3,17 @@ docs/reference/PROJECT_AUDIT_AND_REBUILD_CONTEXT.md -text
 
 # Source fingerprints bind raw bytes; keep Python identical across checkouts.
 *.py text eol=lf
+scripts/plot_delivery.ps1 text eol=lf
+deploy/delivery-observability/** text eol=lf
+
+# These operational scripts have already executed and are referenced by raw-byte
+# SHA-256 in immutable exploratory manifests (and the authorized inventory).
+# Preserve their executed bytes on
+# every platform; application-source fingerprint rules remain unchanged.
+scripts/acquire_delivery_inventory.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/process_delivery_batch.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/delivery_sprint.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/delivery/ACQUISITION_INVENTORY.proposed.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 
 # These manifests and configuration inputs are also bound by raw-byte fingerprints.
 config/**/*.toml text eol=lf

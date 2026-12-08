@@ -31,6 +31,19 @@ failed or superseded directories are never selected by recency. Silver and Gold
 registry v1.1 support multiple explicit dataset/run authorities, and Silver remains
 able to read the original v1.0 singleton contract.
 
+## December 2026 academic delivery
+
+The real exploratory delivery covers AAPL/MSFT over 42 sessions: 32,682 canonical bars,
+verified native Spark/Python measurements, retrospective baselines, import-ready Power BI
+exports and a working Prometheus/Grafana historical-replay demonstration. These are
+exploratory results, not approved publications or strict-PIT/final-holdout scores.
+See [delivery status](docs/delivery/FINAL_DELIVERY_STATUS.md),
+[reproduction guide](docs/delivery/REPRODUCTION_GUIDE.md),
+[real results](docs/results/REAL_DATA_RESULTS.md),
+[ML results and limitations](docs/results/ML_BASELINE_RESULTS.md) and
+[academic synthesis](docs/report/FINAL_ACADEMIC_REPORT.md).
+Phase descriptions above record inherited milestones; immutable authority is preserved.
+
 ## Setup (PowerShell, Python 3.11)
 
 ```powershell
