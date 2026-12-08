@@ -17,8 +17,12 @@ remain incomplete. No new milestone or financial publication was started.
 
 Canonical path: `C:\Users\Deus\Documents\LABGDD`; branch `main`; starting HEAD
 `4b895b84a6a2b8fdd61a3f872f276e50735ef0b7`, initially clean. Remote `origin` is
-`https://github.com/1211882/LABGDD.git`. Commit/push and CI receipts are recorded
-after validation below. A final documentation commit cannot contain its own SHA;
+`https://github.com/1211882/LABGDD.git`. Implementation commit: `cdf33542cea5c83176e3a110a06afaa173bde727`,
+`feat(delivery): validate bounded WebSocket and native BI delivery`, 24 bounded files.
+Normal fast-forward push succeeded. Fetch and `git ls-remote origin refs/heads/main`
+verified that exact commit on GitHub and a clean working tree. This final
+handoff-only receipt is separately committed/pushed; its exact SHA is supplied in
+the final response because a document cannot contain its own final commit hash. A final documentation commit cannot contain its own SHA;
 the final response supplies that identity. No tags, history rewrites or unrelated
 initial changes. `LABGDD_NEW` was not modified.
 
@@ -30,6 +34,9 @@ Financial measurement v2.0.0, research membership and frozen authority contracts
 remain unchanged. Existing `alpaca_stream.py` streams HTTP response bytes and is
 not a WebSocket implementation. Desktop Store Power BI 2.160.1233.0 was newly
 available; Word COM16 and existing Python3.11/Docker tools were reused.
+Protocol and transport were checked against
+[Alpaca WebSocket documentation](https://docs.alpaca.markets/us/docs/streaming-market-data)
+and [websockets15.0.1 documentation](https://websockets.readthedocs.io/en/15.0.1/reference/asyncio/client.html).
 Added optional `websockets==15.0.1`, pinned with release hashes; existing lock pins
 were retained. Mandatory package runtime dependencies remain empty.
 
@@ -171,7 +178,14 @@ zero skips, 16.55s**; repository scanner **364 candidates passed**. No productio
 image was modified. Final-source `python -m build --no-isolation` passed, followed
 by `python scripts/smoke_wheel.py dist/labgdd_v2-0.4.0-py3-none-any.whl --config config/project.toml`:
 clean install, all imports, module/console CLI and dependency checks passed;
-zero mandatory runtime dependencies. GitHub CI receipt follows.
+zero mandatory runtime dependencies. GitHub Actions [run48176088936](https://github.com/1211882/LABGDD/actions/runs/48176088936)
+verified implementation commit `cdf33542cea5c83176e3a110a06afaa173bde727`.
+Ubuntu24.04 job `checks` (147866360603): **SUCCESS**, all18steps passed,
+22:24:53-22:26:00UTC (67s). Actual checks included locked install, Ruff, mypy,
+focused tests, pip consistency, build, clean wheel smoke, offline configuration
+CLI, ingestion `--check` and repository security. No Windows/full-suite CI was
+introduced. The following documentation-only receipt is excluded by the existing
+handoff path filter and does not change the tested source.
 
 Reviewed application source SHA-256:
 `e56a74ce37a6060f16380ba30c3d946fcdbeed45877fabdd16d91164396f506e`.
