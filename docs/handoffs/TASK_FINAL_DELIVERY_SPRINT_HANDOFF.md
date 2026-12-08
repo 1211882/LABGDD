@@ -1,4 +1,4 @@
-# LABGDD V2 â€” Final Delivery Sprint Development Handoff
+# LABGDD V2 — Final Delivery Sprint Development Handoff
 
 Date: December 8, 2026. VERIFIED means directly executed/inspected; user-attested account
 rights are not independent licensing/billing evidence. Real observations and synthetic
@@ -34,6 +34,9 @@ This separate documentation-only receipt changes only this handoff. Its own fina
 SHA cannot be embedded in the same commit; final HEAD, normal receipt-push verification and
 clean-tree confirmation are reported externally in the final response and recoverable with
 `git log -1`/`git ls-remote origin refs/heads/main`. No source/data changed after validation.
+Initial documentation receipt `b9afa0c0f83da34649f78ed0eb31fe93fdf73ea3` was normally pushed.
+Final UTF-8 readback found a Windows ANSI decoding issue in ten handoff lines; this follow-up
+corrects that text in a separate descendant commit, without amending published history.
 No tags, history rewrites or LABGDD_NEW modifications were performed.
 
 ## 3. Initial State and Dependencies
@@ -71,24 +74,24 @@ and a current heartbeat, without suggesting replay is live ingestion.
 
 ## 5. Architecture and Data Flow
 
-Authorized exploratory REST â†’ immutable Bronze â†’ native Spark canonical Silver â†’ individual
-measurement arithmetic â†’ financially complete candidate features/targets â†’ explicitly
-retrospective diagnostics â†’ local reporting exports. A separate finite historical replay
-feeds measured snapshots â†’ Prometheus â†’ provisioned Grafana. No Kafka or new application
+Authorized exploratory REST → immutable Bronze → native Spark canonical Silver → individual
+measurement arithmetic → financially complete candidate features/targets → explicitly
+retrospective diagnostics → local reporting exports. A separate finite historical replay
+feeds measured snapshots → Prometheus → provisioned Grafana. No Kafka or new application
 architecture layer was added. Existing approved resolvers/registries remain untouched.
 Local completion grants no authority; all real-data processing/exports remain unapproved.
 
 ## 6. Scientific and Mathematical Contracts
 
 Measurement 2.0.0 is unchanged: consecutive close returns `log(Ct/Ct-1)`, H-return rolling
-sample SD with Hâˆ’1 denominator, complete aligned fixed RV `sqrt(sum(rÂ²))`, H={5,15,30,60},
+sample SD with H−1 denominator, complete aligned fixed RV `sqrt(sum(r²))`, H={5,15,30,60},
 no annualization, filling or cross-session bridging. Features stop at origin; eligible forward
 targets use return endpoints origin+1 through origin+H inside the same session. Invalid
 candidate slots remain visible but have null targets/false eligibility.
 
-Twelve pooled model fits (three kinds Ã— four horizons) use both symbols. HAR uses an intercept
+Twelve pooled model fits (three kinds × four horizons) use both symbols. HAR uses an intercept
 and four trailing RV scales with training-only standardization and existing OLS arithmetic.
-Training: 32 dates through October 16; validation: ten dates October 19â€“30. Labels cannot
+Training: 32 dates through October 16; validation: ten dates October 19–30. Labels cannot
 cross partition endpoints, and the weekend gap exceeds H60. No random splits, tuning,
 November reads or final-test scoring. Original availability/revision clocks are unknown:
 availability fields stay null and strict-PIT eligibility stays false. These are counterfactual
@@ -97,7 +100,7 @@ claims. Overlapping validation labels remain dependent within the validation par
 
 ## 7. Data Contracts and Provenance
 
-The user explicitly authorized AAPL/MSFT, forty additional XNYS sessions September 1â€“October 29,
+The user explicitly authorized AAPL/MSFT, forty additional XNYS sessions September 1–October 29,
 excluding September 14 and reusing September 15/October 30. IEX/1Min/raw, session-date asof,
 limit 10000, ascending order, [13:30,20:00)UTC, operator `desktop-41ldujb\deus`, $0 additional
 cost/no subscription changes and personal academic storage/use without raw redistribution.
@@ -196,7 +199,7 @@ Executed with Windows Python 3.11.9 tooling unless stated otherwise:
 - Actual native `process_delivery_batch.py` command in REPRODUCTION_GUIDE: PASS; every
   artifact checksum and all-horizon scalar/Spark values/nulls/reasons checked.
 - Two real builds:16/16 artifact SHA-256 matches; all four generated SVGs parse as valid XML.
-- `scripts/plot_delivery.ps1` with selected export/pin: PASS, three1600Ã—900 scientific PNGs,
+- `scripts/plot_delivery.ps1` with selected export/pin: PASS, three1600×900 scientific PNGs,
   325paired AAPL H5 observations/model onOctober19. HAR overlay visually inspected. Existing
   Windows .NET Charting was used; no Python plotting dependency or original output changed.
 - Compose config, `promtool check config`, Grafana health/dashboard APIs and Prometheus
@@ -204,6 +207,8 @@ Executed with Windows Python 3.11.9 tooling unless stated otherwise:
 - All fourteen dashboard expressions returned actual data from Prometheus: PASS.
 - NOT EXECUTED: Power BI M/DAX runtime, native PBIX layout/reconciliation (no editor),
   live WebSocket subscription, production release/publication or November final-test scoring.
+- Final explicit UTF-8 readback corrected ten ANSI-misdecoded handoff lines; staged diff and
+  security checks were repeated for documentation only. No scientific suite was repeated.
 - Actual GitHub Actions run48129382552: completed SUCCESS, Ubuntu24.04 job `checks`.
   Formatting, lint, strict typing, focused smoke, dependencies, build, clean-wheel smoke,
   offline CLI checks and repository security all completed successfully. No Windows wait.
