@@ -48,6 +48,7 @@ jobs:
           tests/integration/test_delivery_sprint.py
           tests/integration/test_academic_submission.py
           tests/integration/test_alpaca_websocket.py
+          tests/integration/test_cohort_delivery.py
       - run: python -m pip check
       - run: python -m build --no-isolation
       - run: python scripts/smoke_wheel.py dist/labgdd_v2-0.4.0-py3-none-any.whl --config config/project.toml

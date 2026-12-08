@@ -1,3 +1,13 @@
+# Configured cohort delivery
+
+The exploratory pipeline now supports the existing30-symbol/six-sector configuration
+and explicit subsets through [the cohort delivery guide](docs/architecture/COHORT_DELIVERY.md).
+See [validation evidence](docs/delivery/COHORT_GENERALIZATION_RESULTS.json) and
+[sector-aware BI instructions](reporting/powerbi/COHORT_REPORT.md). Real observations
+remain AAPL/MSFT; unavailable constituents are not fabricated. The28-symbol expansion
+[proposal](docs/delivery/COHORT_EXPANSION_INVENTORY.proposed.json) is NOT AUTHORIZED.
+No new acquisition, publication or November holdout evaluation was performed.
+
 # LABGDD V2
 
 Big Data Pipeline for the Analysis of Emergent Sector Volatility in Financial

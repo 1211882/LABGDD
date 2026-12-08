@@ -130,8 +130,12 @@ def load_evidence(
     return canonical, returns, lineage
 
 
-def feature_candidates(returns: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def feature_candidates(
+    returns: list[dict[str, Any]], *, horizons: tuple[int, ...] = HORIZONS
+) -> list[dict[str, Any]]:
     """Accepted twelve-feature arithmetic; event-complete != historically available."""
+    if not horizons or len(set(horizons)) != len(horizons) or not set(horizons) <= set(HORIZONS):
+        raise ValueError("unsupported_or_duplicate_horizons")
     groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in returns:
         if row["session_id"] >= "2026-11-01":
@@ -154,7 +158,7 @@ def feature_candidates(returns: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if r is not None and r["eligible"]
             )
             features = trailing_feature_values(values, i / minutes) if complete else (None,) * 12
-            for h in HORIZONS:
+            for h in horizons:
                 future = [by_end.get(origin + j * MINUTE) for j in range(1, h + 1)]
                 target_complete = i + h <= minutes and all(
                     r is not None and r["eligible"] for r in future
@@ -204,19 +208,45 @@ def feature_candidates(returns: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def evaluate_development(
-    rows: list[dict[str, Any]], *, counterfactual: bool = False
+    rows: list[dict[str, Any]],
+    *,
+    counterfactual: bool = False,
+    train_start: datetime | None = None,
+    train_end: datetime = datetime(2026, 10, 17, tzinfo=UTC),
+    val_start: datetime = datetime(2026, 10, 19, tzinfo=UTC),
+    val_end: datetime = datetime(2026, 10, 31, tzinfo=UTC),
+    horizons: tuple[int, ...] = HORIZONS,
+    baseline_models: tuple[str, ...] = ("persistence", "training_mean", "intraday_har_ols"),
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     """Development diagnostics only. Existing approved real-training gate is untouched."""
-    train_end = datetime(2026, 10, 17, tzinfo=UTC)
-    val_start, val_end = datetime(2026, 10, 19, tzinfo=UTC), datetime(2026, 10, 31, tzinfo=UTC)
+    if (
+        not horizons
+        or len(set(horizons)) != len(horizons)
+        or not set(horizons) <= set(HORIZONS)
+        or not baseline_models
+        or len(set(baseline_models)) != len(baseline_models)
+        or not set(baseline_models) <= {"persistence", "training_mean", "intraday_har_ols"}
+        or any(t.utcoffset() != UTC.utcoffset(t) for t in (train_end, val_start, val_end))
+        or not train_end <= val_start < val_end <= datetime(2026, 11, 1, tzinfo=UTC)
+        or train_start is not None
+        and (train_start.utcoffset() != UTC.utcoffset(train_start) or train_start >= train_end)
+    ):
+        raise ValueError("invalid_development_evaluation_scope")
+    if any(
+        r["origin"] >= datetime(2026, 11, 1, tzinfo=UTC)
+        or r["target_end"] > datetime(2026, 11, 1, tzinfo=UTC)
+        for r in rows
+    ):
+        raise ValueError("final_holdout_isolated")
     models, predictions, metrics = [], [], []
-    for h in HORIZONS:
+    for h in horizons:
         train = [
             r
             for r in rows
             if r["horizon"] == h
             and r["retrospective_eligible"]
             and r["origin"] < train_end
+            and (train_start is None or r["origin"] >= train_start)
             and r["target_end"] <= train_end
         ]
         validation = [
@@ -238,7 +268,7 @@ def evaluate_development(
             if not validation
             else None
         )
-        for kind in ("persistence", "training_mean", "intraday_har_ols"):
+        for kind in baseline_models:
             status: dict[str, Any] = {
                 "model": kind,
                 "horizon": h,
@@ -315,7 +345,7 @@ def evaluate_development(
         horizon_predictions = [r for r in predictions if r["horizon"] == h]
         keys = [
             {r["sample_id"] for r in horizon_predictions if r["model"] == k}
-            for k in ("persistence", "training_mean", "intraday_har_ols")
+            for k in baseline_models
         ]
         common = set.intersection(*keys)
         for model in models:
@@ -324,7 +354,7 @@ def evaluate_development(
                 model["paired_excluded"] = len(validation) - len(common)
         for row in horizon_predictions:
             row["paired_evaluation_eligible"] = row["sample_id"] in common
-        for kind in ("persistence", "training_mean", "intraday_har_ols"):
+        for kind in baseline_models:
             current = [
                 r
                 for r in horizon_predictions

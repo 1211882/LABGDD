@@ -13,7 +13,8 @@ from decimal import Decimal
 from typing import Any, Protocol
 
 from labgdd.adapters.alpaca import Credentials
-from labgdd.domain.market_bar import ContractError
+from labgdd.config import Settings
+from labgdd.domain.market_bar import ContractError, valid_symbol
 from labgdd.processing.historical import normalize_observation
 
 ENDPOINT = "wss://stream.data.alpaca.markets/v2/iex"
@@ -43,6 +44,12 @@ class StreamScope:
     capacity: int = 64
     queue_timeout: float = 2
     consumer_delay: float = 0
+    allowed_symbols: tuple[str, ...] = ("AAPL", "MSFT")
+
+    @classmethod
+    def from_settings(cls, settings: Settings, symbols: tuple[str, ...]) -> StreamScope:
+        allowed = tuple(sorted(s for group in settings.universe.values() for s in group))
+        return cls(symbols=tuple(sorted(symbols)), allowed_symbols=allowed)
 
     def __post_init__(self) -> None:
         if (
@@ -54,7 +61,9 @@ class StreamScope:
             or not all(isinstance(value, str) for value in self.symbols)
             or not self.symbols
             or len(set(self.symbols)) != len(self.symbols)
-            or not set(self.symbols) <= {"AAPL", "MSFT"}
+            or not self.allowed_symbols
+            or not all(valid_symbol(s) for s in self.allowed_symbols)
+            or not set(self.symbols) <= set(self.allowed_symbols)
             or not 0 < self.seconds <= 300
             or not 1 <= self.connections <= 2
             or not 1 <= self.frames <= 1000

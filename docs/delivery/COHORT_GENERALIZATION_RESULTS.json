@@ -1,0 +1,90 @@
+{
+  "classification_source": "config/project.toml",
+  "configuration": "config/delivery_universe.toml",
+  "data_manifest_sha256": "c047ee83db690505f462a96f9009b7073dfa7adb2c3243136bbed467d13c2d31",
+  "data_run": "data/exploratory/cohort_generalization_validation/run=032ed5b7-d647-45d4-a28f-9466bf7c7ad5",
+  "eligible_real_sector_windows": 0,
+  "focused_linux": {
+    "network": "none",
+    "passed": 252,
+    "seconds": 51.84,
+    "skipped": 0,
+    "source": "staged_index_snapshot"
+  },
+  "focused_windows": {
+    "ci_windows_enabled": false,
+    "passed": 62,
+    "scope": "cohort_delivery,delivery_sprint,academic_submission,alpaca_websocket",
+    "seconds": 47.29
+  },
+  "legacy_comparison": {
+    "baseline_commit": "a4304a503997039d483816117707c4c43fd5000f",
+    "exact_feature_and_sample_identity_equality": true,
+    "exact_model_parameters": true,
+    "exact_per_symbol_and_pooled_metrics": true,
+    "exact_prediction_and_error_equality": true,
+    "exact_stored_feature_parquet": true,
+    "exact_stored_models_and_metrics": true,
+    "exact_stored_prediction_csv": true,
+    "features": 131040,
+    "note": "retrospective_diagnostic_recomputation_not_new_training_authority",
+    "original_artifacts_unchanged": 16,
+    "predictions": 64032
+  },
+  "missing_requested_minutes": 78,
+  "native_powerbi": {
+    "all_visuals_certified": false,
+    "dax_contexts": 128,
+    "dax_evidence_sha256": "04c86ed1cd999db0709812e256102b7d1e1fc721b9f4726702e2ea913c3f22c7",
+    "input_data_run": "data/exploratory/cohort_generalization_validation/run=032ed5b7-d647-45d4-a28f-9466bf7c7ad5",
+    "measures": 26,
+    "pbix_created": false,
+    "previous_verified_project": "data/submission/powerbi=2df1e804-69a6-4b5a-b6db-df5bc0319fed",
+    "project": "data/submission/powerbi=a93fb70d-20df-443d-8d0c-6392bdf3f9eb",
+    "relationships": 36,
+    "tables": 19,
+    "values": {
+      "[HHI_blank]": true,
+      "[breadth_blank]": true,
+      "[eligible_sector_windows]": 0,
+      "[observed]": 32682,
+      "[portfolio_RV_blank]": true,
+      "[requested_expected]": 32760,
+      "[research_expected]": 491400,
+      "[sectors]": 6,
+      "[symbols]": 30,
+      "[unrequested_symbol_sessions]": 1176
+    }
+  },
+  "native_spark": {
+    "canonical_bars": 11308,
+    "expected_minutes": 11700,
+    "missing_minutes": 392,
+    "notes": "one_absent_symbol_session_one_missing_minute_one_conflicting_key_exact_duplicate_retained_in_evidence",
+    "passed": 1,
+    "seconds": 163.18,
+    "synthetic_sectors": 2,
+    "synthetic_sessions": 3,
+    "synthetic_symbols": 10,
+    "test": "tests/integration/test_cohort_native.py::test_native_bronze_silver_gold_and_sector_parity"
+  },
+  "new_authenticated_requests": 0,
+  "new_authorities": 0,
+  "november_holdout_accessed": false,
+  "observed_bars": 32682,
+  "observed_real_symbols": [
+    "AAPL",
+    "MSFT"
+  ],
+  "processing_source_sha256": "ffa1a90f024bbb393ef4e710c893974e25f112f20801b2e4f2398411e443cbde",
+  "proposal_sha256": "e7ca6c5c8737380506cdaf350a3b247c41e997ab276c863e5ecbf56ad4706ddf",
+  "requested_symbol_minutes": 32760,
+  "research_reference_status": "proposed_not_approved",
+  "scheduled_symbol_minutes": 491400,
+  "sector_pairs": 302400,
+  "sector_windows": 30240,
+  "selected_sectors": 6,
+  "selected_symbols": 30,
+  "status": "validated_generalization_no_new_acquisition",
+  "unrequested_symbol_sessions": 1176
+}

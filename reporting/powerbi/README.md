@@ -1,3 +1,9 @@
+# Configured cohort reporting
+
+The explicit-manifest branch supports the configured cohort, sector filters and
+separate eligible sector facts. Read [COHORT_REPORT.md](COHORT_REPORT.md).
+The older native closure/pinned project guide below remains historical evidence.
+
 # Native closure update - December8,2026
 
 Desktop Store2.160.1233.0 imported/refreshed and saved the native project:

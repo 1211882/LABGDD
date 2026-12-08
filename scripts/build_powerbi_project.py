@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -15,16 +16,36 @@ from scripts.prepare_academic_submission import ROOT, sha
 INPUT = ROOT / "data/submission/run=54ffc18a-e0af-438c-a893-55c5b473d55f/private_data"
 
 
-def build() -> Path:
-    source_bundle = INPUT.parent / "bundle/run=7d0ac214-ac9a-4f3d-b8e6-58171e14e021"
-    manifest_path = source_bundle / "submission-manifest.json"
-    if sha(manifest_path) != "a21bb2ab917cfba1d91e76e8222502c79623e39f5e465c68def821c20346f1ab":
-        raise ValueError("pinned_powerbi_input_manifest_mismatch")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    for item in manifest["artifacts"]:
-        if item["path"].startswith("private_data/"):
-            if sha(INPUT / Path(item["path"]).name) != item["sha256"]:
-                raise ValueError("pinned_powerbi_input_mismatch")
+def build(delivery_manifest: Path | None = None, manifest_sha256: str | None = None) -> Path:
+    input_root = INPUT
+    if delivery_manifest is not None:
+        delivery_manifest = delivery_manifest.resolve()
+        if manifest_sha256 is None or sha(delivery_manifest) != manifest_sha256:
+            raise ValueError("explicit_delivery_manifest_identity_required")
+        if not delivery_manifest.resolve().is_relative_to(ROOT / "data/exploratory"):
+            raise ValueError("owned_exploratory_delivery_required")
+        manifest = json.loads(delivery_manifest.read_text(encoding="utf-8"))
+        if (
+            manifest["schema_version"] != "exploratory-cohort-export-v1"
+            or manifest.get("status") != "complete"
+            or manifest["publication_authorized"] is not False
+        ):
+            raise ValueError("invalid_exploratory_delivery_manifest")
+        input_root = delivery_manifest.parent
+        for item in manifest["artifacts"]:
+            path = (input_root / item["path"]).resolve()
+            if not path.is_relative_to(input_root.resolve()) or sha(path) != item["sha256"]:
+                raise ValueError("delivery_artifact_changed")
+    else:
+        source_bundle = input_root.parent / "bundle/run=7d0ac214-ac9a-4f3d-b8e6-58171e14e021"
+        manifest_path = source_bundle / "submission-manifest.json"
+        if sha(manifest_path) != "a21bb2ab917cfba1d91e76e8222502c79623e39f5e465c68def821c20346f1ab":
+            raise ValueError("pinned_powerbi_input_manifest_mismatch")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for item in manifest["artifacts"]:
+            if item["path"].startswith("private_data/"):
+                if sha(input_root / Path(item["path"]).name) != item["sha256"]:
+                    raise ValueError("pinned_powerbi_input_mismatch")
     out = ROOT / "data/submission" / f"powerbi={uuid4()}"
     out.mkdir(parents=True, exist_ok=False)
 
@@ -50,11 +71,30 @@ def build() -> Path:
         "dim_horizon",
         "dim_model",
     ]
+    if delivery_manifest is not None:
+        names += ["dim_sector", "sector_windows", "sector_pairs", "model_comparisons_sector"]
+    if delivery_manifest is not None:
+        listed = {item["path"] for item in manifest["artifacts"]}
+        if not {name + ".csv" for name in names} <= listed:
+            raise ValueError("native_project_unlisted_input")
+    type_hints: dict[str, str] = {}
+    if delivery_manifest is not None:
+        typed_m = (ROOT / "reporting/powerbi/TypedDeliveryTable.pq").read_text(encoding="utf-8")
+        for group, native_type in (
+            ("IntegerNames", "int64"),
+            ("NumberNames", "double"),
+            ("LogicalNames", "boolean"),
+            ("TimestampNames", "dateTime"),
+        ):
+            match = re.search(group + r"\s*=\s*\{(.*?)\}", typed_m, re.S)
+            if match is None:
+                raise ValueError("missing_power_query_type_contract")
+            type_hints.update({name: native_type for name in re.findall(r'"([^"\n]+)"', match[1])})
     tables: list[dict[str, Any]] = []
     relationships: list[dict[str, Any]] = []
     mtypes: dict[str, dict[str, str]] = {}
     for name in names:
-        path = INPUT / f"{name}.csv"
+        path = input_root / f"{name}.csv"
         data = pc.read_csv(
             path,
             convert_options=pc.ConvertOptions(
@@ -79,6 +119,10 @@ def build() -> Path:
                 if pa.types.is_timestamp(dt) or pa.types.is_date(dt)
                 else "string"
             )
+            if delivery_manifest is not None:
+                native = type_hints.get(field.name, native)
+                if field.name == "strict_pit_eligible" and name == "feature_candidates":
+                    native = "boolean"
             # Session labels remain text keys, not local-date hierarchies.
             if field.name == "session_id":
                 native = "string"
@@ -120,7 +164,18 @@ def build() -> Path:
         )
     )
     measures = []
-    for line in (ROOT / "reporting/powerbi/Measures.dax").read_text(encoding="utf-8").splitlines():
+    for line in (
+        (
+            ROOT
+            / (
+                "reporting/powerbi/CohortMeasures.dax"
+                if delivery_manifest
+                else "reporting/powerbi/Measures.dax"
+            )
+        )
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ):
         if " = " not in line or line.startswith("//"):
             continue
         name, expression = line.split(" = ", 1)
@@ -159,7 +214,41 @@ def build() -> Path:
                     crossFilteringBehavior="oneDirection",
                 )
             )
-    expressions = [dict(name="DeliveryFolder", kind="m", expression=json.dumps(str(INPUT) + "/"))]
+    if delivery_manifest is not None:
+        relationships.append(
+            dict(
+                name="dim_symbol_dim_sector",
+                fromTable="dim_symbol",
+                fromColumn="sector",
+                toTable="dim_sector",
+                toColumn="sector",
+                fromCardinality="many",
+                toCardinality="one",
+                crossFilteringBehavior="oneDirection",
+            )
+        )
+        for table in ("sector_windows", "sector_pairs", "model_comparisons_sector"):
+            # Sector populations are a different fact grain; no symbol relationship.
+            relationships[:] = [
+                r
+                for r in relationships
+                if not (r["fromTable"] == table and r["toTable"] == "dim_symbol")
+            ]
+            relationships.append(
+                dict(
+                    name=table + "_dim_sector",
+                    fromTable=table,
+                    fromColumn="sector",
+                    toTable="dim_sector",
+                    toColumn="sector",
+                    fromCardinality="many",
+                    toCardinality="one",
+                    crossFilteringBehavior="oneDirection",
+                )
+            )
+    expressions = [
+        dict(name="DeliveryFolder", kind="m", expression=json.dumps(str(input_root) + "/"))
+    ]
     for name in ("LoadDeliveryCsv", "TypedDeliveryTable"):
         expressions.append(
             dict(
@@ -541,9 +630,92 @@ def build() -> Path:
             tables=len(tables),
             measures=len(measures),
             relationships=len(relationships),
-            input_files={n: sha(INPUT / f"{n}.csv") for n in names},
+            input_files={n: sha(input_root / f"{n}.csv") for n in names},
         ),
     )
+    if delivery_manifest is not None:
+        pages.append("sectors")
+        save(
+            "LABGDD.Report/definition/pages/pages.json",
+            {
+                "$schema": base + "pagesMetadata/1.0.0/schema.json",
+                "pageOrder": pages,
+                "activePageName": "overview",
+            },
+        )
+        save(
+            "LABGDD.Report/definition/pages/sectors/page.json",
+            {
+                "$schema": base + "page/2.0.0/schema.json",
+                "name": "sectors",
+                "displayName": "Sector coverage | Declared research, not verified history",
+                "displayOption": "FitToPage",
+                "width": 1280,
+                "height": 720,
+            },
+        )
+        visual(
+            "sectors",
+            "tableEx",
+            "Complete configured populations; unavailable financial metrics remain BLANK",
+            {
+                "Values": [
+                    ("dim_sector", "sector", False),
+                    ("dim_sector", "availability", False),
+                    ("dim_sector", "expected_members", False),
+                    ("dim_sector", "observed_members", False),
+                ]
+            },
+            20,
+            20,
+            950,
+            220,
+        )
+        visual(
+            "sectors",
+            "lineChart",
+            "Sector portfolio RV; full population eligibility required",
+            {
+                "Category": [("sector_windows", "window_end", False)],
+                "Y": [("qa_summary", "Sector Portfolio RV", True)],
+                "Series": [("dim_sector", "sector", False)],
+            },
+            20,
+            270,
+            950,
+            260,
+        )
+        visual(
+            "sectors",
+            "slicer",
+            "Sector",
+            {"Values": [("dim_sector", "sector", False)]},
+            1000,
+            30,
+            250,
+            230,
+        )
+        visual(
+            "sectors",
+            "slicer",
+            "Horizon",
+            {"Values": [("dim_horizon", "horizon", False)]},
+            1000,
+            290,
+            250,
+            170,
+        )
+        for page in pages[:-1]:
+            visual(
+                page,
+                "slicer",
+                "Sector",
+                {"Values": [("dim_sector", "sector", False)]},
+                1000,
+                560,
+                250,
+                140,
+            )
     for path in out.glob("LABGDD.Report/definition/pages/*/visuals/*/visual.json"):
         obj = json.loads(path.read_text(encoding="utf-8"))
         title = obj["visual"]["visualContainerObjects"]["title"][0]["properties"]["text"]["expr"][
@@ -561,4 +733,10 @@ def build() -> Path:
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--delivery-manifest", type=Path)
+    parser.add_argument("--manifest-sha256")
+    args = parser.parse_args()
+    build(args.delivery_manifest, args.manifest_sha256)

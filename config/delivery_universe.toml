@@ -1,0 +1,20 @@
+schema_version = "exploratory-universe-delivery-v1"
+research_reference = "research_scope.expanded.proposed.toml"
+# Empty selections mean the complete configured cohort, not an observed-data subset.
+symbols = []
+sectors = []
+start = "2026-09-01"
+end_exclusive = "2026-10-31"
+excluded_sessions = ["2026-09-14"]
+train_start = "2026-09-01T00:00:00+00:00"
+train_end = "2026-10-17T00:00:00+00:00"
+validation_start = "2026-10-19T00:00:00+00:00"
+validation_end = "2026-10-31T00:00:00+00:00"
+horizons = [5, 15, 30, 60]
+models = ["persistence", "training_mean", "intraday_har_ols"]
+eligibility_policy = "declared_research"
+max_observations = 600000
+max_pages_per_request = 5
+max_attempts_per_page = 3
+# Historical evidence remains untouched and is not execution consent for new requests.
+already_acquired_symbols = ["AAPL", "MSFT"]

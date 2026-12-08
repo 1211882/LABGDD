@@ -1,0 +1,1298 @@
+{
+  "schema_version": "cohort-hardcoding-audit-v1",
+  "scope": "relevant_tracked_and_nonignored_candidates_no_credentials",
+  "results": [
+    {
+      "path": "config/bronze_publications.proposed.toml",
+      "sha256": "87872458f765223dfbd3619c3ab054584f7967889d645a5053c1c28f0f89c439",
+      "lines": [
+        17
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/bronze_publications.toml",
+      "sha256": "87872458f765223dfbd3619c3ab054584f7967889d645a5053c1c28f0f89c439",
+      "lines": [
+        17
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/delivery_universe.toml",
+      "sha256": "c2f40a56ae89deac3302c257d454878021f84f9397a41c4fe4bb6a631f87077c",
+      "lines": [
+        20
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/gold_publications.expected.proposed.toml",
+      "sha256": "2f9aaf217ead86fea588dc6fb25f4faa9e4ceb8ed832545218ecf9ac95badf51",
+      "lines": [
+        7,
+        25,
+        43,
+        61
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "config/gold_publications.individual.proposed.toml",
+      "sha256": "b12ac0b18f842457fd71ddc7051ad872a2f6c3b7109b6a19e530488d4a227f4f",
+      "lines": [
+        7,
+        25,
+        43
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "config/gold_publications.toml",
+      "sha256": "2f9aaf217ead86fea588dc6fb25f4faa9e4ceb8ed832545218ecf9ac95badf51",
+      "lines": [
+        7,
+        25,
+        43,
+        61
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "config/historical.toml",
+      "sha256": "e7ca092e7147341f7582bfbe332e7de5eb82a58fc2b8cb8d1a2c09e4030d681f",
+      "lines": [
+        3
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/historical_milestone6.toml",
+      "sha256": "bffdbacfe18ecbc710446d12d8cae13f599de97d0effea65c52e4aa21025b6d1",
+      "lines": [
+        2
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/milestone6/expected_gold.toml",
+      "sha256": "edab1d7e73de1f198983237ae0133128896009726a64892d05232d45c5d3e346",
+      "lines": [
+        9
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/milestone6/silver_publications.toml",
+      "sha256": "6afacfad900811ba8d3e6c4643a62758bf78272976d44da68406799df57aa7e5",
+      "lines": [
+        8
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "config/ml_acquisition_pilot.proposed.toml",
+      "sha256": "284b2ceb948d6ceb1b652df254def40235c10c6e425f0f31695df9de3c689a80",
+      "lines": [
+        5
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/project.toml",
+      "sha256": "3e876b3a5c4bd33ea71a9db79eb71bf0abcc2e1e5a263fc516ec2970bd0c6aae",
+      "lines": [
+        13
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/research_scope.expanded.proposed.toml",
+      "sha256": "76422b497b8cca7845c5f0dd59eb172044023debefd7ee2169cdbf268f1ce2d5",
+      "lines": [
+        135,
+        136,
+        137,
+        141,
+        146,
+        150,
+        151,
+        152,
+        156
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "config/silver_publications.proposed.toml",
+      "sha256": "969309c9d1df647095351cd7069f6be19c97d09940cd07f816f2bcf71affdc2a",
+      "lines": [
+        7,
+        23
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "config/silver_publications.toml",
+      "sha256": "969309c9d1df647095351cd7069f6be19c97d09940cd07f816f2bcf71affdc2a",
+      "lines": [
+        7,
+        23
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "docs/delivery/ACADEMIC_DEMO_EVIDENCE.json",
+      "sha256": "139d69ee39ad2f371b29a7d8c72ed650558775a4889f696699cd954f38f41481",
+      "lines": [
+        15,
+        27
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/ACADEMIC_QA_RESULTS.json",
+      "sha256": "6cc3b316827e3af07916ce124633579d0b88a5f7c7afd8b04c0b38ca5f9e2159",
+      "lines": [
+        29,
+        39,
+        59,
+        69,
+        89,
+        99,
+        119,
+        129,
+        149,
+        159,
+        179,
+        189,
+        209,
+        219,
+        239,
+        249,
+        269,
+        279,
+        299,
+        309,
+        329,
+        339,
+        359,
+        369,
+        389,
+        390,
+        391,
+        397
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/ACQUISITION_INVENTORY.proposed.json",
+      "sha256": "eec65e0ba7da8ad449b627057c29c313ddcf90a67c146f49b08ff2a6a1c49e27",
+      "lines": [
+        272,
+        273,
+        290,
+        291,
+        308,
+        309,
+        326,
+        327,
+        344,
+        345,
+        362,
+        363,
+        380,
+        381,
+        398,
+        399,
+        416,
+        417,
+        434,
+        435,
+        452,
+        453,
+        470,
+        471,
+        488,
+        489,
+        506,
+        507,
+        524,
+        525,
+        542,
+        543,
+        560,
+        561,
+        578,
+        579,
+        596,
+        597,
+        614,
+        615,
+        632,
+        633,
+        650,
+        651,
+        668,
+        669,
+        686,
+        687,
+        704,
+        705,
+        722,
+        723,
+        740,
+        741,
+        758,
+        759,
+        776,
+        777,
+        794,
+        795,
+        812,
+        813,
+        830,
+        831,
+        848,
+        849,
+        866,
+        867,
+        884,
+        885,
+        902,
+        903,
+        920,
+        921,
+        938,
+        939,
+        956,
+        957,
+        974,
+        975,
+        991,
+        992
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/COHORT_EXPANSION_INVENTORY.proposed.json",
+      "sha256": "3697751269ad838ee810fbf2ed4be5146630f264ef7f921adfae4a88dc2e160a",
+      "lines": [
+        494,
+        495
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/COHORT_GENERALIZATION_RESULTS.json",
+      "sha256": "5d823e32a06485dbca48d28d54cab79be1d68ae28d0932826d7e8a03c328d2ec",
+      "lines": [
+        5,
+        29,
+        32,
+        39,
+        50,
+        52,
+        74,
+        76,
+        77,
+        81
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/DEMO_RUNBOOK.md",
+      "sha256": "96b02b45a456dc2250d8319b0e5d7aa43f81c25efb57e3b52a99a4c985a80907",
+      "lines": [
+        40,
+        46
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/FINAL_SUBMISSION_CHECKLIST.md",
+      "sha256": "b73d121b23a63ab2f98cf302e6fef8f3afbe55098cf324543119b02dc8b45129",
+      "lines": [
+        5,
+        28,
+        30,
+        32,
+        34,
+        42,
+        44,
+        63
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/REPRODUCTION_GUIDE.md",
+      "sha256": "e76cbafbca51951d164b3357168fb10c0100fcf1893722cc60f6f2e0909031dd",
+      "lines": [
+        18,
+        25,
+        26,
+        52,
+        79,
+        81,
+        85,
+        91,
+        177,
+        182,
+        186,
+        196,
+        200,
+        201
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "docs/delivery/STREAMING_CLOSURE_EVIDENCE.json",
+      "sha256": "0af9b6cc235e55c0f41853355b3fa889f9ac2712ffa047908d21289ab07148d3",
+      "lines": [
+        134,
+        135,
+        144,
+        145,
+        189,
+        190,
+        199,
+        200
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "reporting/powerbi/COHORT_REPORT.md",
+      "sha256": "8560d383d2c092b4ea47126d9d5427400b162a1b51525a5f5c05e818ae5a2585",
+      "lines": [
+        24
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "reporting/powerbi/FOUR_PAGE_REPORT.md",
+      "sha256": "ec00f9482bc58fe9c33f851f8a9d55105685eeba7e3118e90d717d94ef5bb601",
+      "lines": [
+        9,
+        45,
+        46,
+        48,
+        49,
+        68,
+        79,
+        82
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "reporting/powerbi/README.md",
+      "sha256": "14320c2578b802d63b6f952a5c93ee0c9b520d099a461aa0ffab4fc2ae2e84d4",
+      "lines": [
+        55
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/acquire_delivery_inventory.py",
+      "sha256": "ca785189c019e9365c3af8de923ecbb1148b0cb71779f3e4458e488907211d43",
+      "lines": [
+        52
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/acquire_exploratory_pilot.py",
+      "sha256": "ecc971fed9ef2d2905d8a007e5be8bcd9d9887c90c1ded60a03b8ddd87ac4d3b",
+      "lines": [
+        180
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/build_powerbi_project.py",
+      "sha256": "02346b19e569708a4f14793045822eea3fbeab32207fda08dcc40ae2e9cfed0c",
+      "lines": [
+        16,
+        40
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "scripts/cohort_delivery.py",
+      "sha256": "4710a0a4bd4a5f85556e5f47f43e22208e53b2f5a5fc0d99bc1a8e4dca1b5c53",
+      "lines": [
+        267
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "scripts/delivery_sprint.py",
+      "sha256": "ca006ce10ff6299cb093cd1433eeb4bcdb4a291ed63ac1d3affffe24df7468bd",
+      "lines": [
+        73,
+        428
+      ],
+      "classification": "generalized_with_backward_compatible_profile",
+      "assessment": "Explicit configured dates/horizons/models, pinned manifest selection or configured universe now supported; old defaults remain historical/consent scopes."
+    },
+    {
+      "path": "scripts/finalize_academic_submission.py",
+      "sha256": "66637c0d87f63d4865d59d4c4c520c11ce04d7b93f7c6cba12a15f605290a7a9",
+      "lines": [
+        68,
+        110,
+        236,
+        241,
+        252,
+        261
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/finalize_delivery_closure.py",
+      "sha256": "ae7b8e9728d365eb9ba61eba70b5c6b22745e2657c578328cd205b5abb98db0b",
+      "lines": [
+        66,
+        72
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "scripts/prepare_academic_submission.py",
+      "sha256": "1d44332a41854b4ddaf4dace2c9bac8ecadc6246557e39d7189706a6d3b5a83b",
+      "lines": [
+        22,
+        24,
+        27,
+        314,
+        335,
+        339,
+        343,
+        359,
+        378,
+        411,
+        412,
+        414,
+        419
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/process_delivery_batch.py",
+      "sha256": "065ec790280f04592e2bb37b3bcdf9556a0e7c0ab832e0dfa4bbf96be00adc89",
+      "lines": [
+        122,
+        126,
+        174
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/process_exploratory_pilot.py",
+      "sha256": "d068dfc82dda608cd4836fc06b7841abe5cf63351f095a695c9b026431a46593",
+      "lines": [
+        117
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "scripts/run_streaming_delivery.py",
+      "sha256": "5a17569d8a6cdf010b2ad13f562c1f4cc639655f73706d9780e43699ef2dc01b",
+      "lines": [
+        28,
+        44,
+        45,
+        106
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/smoke_gold_container.py",
+      "sha256": "529d1ab86b44b2cd042df1953d52d7a62b66bb5740df49bdba0562254b94bb61",
+      "lines": [
+        44,
+        45,
+        78,
+        91,
+        128,
+        130
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/smoke_silver_container.py",
+      "sha256": "64cce3473d8afc17aff3c3ab0295faf515f8ec7cb69a5c363d7b0d2288cc137e",
+      "lines": [
+        48,
+        87,
+        116
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/validate_expected_gold_evidence.py",
+      "sha256": "67c60a7977c2331e461ab7ebdaad944fa37e290bb932cf662b6ee83dbdf9b738",
+      "lines": [
+        1,
+        100,
+        101,
+        103,
+        107,
+        109
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "scripts/verify_cohort_legacy.py",
+      "sha256": "a4b555432f3f95cb3bb813248349aac25b7a6efb89f5750bfcb27bfd972b4824",
+      "lines": [
+        21,
+        23,
+        90
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "src/labgdd/adapters/alpaca_websocket.py",
+      "sha256": "814bc0aeafb1be646e250363cf6406aedc9f53d5e97d519e9dbba04e45d6cf0b",
+      "lines": [
+        39,
+        47
+      ],
+      "classification": "generalized_with_backward_compatible_profile",
+      "assessment": "Explicit configured dates/horizons/models, pinned manifest selection or configured universe now supported; old defaults remain historical/consent scopes."
+    },
+    {
+      "path": "src/labgdd/adapters/gold.py",
+      "sha256": "07ff9fb610236aa2c1a59180b94f282a52e833f66fcc90ea5c49a616a97237fb",
+      "lines": [
+        165,
+        276,
+        277,
+        278
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "src/labgdd/adapters/silver.py",
+      "sha256": "e8ef2e37da818895f1cde2b84e868876313454858f25ad3a650b1222d1cd8962",
+      "lines": [
+        225,
+        391,
+        392,
+        393
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "src/labgdd/ml/acquisition_production.py",
+      "sha256": "3d476a0558ac433226c871c12d5e180edea0be00afafe061ed621a44e83e9e9c",
+      "lines": [
+        36
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "src/labgdd/processing/sector_publication.py",
+      "sha256": "7249e86277442e09c45b270edfc02cca72a066438c455a880acc67f1713f0c9e",
+      "lines": [
+        491,
+        699
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/integration/test_academic_submission.py",
+      "sha256": "30a5fdaca71d5cdec24a3dc2512e1cbbd7b52d77e06372807f9c477f78407838",
+      "lines": [
+        55,
+        63,
+        71,
+        96,
+        116,
+        117
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_acquisition_execution.py",
+      "sha256": "9aff1d7ef2721a1811e13118a68f4b57949aca58377644569d1adcaf79cb6e63",
+      "lines": [
+        77,
+        174,
+        219,
+        220,
+        221,
+        222,
+        544
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_acquisition_production.py",
+      "sha256": "ea34416776a9fa9fd8e0036f4c1509cfd321956a0ffbc67bc553687aae7b8082",
+      "lines": [
+        198
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_acquisition_readiness.py",
+      "sha256": "8ce75656ff70a08c84e22d9801fd977616b232bfe07f41f8e90bf76889ce77d4",
+      "lines": [
+        30,
+        119,
+        128,
+        147
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_alpaca_stream.py",
+      "sha256": "647da62092fa0f984e9a96d3b8bbe2063d8ee96500bbd50422fe1fa2b34bd081",
+      "lines": [
+        121,
+        127,
+        129
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_alpaca_websocket.py",
+      "sha256": "cd44d2e8c0eb0cd99cc4abcf9c34f6f8d5374e42895c68ffd077aed40378dcdf",
+      "lines": [
+        15,
+        25,
+        202,
+        203,
+        274
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_approved_sector.py",
+      "sha256": "e09daf83496fa7db14d6bc1c3b5c0cce0c870954da867050f3900e44aea7606d",
+      "lines": [
+        134,
+        142,
+        177,
+        230,
+        245,
+        367,
+        410,
+        424,
+        483,
+        537,
+        538,
+        592,
+        611,
+        612
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_cohort_delivery.py",
+      "sha256": "559389f73f742a620a1037206a7e2350c0f96357b1596090c5748e5e39f6e0cc",
+      "lines": [
+        35,
+        99,
+        214,
+        245,
+        327
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_cohort_native.py",
+      "sha256": "e2ce9634692eeadb28cdb12f5aedfa24a22046c3bae17281e572aef5ef4a68d3",
+      "lines": [
+        57,
+        59
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_delivery_sprint.py",
+      "sha256": "30b8f0ae6641610ff4a89fcee0ab5b7e28a992a65423fb4eec6ac97f7cdd519a",
+      "lines": [
+        22,
+        65,
+        66,
+        111,
+        167,
+        188
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_expected_gold_publication.py",
+      "sha256": "130a416fa3f4ee00c1ea5435f613203bfbe596e510be3b175829d89668bc8691",
+      "lines": [
+        66,
+        91,
+        92,
+        129,
+        220,
+        250
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_exploratory_pilot.py",
+      "sha256": "c13229d10e19be687a0bf08526eea772578497d72c8882af889056bc3c364c94",
+      "lines": [
+        34
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_historical_acquisition.py",
+      "sha256": "3edab8572b625c59bf776e62153e33d6f11d192f061f6a45d5127bff12a2a4a5",
+      "lines": [
+        33,
+        76,
+        95,
+        123,
+        137,
+        149,
+        159,
+        162,
+        173,
+        186,
+        188,
+        208,
+        219,
+        253,
+        340,
+        341,
+        342,
+        343,
+        349,
+        359
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_milestone2_session_validation.py",
+      "sha256": "72fec9209615d8994f0571314da254c4a0c88753bcd5437bbbb0cca8da0263b2",
+      "lines": [
+        45,
+        54,
+        71,
+        95,
+        149,
+        198,
+        201,
+        214
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_milestone3_provider_structure.py",
+      "sha256": "3ce03419404e9f9c60a7e549e008a3884185b8cfd31bdf732b8b174b626aa721",
+      "lines": [
+        12,
+        17,
+        20
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_ml_evidence.py",
+      "sha256": "a2ac66ddff443e59aa2ac54271196a5c27e59e87870989242ee667d778ea093f",
+      "lines": [
+        56
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/integration/test_ml_review.py",
+      "sha256": "a2794e28ade5a41ef5f27f1afa4da2dd2daed2fa57eb6c6e3999587e73668542",
+      "lines": [
+        104,
+        124
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/integration/test_ml_volatility.py",
+      "sha256": "a3193fee822bab5bc24016f20cf95659b346ef44c0ee23f3ca9c3ff5057c0ede",
+      "lines": [
+        46,
+        151
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_pilot_release.py",
+      "sha256": "0c54e155a3a2c1cf6947d33a31149b3d95b27471efd80e3bb3bbb7040f99f77e",
+      "lines": [
+        184
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_sector_execution.py",
+      "sha256": "818a49012c74c99a732d3a6e405c0f1d8fdeb13ddd668995b5144e7e6e1da6f4",
+      "lines": [
+        99,
+        122
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/integration/test_sector_execution_review.py",
+      "sha256": "613d7da9cfc0514546f5d2a97fe8ddb55525dcbb6f7bdc8c812888d53f97e662",
+      "lines": [
+        63,
+        92
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/integration/test_sector_policy.py",
+      "sha256": "f4b9120761ac696b9ed849d945025d54142cb027fac67d97a1323e41e6010f72",
+      "lines": [
+        29
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/integration/test_sector_publication.py",
+      "sha256": "4d7c4a5d34d82e24024c2142d019b96760a693567f88d7e8882cbdf7538c6466",
+      "lines": [
+        46,
+        224,
+        256,
+        268,
+        270,
+        281,
+        308
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_sector_publication_review.py",
+      "sha256": "599b5b3b59ee53b567506a5c71d4410826f2e8df7d34edcceba6a603013c7452",
+      "lines": [
+        91,
+        228,
+        230
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/integration/test_sector_readiness.py",
+      "sha256": "c5eb7614e2d99bee2eb616848f8b11ae884a09636d0f062b8818dc5923304ebf",
+      "lines": [
+        25,
+        38,
+        48,
+        61,
+        70,
+        87,
+        98,
+        109,
+        133
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_sector_readiness_review.py",
+      "sha256": "8d812e759c71c927bd9b5ba37b38b5a9cedcd6d3bf0f3a24e7a9fd243cfbc762",
+      "lines": [
+        21,
+        32,
+        42,
+        79,
+        93
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_spark_expected_series.py",
+      "sha256": "58ad89363bd4ea1cbc34d10b8c5ce53a7c28a229dec352eea75a14f8f8b8c706",
+      "lines": [
+        198,
+        199,
+        206,
+        220,
+        224,
+        227,
+        241,
+        242,
+        259,
+        301,
+        317,
+        318,
+        409,
+        410,
+        415,
+        435,
+        473,
+        486,
+        512,
+        513,
+        531,
+        564,
+        569,
+        593,
+        652,
+        653,
+        654,
+        668,
+        669
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_spark_gold.py",
+      "sha256": "9f4dbe158bebc81b3740a281fc1f4d288275986c01b8f5a53d9297e64a194b52",
+      "lines": [
+        55,
+        56,
+        152,
+        190,
+        191,
+        192,
+        193,
+        322
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_spark_sector_gold.py",
+      "sha256": "039308d8029ff4fdd2bac71b55166ab21005c4b8f8af291cd887aa8501447d39",
+      "lines": [
+        62,
+        192,
+        314,
+        318,
+        324,
+        328,
+        330,
+        343,
+        344,
+        415,
+        416,
+        448,
+        450,
+        454,
+        462,
+        463,
+        464,
+        466,
+        468,
+        469
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/integration/test_spark_silver.py",
+      "sha256": "54db4424f428ba579c09d9b0d7de907bb60ce0f46c43371c944f211548b93540",
+      "lines": [
+        60,
+        107,
+        120,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        199,
+        200,
+        231,
+        238,
+        239,
+        243,
+        244,
+        255,
+        262,
+        292,
+        353,
+        356,
+        359,
+        373,
+        374,
+        389,
+        390,
+        391,
+        392,
+        394,
+        410,
+        413,
+        428,
+        490,
+        516,
+        517,
+        529,
+        546,
+        547
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_acquisition_readiness.py",
+      "sha256": "30596eee5580c77d3574ad262aa7fde814042d95fd6f3a98ba50a5db00dea1e4",
+      "lines": [
+        84,
+        211,
+        212,
+        213,
+        483,
+        485
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_config.py",
+      "sha256": "0f8942410b8a81e5d07fad4d08074bc60974ab6c74897bd926cd598aaa5fca4c",
+      "lines": [
+        13,
+        51,
+        54
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_expected_gold_config.py",
+      "sha256": "0fec554888d369147be5209c733f23dc40c84aa016c90cd92ad54aad787c42c3",
+      "lines": [
+        45,
+        56,
+        57,
+        61
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_historical_adapter.py",
+      "sha256": "08b79750199f83889d77b1bd0657c9338722ef22c3f8386a7f2ae1eb323aa798",
+      "lines": [
+        24
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_market_bar.py",
+      "sha256": "ba20112c16730e746ff1fd2c355a3fa38525ad5fb52d70f8529434acc85c12e8",
+      "lines": [
+        14,
+        49,
+        108
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_ml_evidence.py",
+      "sha256": "1c7241cc9f93c5d357f51f33da6a7edaed6d91491f3cd80d23dedb5d6ee45045",
+      "lines": [
+        325,
+        372,
+        489,
+        498
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_ml_volatility.py",
+      "sha256": "9cc377b0fa5b8f335a392897ee0e48e95b8e00f071aa74a4eac75dfe5f8e7212",
+      "lines": [
+        60
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_research_universe.py",
+      "sha256": "d466f950033f378e95a765d037e984ad21bd5396b93d82088d48c45d38e64573",
+      "lines": [
+        100,
+        101,
+        103,
+        107,
+        119,
+        120,
+        127,
+        133,
+        135,
+        145,
+        176,
+        197,
+        204,
+        211,
+        218
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_sector_measurements.py",
+      "sha256": "92b527f027dc376b91a4ec5adacd40fd5ac26833b925a19a5e2d2cc4c8537cde",
+      "lines": [
+        33,
+        98,
+        107,
+        129,
+        130,
+        141,
+        142,
+        145,
+        150,
+        155,
+        166,
+        167,
+        188,
+        189,
+        190,
+        223,
+        224,
+        238,
+        241,
+        243,
+        254,
+        255,
+        267,
+        268,
+        281,
+        288,
+        298,
+        299,
+        338,
+        348,
+        352,
+        364,
+        365,
+        366,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        388,
+        389,
+        393
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_silver_registry.py",
+      "sha256": "25a391783bc757bd825a82c44e7ee87697963113536640ad1b005fb027224fb0",
+      "lines": [
+        25,
+        70,
+        92,
+        163,
+        190,
+        238
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Historical comparison, configured research mapping or deterministic synthetic fixture; no general pipeline pair restriction."
+    },
+    {
+      "path": "tests/unit/test_temporal.py",
+      "sha256": "75905747991d46452c97d93cedeb1ad08ffdd5278e8932fd89e2b6f9f0da0e9f",
+      "lines": [
+        21,
+        82
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    },
+    {
+      "path": "tests/unit/test_validate_gold_evidence.py",
+      "sha256": "00478e3b4ad6411c21ad1ca5e7e20b4b6293ae401791dc89ff29e03b4bf27aca",
+      "lines": [
+        26,
+        30
+      ],
+      "classification": "historical_evidence_or_fixed_scope_fixture",
+      "assessment": "Pinned historical evidence, explicit research classification, bounded fixture or consumed operational profile; generic orchestration reuses the same engines."
+    }
+  ],
+  "unresolved_general_pipeline_pair_restrictions": 0,
+  "qualification": "Intentional historical evidence/authorization restrictions retained; source lines and exact staged Git bytes fingerprinted."
+}

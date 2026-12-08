@@ -1,3 +1,33 @@
+# Configured cohort generalization
+
+Use `config/delivery_universe.toml` and the existing project30-symbol/six-sector mapping.
+Read docs/architecture/COHORT_DELIVERY.md. Generate a NEW proposal path with:
+`python -m scripts.cohort_delivery --propose docs/delivery/<new-proposal>.json`.
+This never reads credentials or makes requests. Do not execute the expansion proposal
+without separately confirming exact inventory/hash/operator/destination/use/cost.
+
+Process existing owned Bronze with explicit hashes:
+`python -m scripts.cohort_delivery --bronze-index <index.json> --index-sha256 <hash> --retrospective-development`.
+The index format and native Linux Spark prerequisites are in the architecture guide.
+No latest-folder discovery. Native transforms retain UTC/TIMESTAMP_MICROS and immutable
+output identities. The offline reporting boundary is explicitly bounded, not unbounded ML.
+
+`python -m scripts.verify_cohort_legacy` recomputes development diagnostics for exact
+comparison with canonical Git baseline a4304a503997039d483816117707c4c43fd5000f;
+it performs no acquisition/publication and does not access November. Successful selected
+result: `data/exploratory/cohort_generalization_validation/run=1ed69d25-27fe-435c-b265-8a3214de5b0b/manifest.json`.
+Its exact hash is in COHORT_GENERALIZATION_RESULTS.json. Existing feature IDs, parameters,
+predictions/errors and metrics matched exactly; original16export artifacts were unchanged.
+
+Build sector-aware BI with `python -m scripts.build_powerbi_project --delivery-manifest <manifest> --manifest-sha256 <hash>`.
+Selected final project: `data/submission/powerbi=2df1e804-69a6-4b5a-b6db-df5bc0319fed/`.
+19tables/26measures/36single-direction relationships and128native DAX contexts were checked.
+Thirty configured symbols are not30observed symbols: only AAPL/MSFT have real data here.
+The provider coverage denominator is32760requested minutes, separate from491400research
+minutes;1176unrequested symbol-sessions are not provider failures. Sector finance stays BLANK.
+
+The earlier two-symbol delivery/streaming instructions below remain historical profiles.
+
 # Native BI and WebSocket closure
 
 Use existing pinned private evidence; never reacquire or refit.
