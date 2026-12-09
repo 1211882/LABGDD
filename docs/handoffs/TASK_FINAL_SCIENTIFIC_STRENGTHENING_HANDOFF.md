@@ -5,8 +5,8 @@ means inherited execution evidence. All new statistics are descriptive retrospec
 
 ## 1. Executive Summary
 
-Status: Completed for scientific calculations, focused validation and updated academic
-artifacts; Git/CI outcomes are finalized in the receipt below. Strengthened the fixed
+Status: Completed for scientific calculations, focused validation, updated academic
+artifacts and implementation push/CI. Strengthened the fixed
 30-company experiment using stored paired predictions. HAR lowers MAE on all ten validation
 dates at every horizon against both baselines; gains persist under equal-company weighting
 and non-Technology evaluation. No confirmatory significance, causal explanation or strict
@@ -16,10 +16,14 @@ PIT validity is claimed. No observations, fits, holdout labels or financial outp
 
 Canonical path: `C:\Users\Deus\Documents\LABGDD`; branch `main`; origin:
 `https://github.com/1211882/LABGDD.git`. Starting clean HEAD and fetched origin/main:
-`929bead8f578968aa30cb7f4aed3ec20508a1d88`. Implementation commit, normal push and Linux CI
-are pending at initial handoff creation and will be recorded after execution. No tags or
-history rewriting. No unrelated tracked changes were present. LABGDD_NEW was untouched.
-The final handoff-only receipt cannot contain its own SHA; the final response records it.
+`929bead8f578968aa30cb7f4aed3ec20508a1d88`. Implementation commit:
+`7e04c3851961b60edf7eccda10357962e5228ba0`, message
+`feat(science): strengthen paired evaluation and academic defense`. Normal push
+`929bead8..7e04c385` succeeded. Local HEAD, fetched origin/main and direct ls-remote matched;
+the tree was clean. The final separate receipt changes only this handoff and has that
+implementation commit as parent. Its own SHA and final HEAD/origin equality are recorded
+in the final response because a commit cannot contain its own SHA. No tags or history
+rewriting. No unrelated tracked changes were present. LABGDD_NEW was untouched.
 
 ## 3. Initial State and Dependencies
 
@@ -117,6 +121,12 @@ Executed in the reviewed environment with canonical `src`/repository on PYTHONPA
   rendered **all 12 pages**, providing a successful native verification route.
 - Final PBIX hash checked unchanged; no unnecessary refresh/rebuild or repeated DAX audit.
 - Private package ZIP integrity and every included artifact hash verified.
+- GitHub Actions [run 48370672887](https://github.com/1211882/LABGDD/actions/runs/48370672887)
+  completed **successfully** for the implementation: Ubuntu 24.04, **18 successful steps,
+  zero skipped, 99 seconds** (18:10:59-18:12:38 UTC). Formatting, lint, strict typing,
+  configured focused core tests, dependencies, build, clean-wheel smoke, offline CLIs and
+  repository checks passed. No Windows job. Exact remote pytest case count was not separately
+  extracted. The handoff-only receipt uses the existing docs/handoffs CI path exclusion.
 
 Initial strict-typing variable reuse and two Ruff findings were corrected before final
 validation. Preliminary outputs were preserved separately; only the explicitly selected
