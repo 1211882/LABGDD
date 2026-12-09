@@ -15,8 +15,12 @@ No authoritative publication, strict point-in-time validity or later milestone i
 
 Canonical repository: C:\Users\Deus\Documents\LABGDD; branch main. Starting commit:
 `5a18b004a7c6a72201d578f53939b2e9a59f2cb8`. Initial working tree was clean. Origin:
-`https://github.com/1211882/LABGDD.git`. Implementation commit/push and CI receipts are recorded
-in the final Git receipt below once executed; they must not be inferred from local changes.
+`https://github.com/1211882/LABGDD.git`. Implementation commit: `33d8b363fe8a7f34666b63e319dd803bce37f10d`, message
+`feat(delivery): complete authorized 30-company academic cohort`. Normal fast-forward push
+`5a18b004..33d8b363` succeeded. Fetched origin/main and direct ls-remote matched; tree was
+clean. This final receipt is a separately reviewed documentation-only descendant. Its own
+SHA cannot be embedded in itself and is reported in the final response. No code changes
+follow the tested implementation; the receipt is separately checked and pushed normally.
 No tags were created. Historical LABGDD_NEW was not modified. No unrelated changes existed.
 
 ## 3. Initial State and Dependencies
@@ -152,7 +156,12 @@ Actual commands/results:
   and artifact checksums passed; raw data/caches/PBIX excluded.
 - `python -m build --no-isolation`: passed; `scripts/smoke_wheel.py` passed clean installation,
   imports, module/console CLIs and installed pip check.
-- Repository and exact staged security scans passed for 388 files; `git diff --cached --check` passed. Final remote/CI receipts are recorded below.
+- Repository and exact staged security scans passed for 388 files; `git diff --cached --check` passed. GitHub Actions [run 48199551679](https://github.com/1211882/LABGDD/actions/runs/48199551679)
+  passed for exact implementation SHA 33d8b363fe8a7f34666b63e319dd803bce37f10d. Ubuntu
+  job 147948045584 completed all 18 steps successfully, 00:50:16-00:51:32 UTC (76 seconds),
+  including formatting, lint, strict typing, focused tests, dependency checks, build, clean
+  wheel smoke, offline CLIs and security. No Windows CI was enabled. Documentation receipt
+  changes only this ignored handoff path; no new application CI result is implied.
 
 Intermediate failures were preserved: memory-heavy reporting stopped safely; native outputs
 reused. Docker was stopped before the final Linux attempt; restarting existing Docker Desktop
@@ -278,7 +287,8 @@ PBIX conversion is the outstanding native-file deliverable. No later phase start
 
 Complete and verify the actual standalone PBIX in the exact private Power BI directory,
 reopen it and reconcile 30 symbols/six sectors/383,018 bars without refreshing from a different
-source. Review all five visual pages manually before academic submission. Reuse existing
+source. Review all five visual pages manually before academic submission; select a single horizon
+for sector financial charts, whose multiple-window aggregate deliberately remains BLANK. Reuse existing
 captures and manifests; no new acquisition, calibration or financial publication is needed.
 
 ## 16. Decisions Requiring Approval
@@ -289,7 +299,8 @@ authorize raw-data redistribution or Power BI Service publication.
 
 ## 17. Next-Agent Continuation Instructions
 
-Use canonical LABGDD/main and read this handoff and FULL_COHORT_DELIVERY.md. Verify final
+Use canonical LABGDD/main, implementation baseline
+`33d8b363fe8a7f34666b63e319dd803bce37f10d` plus its final handoff receipt, and read this handoff and FULL_COHORT_DELIVERY.md. Verify final
 Git receipt, pinned manifests and source identities. Audit the completed export directly;
 never discover the newest directory or bypass a source mismatch. Native execution preceded
 the scalar reference reason fix, and that provenance remains intact. Do not request AAPL/MSFT
