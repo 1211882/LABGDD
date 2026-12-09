@@ -5,8 +5,8 @@ VERIFIED denotes executed checks; REPORTED denotes inherited native evidence.
 
 ## 1. Executive Summary
 
-Status: Completed for P0 implementation, real exploratory refits, residual diagnostics and
-updated deliverables; Git/CI closure is recorded below. Four expanding folds genuinely refit
+Status: Completed for P0 implementation, real exploratory refits, residual diagnostics,
+updated deliverables and implementation push/CI; final Git receipt is described below. Four expanding folds genuinely refit
 Persistence, Training Mean and the existing four-regressor HAR at H=5/15/30/60. HAR wins
 pooled MAE/RMSE in all 16 cells, with material company/regime exceptions. Original October
 19-30 evaluation, observations, models and PBIX are preserved. Ridge was intentionally omitted.
@@ -27,9 +27,14 @@ Canonical repository: `C:\Users\Deus\Documents\LABGDD`; branch `main`; origin
 `6fcace5f3445b0821f7a848d7c1e9c1f55fffff4`. No unrelated changes. Historical
 `LABGDD_NEW` untouched. No tags, resets, rebases or force pushes.
 
-Git closure: implementation commit and push pending at initial handoff creation; final
-receipt will record actual identities and CI. A commit cannot contain its own SHA; any final
-handoff-only receipt SHA is recorded in the final response.
+Implementation commit: `f99730810ae1da5f7a4cf68a03c2e2da933fdf0c`, message
+`feat(ml): add walk-forward refits and residual diagnostics`. Normal push
+`6fcace5f..f9973081` succeeded; direct remote main and local HEAD matched and the tree was
+clean. GitHub run `https://github.com/1211882/LABGDD/actions/runs/48380323326` completed
+successfully for this exact commit: Ubuntu 24.04, 18 successful steps, zero skips, 92-second
+job. The final separate receipt changes only this handoff and has the implementation commit
+as parent. Its own SHA, final HEAD/origin equality and clean status are reported in the final
+response because a commit cannot contain its own hash. No implementation changed after CI.
 
 ## 3. Initial State and Dependencies
 
@@ -144,7 +149,11 @@ docker run --rm --network none --hostname labgdd-ml-test --add-host labgdd-ml-te
   passed. Early one long line/two missing list annotations were corrected before real fitting.
   An initial pytest command used a nonexistent filename and executed no tests; corrected
   commands above supply the actual results. Repository scanner and diff checks passed;
-  exact staged scan and GitHub results are recorded in the final Git closure.
+  exact 11-file staged inventory verified, **409 index files** passed the staged security
+  scanner and `git diff --cached --check` passed. GitHub run above passed all 18 steps:
+  Ruff, mypy, focused tests, dependency checks, `python -m build --no-isolation`, clean wheel
+  smoke `python scripts/smoke_wheel.py dist/labgdd_v2-0.4.0-py3-none-any.whl --config config/project.toml`,
+  offline CLIs and repository scanner. Hosted CI remains fast/Linux-only.
 - Existing render command in `ML_SPRINT_DELIVERY.md`: DOCX reopened read-only, 18 pages,
   nine figures, 12 tables; Windows.Data.Pdf reopened/rendered all 18 pages. Selected tables and
   scientific figure pages were visually inspected. All render artifact/source hashes verified.
