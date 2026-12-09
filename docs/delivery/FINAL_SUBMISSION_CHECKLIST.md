@@ -1,5 +1,15 @@
 # Latest full-cohort status
 
+December 9 ML sprint: COMPLETE supplementary four-fold refits and original-forecast residual
+diagnostics. Use `ML_SPRINT_DELIVERY.md` for the newly selected 18-page PDF/DOCX, nine figures,
+aggregate companion exports and unchanged known-good PBIX. All original evidence is retained.
+The report explicitly identifies overlap with the previously observed October evaluation;
+no pristine test, strict PIT, significance or production publication claim is permitted.
+Diogo: follow `docs/handoffs/LABGDD_DIOGO_ML_HANDOFF.md`, check the selected artifact hashes,
+review the report on the presentation device and rehearse before December 13. Confirm course
+formatting/authorship and any live-streaming requirement with the course reviewer. No new
+acquisition, November scoring or model tuning is needed for this delivery review.
+
 Scientific strengthening is complete: daily paired comparisons, equal-company and
 non-Technology results, descriptive ten-session bootstrap ranges and sector-eligibility
 heatmap. The updated 12-page PDF/DOCX were reopened and verified; the PBIX remains unchanged.

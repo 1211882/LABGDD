@@ -97,3 +97,14 @@ native Word-rendered DOCX/PDF appendix under
 Generated reports, native BI binaries, model rows and the private submission package remain
 ignored by Git. PBIX embeds licensed observations: keep it private; do not upload to GitHub
 or Power BI Service or treat this receipt as raw-data redistribution authorization.
+
+## December 9 supplementary ML sprint
+
+The known-good PBIX and PBIP were deliberately preserved. Four expanding walk-forward
+folds and original-forecast residual diagnostics are companion results, not native measures
+inside that PBIX. Use `docs/results/ML_SPRINT_RESULTS.md` and the selected files in
+`docs/delivery/ML_SPRINT_DELIVERY.md`. Private `walk-forward-metrics.csv` and
+`residual-groups.csv` are reconciled optional import assets. They contain aggregate losses,
+not replacements for the pinned original prediction trace. Do not mix their fold populations
+with the original evaluation or interpret sector-grouped errors as portfolio forecasts.
+No new native refresh or DAX validation is claimed for this sprint.
