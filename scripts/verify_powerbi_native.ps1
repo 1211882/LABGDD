@@ -18,6 +18,9 @@ try {
     foreach($row in (Import-Csv -LiteralPath $ExpectedCsv)) {
         $filters=@()
         if ($row.symbol -and $row.symbol -ne 'ALL') { $filters+='TREATAS({"'+$row.symbol+'"},dim_symbol[symbol])' }
+        if ($row.sector -and $row.sector -ne 'ALL') { $filters+='TREATAS({"'+$row.sector+'"},dim_sector[sector])' }
+        if ($row.context -match '^output_identity_sha256=([a-f0-9]{64})$') { $filters+='TREATAS({"'+$Matches[1]+'"},sector_windows[output_identity_sha256])' }
+        if ($row.context -match '^session_id=(\d{4}-\d{2}-\d{2})$') { $filters+='TREATAS({"'+$Matches[1]+'"},dim_date[session_id])' }
         if ($row.horizon -and $row.horizon -ne 'MULTIPLE') { $filters+='TREATAS({'+$row.horizon+'},dim_horizon[horizon])' }
         if ($row.model -and $row.model -ne 'MULTIPLE') { $filters+='TREATAS({"'+$row.model+'"},dim_model[model])' }
         if ($row.context -match '^(event_time|origin)=(.*)$') {
@@ -39,7 +42,7 @@ try {
             if($null -eq $actual -or $actual -is [DBNull] -or [Math]::Abs([double]$actual-$expected) -gt [Math]::Max(1e-12,[Math]::Abs($expected)*1e-10)) { throw ('Native DAX mismatch: '+$row.measure) }
             $value=[double]$actual
         }
-        $results+=[ordered]@{measure=$row.measure;symbol=$row.symbol;horizon=$row.horizon;model=$row.model;context=$row.context;expected=$row.expected;actual=$value;passed=$true}
+        $results+=[ordered]@{measure=$row.measure;symbol=$row.symbol;sector=$row.sector;horizon=$row.horizon;model=$row.model;context=$row.context;expected=$row.expected;actual=$value;passed=$true}
     }
 } finally { $connection.Close() }
 $evidence=[ordered]@{status='native_DAX_verified';desktop_version=$app.Version;contexts=$results.Count;expected_sha256=(Get-FileHash -LiteralPath $ExpectedCsv -Algorithm SHA256).Hash.ToLowerInvariant();results=$results}

@@ -131,7 +131,8 @@ def calculate_individual_measurements(
                 if complete
                 else set()
             )
-            if complete and len(membership_set) != 1:
+            # An empty observed history proves missingness, not contradictory membership.
+            if complete and len(membership_set) > 1:
                 eligible = False
                 reason = "membership_boundary"
             elif not complete:
@@ -170,7 +171,7 @@ def calculate_individual_measurements(
                 for item in memberships[first_return - 1 : first_return + horizon]
                 if item is not None
             }
-            if len(member_set) != 1:
+            if len(member_set) > 1:
                 eligible = False
                 reason = "membership_boundary"
             elif not eligible:

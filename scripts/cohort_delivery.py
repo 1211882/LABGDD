@@ -312,27 +312,54 @@ def export_reporting(
     ]
     returns = selected_returns(scope, returns)
     coverage = coverage_rows(scope, canonical, requested)
-    features = feature_candidates(returns, horizons=scope.horizons)
-    if scope.eligibility_policy == "verified_historical_applicability":
-        # Declared reference cannot satisfy strict historical eligibility.
-        for row in features:
-            row.update(
-                financial_target_window_complete=row["target_eligible"],
-                target_eligible=False,
-                retrospective_eligible=False,
-                target=None,
-                policy_reason="unverified_historical_applicability",
+    # Fit one independent forecast horizon at a time. This preserves the existing
+    # arithmetic while avoiding retention of every feature dictionary at once.
+    import csv
+
+    models, predictions = [], []
+    feature_count = 0
+    stream = None
+    writer = None
+    try:
+        for horizon in scope.horizons:
+            features = feature_candidates(returns, horizons=(horizon,))
+            if scope.eligibility_policy == "verified_historical_applicability":
+                for row in features:
+                    row.update(
+                        financial_target_window_complete=row["target_eligible"],
+                        target_eligible=False,
+                        retrospective_eligible=False,
+                        target=None,
+                        policy_reason="unverified_historical_applicability",
+                    )
+            current_models, current_predictions, _ = evaluate_development(
+                features,
+                counterfactual=counterfactual,
+                train_start=scope.train_start,
+                train_end=scope.train_end,
+                val_start=scope.validation_start,
+                val_end=scope.validation_end,
+                horizons=(horizon,),
+                baseline_models=scope.models,
             )
-    models, predictions, _ = evaluate_development(
-        features,
-        counterfactual=counterfactual,
-        train_start=scope.train_start,
-        train_end=scope.train_end,
-        val_start=scope.validation_start,
-        val_end=scope.validation_end,
-        horizons=scope.horizons,
-        baseline_models=scope.models,
-    )
+            models.extend(current_models)
+            predictions.extend(current_predictions)
+            if features:
+                if stream is None:
+                    stream = (output / "feature_candidates.csv").open(
+                        "x", encoding="utf-8-sig", newline=""
+                    )
+                    writer = csv.DictWriter(stream, list(features[0]), extrasaction="raise")
+                    writer.writeheader()
+                assert writer is not None
+                writer.writerows(
+                    {k: "NULL" if v is None else v for k, v in row.items()} for row in features
+                )
+                feature_count += len(features)
+            del features
+    finally:
+        if stream is not None:
+            stream.close()
     windows, pairs = sector_rows(scope, returns, requested)
     metrics = grouped_metrics(predictions)
     observed = {r["symbol"] for r in canonical}
@@ -390,13 +417,14 @@ def export_reporting(
         dim_date=[dict(session_id=s.label) for s in scope.calendar.sessions],
         dim_model=[dict(model=m) for m in scope.models],
         dim_horizon=[dict(horizon=h) for h in scope.horizons],
-        feature_candidates=features,
         model_status=models,
         predictions=predictions,
         model_comparisons=metrics,
         sector_windows=windows,
         sector_pairs=pairs,
     )
+    if feature_count == 0:
+        tables["feature_candidates"] = []
     for name, rows in tables.items():
         headers = None
         if not rows:
@@ -480,7 +508,7 @@ def export_reporting(
         requested_symbol_sessions=len(requested),
         unrequested_symbol_sessions=sum(not r["acquisition_scope"] for r in coverage),
         missing_requested_minutes=sum(r["missing_minutes"] or 0 for r in coverage),
-        feature_candidates=len(features),
+        feature_candidates=feature_count,
         predictions=len(predictions),
         metrics=metrics,
         eligible_sector_windows=sum(r["eligible"] for r in windows),

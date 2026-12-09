@@ -101,3 +101,23 @@ def test_duplicate_observation_time_is_rejected() -> None:
     source = bars_from_returns([Decimal("0.01")])
     with pytest.raises(ValueError, match="duplicate event time"):
         calculate_individual_measurements(source + (source[0],), OPEN, OPEN + timedelta(minutes=2))
+
+
+@pytest.mark.parametrize("horizon", [5, 15, 30, 60])
+def test_fully_missing_window_is_not_a_membership_boundary(horizon: int) -> None:
+    source = bars_from_returns([Decimal("0.01")] * (2 * horizon + 1))
+    result = calculate_individual_measurements(
+        (source[0], source[-1]),
+        OPEN,
+        OPEN + timedelta(minutes=len(source)),
+        horizons=(horizon,),
+    )
+    rolling = next(
+        row for row in result.rolling if row.window_end == OPEN + timedelta(minutes=horizon + 2)
+    )
+    assert rolling.eligible is False and rolling.value is None
+    assert rolling.observed_returns == 0
+    assert rolling.reason == "incomplete_return_window"
+    assert result.fixed[0].eligible is False and result.fixed[0].value is None
+    assert result.fixed[0].observed_returns == 0
+    assert result.fixed[0].reason == "incomplete_fixed_window"

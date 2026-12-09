@@ -1,3 +1,7 @@
+# Current academic delivery
+
+The exploratory study now contains real observations for all 30 configured companies: 383,018 IEX minute bars across 42 sessions, with missingness preserved. [Delivery evidence and reproduction](docs/delivery/FULL_COHORT_DELIVERY.md), [scientific report](docs/report/FINAL_ACADEMIC_REPORT.md). These are retrospective research results, not approved financial publications.
+
 # Configured cohort delivery
 
 The exploratory pipeline now supports the existing30-symbol/six-sector configuration

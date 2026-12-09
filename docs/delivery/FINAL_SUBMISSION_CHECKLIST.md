@@ -1,3 +1,7 @@
+# Latest full-cohort status
+
+The full 30-company acquisition, native processing, 692 DAX checks and seven-page DOCX/PDF are verified. See [current evidence and reproduction](FULL_COHORT_DELIVERY.md). PBIX save/reopen is tracked separately and must not be inferred from a saved PBIP. The older checklist below records the earlier two-symbol delivery.
+
 # Closure acceptance addendum - December8,2026
 
 - COMPLETE: native PBIP import/refresh/save;128native DAX and84symbol/date contexts;

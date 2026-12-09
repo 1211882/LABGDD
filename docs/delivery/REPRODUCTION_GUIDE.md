@@ -1,3 +1,7 @@
+# Latest real-cohort delivery
+
+Use [Full-cohort delivery](FULL_COHORT_DELIVERY.md) for the executed 30-company study and exact manifests. Earlier two-symbol recipes below remain historical evidence.
+
 # Configured cohort generalization
 
 Use `config/delivery_universe.toml` and the existing project30-symbol/six-sector mapping.
