@@ -17,11 +17,15 @@ The professor script explains the retrospective experiment without claiming live
 Canonical repository: `C:\Users\Deus\Documents\LABGDD`, branch `main`, starting clean HEAD
 `02cba87426bc571e00fc8644d7ced4108837d0dc`. Origin is
 `https://github.com/1211882/LABGDD.git`. Fetch confirmed origin/main equals the starting HEAD
-and supports a normal fast-forward. Implementation commit, push and CI receipt are pending
-at this document's initial creation and will be recorded after execution. No tags are requested.
-No unrelated tracked changes were present; generated private artifacts are ignored. The
-historical `LABGDD_NEW` repository was not modified. A handoff commit cannot contain its own
-SHA; the final response records the terminal commit explicitly.
+and supports a normal fast-forward. Implementation commit:
+`ff0e49dcda9bbafcbdd05c8becca8b680cde6670`, message
+`feat(delivery): finalize native PBIX and ML defense evidence`. Normal push
+`02cba874..ff0e49dc` succeeded; fetched origin/main and direct ls-remote matched that SHA,
+and the tree was clean. The final separate documentation receipt changes only this handoff;
+its parent is the implementation commit. Its self-referential SHA and the final verified
+HEAD/origin equality are recorded in the final response because a commit cannot embed its
+own SHA. No tags were created. No unrelated tracked changes were present; generated private
+artifacts are ignored. The historical `LABGDD_NEW` repository was not modified.
 
 ## 3. Initial State and Dependencies
 
@@ -118,6 +122,14 @@ PYTHONPATH:
 - All **227,829** trace rows checked: exact stored absolute errors and correct historical/future bounds.
 - All **74** original PBIP source files and **21** export artifacts retained their hashes.
 - The exported 315-origin forecast figure was visually inspected; no data was synthesized.
+- GitHub Actions [run 48270765423](https://github.com/1211882/LABGDD/actions/runs/48270765423)
+  completed **successfully** for the implementation commit: Ubuntu 24.04, **18 successful
+  steps, zero skipped**, **76 seconds** (09:26:41-09:27:57 UTC). This includes Ruff, strict
+  mypy, the configured focused core pytest job, dependency consistency, package build,
+  clean-wheel smoke, offline CLIs and repository checks. No Windows job was introduced.
+  Exact remote pytest case count was not separately extracted from logs; no full-suite
+  claim is made. The later handoff-only receipt is covered by the workflow's existing
+  docs/handoffs path exclusion, rather than represented as another application CI run.
 
 Intermediate Save As automation failed to find local controls or selected a different native
 filename. It was corrected using the actual dialog; no existing file was overwritten.
