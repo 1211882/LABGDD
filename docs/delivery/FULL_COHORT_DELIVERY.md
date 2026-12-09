@@ -2,6 +2,10 @@
 
 December 9, 2026. All outputs below are exploratory, not approved financial publications.
 
+Final native PBIX save/reopen and ML-defense reconciliation are now verified separately:
+see [the explicit final artifact and demonstration](POWER_BI_ML_DEFENSE.md). The original
+cohort project and all evidence listed below remain preserved.
+
 The exact separately authorized inventory was consumed once: 42 successful HTTP requests,
 350,336 new observations for 28 symbols. Existing AAPL/MSFT evidence was reused. No new
 requests, subscription changes, November labels or publication activation are authorized

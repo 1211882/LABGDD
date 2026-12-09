@@ -1,6 +1,11 @@
 # Latest full-cohort status
 
-The full 30-company acquisition, native processing, 692 DAX checks and seven-page DOCX/PDF are verified. See [current evidence and reproduction](FULL_COHORT_DELIVERY.md). PBIX save/reopen is tracked separately and must not be inferred from a saved PBIP. The older checklist below records the earlier two-symbol delivery.
+The full 30-company acquisition, native processing and seven-page DOCX/PDF are verified.
+The final ML-defense PBIX has now been saved natively, closed/reopened and checked:
+30 companies, six sectors, 383,018 observations, five pages, 709 DAX contexts and exact
+forecast/feature reconciliation. See [the final PBIX identity and demonstration](POWER_BI_ML_DEFENSE.md).
+Native page navigation and six slicers were exercised; exhaustive pixel review remains
+unexecuted. The older checklist below records earlier delivery evidence and limitations.
 
 # Closure acceptance addendum - December8,2026
 

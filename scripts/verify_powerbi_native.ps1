@@ -18,6 +18,10 @@ try {
     foreach($row in (Import-Csv -LiteralPath $ExpectedCsv)) {
         $filters=@()
         if ($row.symbol -and $row.symbol -ne 'ALL') { $filters+='TREATAS({"'+$row.symbol+'"},dim_symbol[symbol])' }
+        if ($row.sample_id) {
+            if ($row.sample_id -notmatch '^[a-f0-9]{64}$') { throw 'Invalid trace sample identity' }
+            $filters+='TREATAS({"'+$row.sample_id+'"},prediction_trace[sample_id])'
+        }
         if ($row.sector -and $row.sector -ne 'ALL') { $filters+='TREATAS({"'+$row.sector+'"},dim_sector[sector])' }
         if ($row.context -match '^output_identity_sha256=([a-f0-9]{64})$') { $filters+='TREATAS({"'+$Matches[1]+'"},sector_windows[output_identity_sha256])' }
         if ($row.context -match '^session_id=(\d{4}-\d{2}-\d{2})$') { $filters+='TREATAS({"'+$Matches[1]+'"},dim_date[session_id])' }
