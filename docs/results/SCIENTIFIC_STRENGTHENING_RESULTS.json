@@ -1,0 +1,3672 @@
+{
+  "daily": [
+    {
+      "horizon": 5,
+      "session": "2026-10-19",
+      "n": 2178,
+      "persistence": 0.0004252150099550949,
+      "training_mean": 0.000424799336673458,
+      "intraday_har_ols": 0.0003184256401988898
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-20",
+      "n": 2283,
+      "persistence": 0.000551824278795282,
+      "training_mean": 0.00058928451010651,
+      "intraday_har_ols": 0.0004212024916269664
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-21",
+      "n": 1758,
+      "persistence": 0.00041204275480790725,
+      "training_mean": 0.00043723317518235834,
+      "intraday_har_ols": 0.0003292432310698092
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-22",
+      "n": 2840,
+      "persistence": 0.0005235359838031042,
+      "training_mean": 0.0005482463911024099,
+      "intraday_har_ols": 0.00040242503366587286
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-23",
+      "n": 2195,
+      "persistence": 0.0004844190078056112,
+      "training_mean": 0.0005756232922123208,
+      "intraday_har_ols": 0.0003832183435773222
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-26",
+      "n": 1816,
+      "persistence": 0.0004401282197353959,
+      "training_mean": 0.00042242833298199417,
+      "intraday_har_ols": 0.0003457007883756795
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-27",
+      "n": 2212,
+      "persistence": 0.000530668477398616,
+      "training_mean": 0.0006016837886452457,
+      "intraday_har_ols": 0.0004218641746415246
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-28",
+      "n": 2252,
+      "persistence": 0.000539639762140217,
+      "training_mean": 0.000561368204722126,
+      "intraday_har_ols": 0.0004354466918397239
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-29",
+      "n": 2049,
+      "persistence": 0.0004375183242738488,
+      "training_mean": 0.00046593586551451255,
+      "intraday_har_ols": 0.0003495620182901429
+    },
+    {
+      "horizon": 5,
+      "session": "2026-10-30",
+      "n": 2894,
+      "persistence": 0.0005431092361543006,
+      "training_mean": 0.000548387231960477,
+      "intraday_har_ols": 0.0004311747879215809
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-19",
+      "n": 1985,
+      "persistence": 0.00045572350845319453,
+      "training_mean": 0.0005989801058019172,
+      "intraday_har_ols": 0.000368908453625628
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-20",
+      "n": 2052,
+      "persistence": 0.0006930204548121758,
+      "training_mean": 0.0008958431651912073,
+      "intraday_har_ols": 0.0005212349022237487
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-21",
+      "n": 1593,
+      "persistence": 0.000516599081517414,
+      "training_mean": 0.0006451477895075649,
+      "intraday_har_ols": 0.00041957925930767283
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-22",
+      "n": 2645,
+      "persistence": 0.000604958150620334,
+      "training_mean": 0.0008073446683846541,
+      "intraday_har_ols": 0.0004802932168570366
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-23",
+      "n": 2047,
+      "persistence": 0.0005784945215657488,
+      "training_mean": 0.0008999489741979223,
+      "intraday_har_ols": 0.0004851914613233274
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-26",
+      "n": 1671,
+      "persistence": 0.0005317942582764223,
+      "training_mean": 0.0005993723379944908,
+      "intraday_har_ols": 0.00040490911304712137
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-27",
+      "n": 2015,
+      "persistence": 0.0006255615689855233,
+      "training_mean": 0.0009048325957580763,
+      "intraday_har_ols": 0.0005387877461494636
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-28",
+      "n": 2032,
+      "persistence": 0.0006949931583902061,
+      "training_mean": 0.0008953433760519704,
+      "intraday_har_ols": 0.0006165691751403463
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-29",
+      "n": 1905,
+      "persistence": 0.0005246811773344772,
+      "training_mean": 0.0006851031230757752,
+      "intraday_har_ols": 0.0004419882775853192
+    },
+    {
+      "horizon": 15,
+      "session": "2026-10-30",
+      "n": 2658,
+      "persistence": 0.0006245333232292725,
+      "training_mean": 0.0007685422566420065,
+      "intraday_har_ols": 0.0005434546837775982
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-19",
+      "n": 1744,
+      "persistence": 0.0005320431489888874,
+      "training_mean": 0.0007525529450131051,
+      "intraday_har_ols": 0.0004137635138104478
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-20",
+      "n": 1727,
+      "persistence": 0.000895024948486233,
+      "training_mean": 0.001132354664643133,
+      "intraday_har_ols": 0.0005949864090012844
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-21",
+      "n": 1407,
+      "persistence": 0.0006800572910879455,
+      "training_mean": 0.000781420415682213,
+      "intraday_har_ols": 0.0005158005322123235
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-22",
+      "n": 2373,
+      "persistence": 0.0007020963214181332,
+      "training_mean": 0.0009951495706051134,
+      "intraday_har_ols": 0.0005346026839181165
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-23",
+      "n": 1849,
+      "persistence": 0.0006664115118924312,
+      "training_mean": 0.0012103204061984084,
+      "intraday_har_ols": 0.0005576159192968347
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-26",
+      "n": 1497,
+      "persistence": 0.0005969863453922035,
+      "training_mean": 0.0007575999990432479,
+      "intraday_har_ols": 0.0004566022500548219
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-27",
+      "n": 1799,
+      "persistence": 0.0008423274265013318,
+      "training_mean": 0.0011658131562983448,
+      "intraday_har_ols": 0.0006580974856026649
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-28",
+      "n": 1743,
+      "persistence": 0.0009998750620618098,
+      "training_mean": 0.001258027406889867,
+      "intraday_har_ols": 0.0008244617104691456
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-29",
+      "n": 1721,
+      "persistence": 0.0005899215492353366,
+      "training_mean": 0.0008882990191676875,
+      "intraday_har_ols": 0.0004824109292191733
+    },
+    {
+      "horizon": 30,
+      "session": "2026-10-30",
+      "n": 2369,
+      "persistence": 0.0007154154304786318,
+      "training_mean": 0.0009134290631626014,
+      "intraday_har_ols": 0.0006488248157333099
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-19",
+      "n": 1431,
+      "persistence": 0.0009239499730320412,
+      "training_mean": 0.0009461335637750248,
+      "intraday_har_ols": 0.0005056742904694789
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-20",
+      "n": 1200,
+      "persistence": 0.0016636699739860426,
+      "training_mean": 0.0012260050276765467,
+      "intraday_har_ols": 0.0006729649983097494
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-21",
+      "n": 1133,
+      "persistence": 0.0011189052376990665,
+      "training_mean": 0.0009319969369669215,
+      "intraday_har_ols": 0.0006395958098150891
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-22",
+      "n": 1943,
+      "persistence": 0.000962657144277462,
+      "training_mean": 0.0010663211882372902,
+      "intraday_har_ols": 0.0005634010938300726
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-23",
+      "n": 1493,
+      "persistence": 0.0013147097342515064,
+      "training_mean": 0.0015999831326878361,
+      "intraday_har_ols": 0.0007284866012885815
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-26",
+      "n": 1234,
+      "persistence": 0.0010106240774044406,
+      "training_mean": 0.0009614140973209942,
+      "intraday_har_ols": 0.000544686147445145
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-27",
+      "n": 1476,
+      "persistence": 0.0017856135753979503,
+      "training_mean": 0.0014886654380125374,
+      "intraday_har_ols": 0.0008036251617982454
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-28",
+      "n": 1367,
+      "persistence": 0.0015253535059249485,
+      "training_mean": 0.0017652018818554397,
+      "intraday_har_ols": 0.001291050743301686
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-29",
+      "n": 1375,
+      "persistence": 0.0013182816492041491,
+      "training_mean": 0.0011295443403358922,
+      "intraday_har_ols": 0.0006262241941236712
+    },
+    {
+      "horizon": 60,
+      "session": "2026-10-30",
+      "n": 1982,
+      "persistence": 0.0011631092514918706,
+      "training_mean": 0.0011057517051474414,
+      "intraday_har_ols": 0.0008588111182804889
+    }
+  ],
+  "comparisons": [
+    {
+      "horizon": 5,
+      "baseline": "persistence",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.00010498378536618656,
+      "median_session_loss_difference": 0.00010549122002834912,
+      "median_session_improvement_pct": 20.750537513874335,
+      "descriptive_session_bootstrap_95": [
+        9.663121407048378e-05,
+        0.00011376620155606476
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 22477,
+          "MAE": 0.0004945971276643194,
+          "RMSE": 0.0007158208949829575
+        },
+        "training_mean": {
+          "n": 22477,
+          "MAE": 0.0005233665132758418,
+          "RMSE": 0.0007688543506716008
+        },
+        "intraday_har_ols": {
+          "n": 22477,
+          "MAE": 0.0003881145989439638,
+          "RMSE": 0.0005638341766216397
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0006571369296945339,
+        "training_mean": 0.0007193634312209104,
+        "intraday_har_ols": 0.000497783644880111
+      },
+      "represented_companies": 21,
+      "technology_samples": 12727,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5001807524671447,
+          "squared_loss_share": 0.4352227551647425
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.5152064893816324,
+          "squared_loss_share": 0.43558012274534885
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.5070022545388223,
+          "squared_loss_share": 0.470651972931007
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 9750,
+          "MAE": 0.0005698995264921434,
+          "RMSE": 0.0008167889083158942
+        },
+        "training_mean": {
+          "n": 9750,
+          "MAE": 0.0005849199837584992,
+          "RMSE": 0.0008770252379703022
+        },
+        "intraday_har_ols": {
+          "n": 9750,
+          "MAE": 0.00044110160918325604,
+          "RMSE": 0.0006228578054736346
+        }
+      }
+    },
+    {
+      "horizon": 5,
+      "baseline": "training_mean",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.00013367269278939003,
+      "median_session_loss_difference": 0.0001215669784606491,
+      "median_session_improvement_pct": 25.008647064803412,
+      "descriptive_session_bootstrap_95": [
+        0.00011254979624570923,
+        0.00015562433637132184
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 22477,
+          "MAE": 0.0004945971276643194,
+          "RMSE": 0.0007158208949829575
+        },
+        "training_mean": {
+          "n": 22477,
+          "MAE": 0.0005233665132758418,
+          "RMSE": 0.0007688543506716008
+        },
+        "intraday_har_ols": {
+          "n": 22477,
+          "MAE": 0.0003881145989439638,
+          "RMSE": 0.0005638341766216397
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0006571369296945339,
+        "training_mean": 0.0007193634312209104,
+        "intraday_har_ols": 0.000497783644880111
+      },
+      "represented_companies": 21,
+      "technology_samples": 12727,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5001807524671447,
+          "squared_loss_share": 0.4352227551647425
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.5152064893816324,
+          "squared_loss_share": 0.43558012274534885
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.5070022545388223,
+          "squared_loss_share": 0.470651972931007
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 9750,
+          "MAE": 0.0005698995264921434,
+          "RMSE": 0.0008167889083158942
+        },
+        "training_mean": {
+          "n": 9750,
+          "MAE": 0.0005849199837584992,
+          "RMSE": 0.0008770252379703022
+        },
+        "intraday_har_ols": {
+          "n": 9750,
+          "MAE": 0.00044110160918325604,
+          "RMSE": 0.0006228578054736346
+        }
+      }
+    },
+    {
+      "horizon": 15,
+      "baseline": "persistence",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.00010294429141475063,
+      "median_session_loss_difference": 9.0059057534994e-05,
+      "median_session_improvement_pct": 17.454542770884487,
+      "descriptive_session_bootstrap_95": [
+        8.767159824398482e-05,
+        0.0001225104340257166
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 20603,
+          "MAE": 0.0005899535091660196,
+          "RMSE": 0.0008593288345134234
+        },
+        "training_mean": {
+          "n": 20603,
+          "MAE": 0.0007777809870760568,
+          "RMSE": 0.0011253339994511447
+        },
+        "intraday_har_ols": {
+          "n": 20603,
+          "MAE": 0.000487085801017416,
+          "RMSE": 0.0007067215444833984
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0007955063883454418,
+        "training_mean": 0.0011744725826176791,
+        "intraday_har_ols": 0.0006308839022467044
+      },
+      "represented_companies": 21,
+      "technology_samples": 12138,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5113383013294719,
+          "squared_loss_share": 0.4315851398915697
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.5314022769270509,
+          "squared_loss_share": 0.43229737284986647
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.5334640600276209,
+          "squared_loss_share": 0.49726085329032205
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 8465,
+          "MAE": 0.0007016646369664882,
+          "RMSE": 0.001010750224098594
+        },
+        "training_mean": {
+          "n": 8465,
+          "MAE": 0.0008870763415026774,
+          "RMSE": 0.001322798343396499
+        },
+        "intraday_har_ols": {
+          "n": 8465,
+          "MAE": 0.0005530877954882667,
+          "RMSE": 0.0007817563775935834
+        }
+      }
+    },
+    {
+      "horizon": 15,
+      "baseline": "training_mean",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.0002879542103568323,
+      "median_session_loss_difference": 0.00026094452320104004,
+      "median_session_improvement_pct": 36.94822133206736,
+      "descriptive_session_bootstrap_95": [
+        0.00024404837494671063,
+        0.0003343446887107545
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 20603,
+          "MAE": 0.0005899535091660196,
+          "RMSE": 0.0008593288345134234
+        },
+        "training_mean": {
+          "n": 20603,
+          "MAE": 0.0007777809870760568,
+          "RMSE": 0.0011253339994511447
+        },
+        "intraday_har_ols": {
+          "n": 20603,
+          "MAE": 0.000487085801017416,
+          "RMSE": 0.0007067215444833984
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0007955063883454418,
+        "training_mean": 0.0011744725826176791,
+        "intraday_har_ols": 0.0006308839022467044
+      },
+      "represented_companies": 21,
+      "technology_samples": 12138,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5113383013294719,
+          "squared_loss_share": 0.4315851398915697
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.5314022769270509,
+          "squared_loss_share": 0.43229737284986647
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.5334640600276209,
+          "squared_loss_share": 0.49726085329032205
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 8465,
+          "MAE": 0.0007016646369664882,
+          "RMSE": 0.001010750224098594
+        },
+        "training_mean": {
+          "n": 8465,
+          "MAE": 0.0008870763415026774,
+          "RMSE": 0.001322798343396499
+        },
+        "intraday_har_ols": {
+          "n": 8465,
+          "MAE": 0.0005530877954882667,
+          "RMSE": 0.0007817563775935834
+        }
+      }
+    },
+    {
+      "horizon": 30,
+      "baseline": "persistence",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.00015329927862248213,
+      "median_session_loss_difference": 0.00015232042710650178,
+      "median_session_improvement_pct": 22.05137318876067,
+      "descriptive_session_bootstrap_95": [
+        0.0001196613393464723,
+        0.0001942970765165526
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 18229,
+          "MAE": 0.0007236048810240315,
+          "RMSE": 0.0010428659158220708
+        },
+        "training_mean": {
+          "n": 18229,
+          "MAE": 0.0009920293284596251,
+          "RMSE": 0.001418732996861271
+        },
+        "intraday_har_ols": {
+          "n": 18229,
+          "MAE": 0.0005730595947615508,
+          "RMSE": 0.0008353199256460056
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0011350661245238286,
+        "training_mean": 0.0016080285448633563,
+        "intraday_har_ols": 0.0007409113641908618
+      },
+      "represented_companies": 21,
+      "technology_samples": 11347,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5481557987321867,
+          "squared_loss_share": 0.4582791777067811
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.5610080296859787,
+          "squared_loss_share": 0.4438471488761501
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.5827362031599101,
+          "squared_loss_share": 0.5405421540046128
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 6882,
+          "MAE": 0.000866040849798279,
+          "RMSE": 0.0012492240205029175
+        },
+        "training_mean": {
+          "n": 6882,
+          "MAE": 0.0011535309862618268,
+          "RMSE": 0.0017219551751272754
+        },
+        "intraday_har_ols": {
+          "n": 6882,
+          "MAE": 0.0006333717233330256,
+          "RMSE": 0.0009215093913383778
+        }
+      }
+    },
+    {
+      "horizon": 30,
+      "baseline": "training_mean",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.0004167800397385599,
+      "median_session_loss_difference": 0.0004197268931846178,
+      "median_session_improvement_pct": 44.28451524852271,
+      "descriptive_session_bootstrap_95": [
+        0.00034253971557182716,
+        0.0004938248606819941
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 18229,
+          "MAE": 0.0007236048810240315,
+          "RMSE": 0.0010428659158220708
+        },
+        "training_mean": {
+          "n": 18229,
+          "MAE": 0.0009920293284596251,
+          "RMSE": 0.001418732996861271
+        },
+        "intraday_har_ols": {
+          "n": 18229,
+          "MAE": 0.0005730595947615508,
+          "RMSE": 0.0008353199256460056
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0011350661245238286,
+        "training_mean": 0.0016080285448633563,
+        "intraday_har_ols": 0.0007409113641908618
+      },
+      "represented_companies": 21,
+      "technology_samples": 11347,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5481557987321867,
+          "squared_loss_share": 0.4582791777067811
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.5610080296859787,
+          "squared_loss_share": 0.4438471488761501
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.5827362031599101,
+          "squared_loss_share": 0.5405421540046128
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 6882,
+          "MAE": 0.000866040849798279,
+          "RMSE": 0.0012492240205029175
+        },
+        "training_mean": {
+          "n": 6882,
+          "MAE": 0.0011535309862618268,
+          "RMSE": 0.0017219551751272754
+        },
+        "intraday_har_ols": {
+          "n": 6882,
+          "MAE": 0.0006333717233330256,
+          "RMSE": 0.0009215093913383778
+        }
+      }
+    },
+    {
+      "horizon": 60,
+      "baseline": "persistence",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.000555235396400727,
+      "median_session_loss_difference": 0.0004726236789216365,
+      "median_session_improvement_pct": 44.92996520344898,
+      "descriptive_session_bootstrap_95": [
+        0.0004107121506336821,
+        0.0007163123148050588
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 14634,
+          "MAE": 0.0012645451875488726,
+          "RMSE": 0.00198185148909962
+        },
+        "training_mean": {
+          "n": 14634,
+          "MAE": 0.0012220255624618363,
+          "RMSE": 0.0016568950562273524
+        },
+        "intraday_har_ols": {
+          "n": 14634,
+          "MAE": 0.0007260175273607082,
+          "RMSE": 0.0010561271323285366
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0023074861842293853,
+        "training_mean": 0.0021692557623593954,
+        "intraday_har_ols": 0.0010477612017782633
+      },
+      "represented_companies": 16,
+      "technology_samples": 9868,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5696882078736561,
+          "squared_loss_share": 0.4017441937973112
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.6161898595609152,
+          "squared_loss_share": 0.5070129396404717
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.6530947295990654,
+          "squared_loss_share": 0.6253653090516137
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 4766,
+          "MAE": 0.0016708082588820412,
+          "RMSE": 0.002686080813847215
+        },
+        "training_mean": {
+          "n": 4766,
+          "MAE": 0.0014401434321073096,
+          "RMSE": 0.002038530758029653
+        },
+        "intraday_har_ols": {
+          "n": 4766,
+          "MAE": 0.0007733338425180943,
+          "RMSE": 0.0011327255625265343
+        }
+      }
+    },
+    {
+      "horizon": 60,
+      "baseline": "training_mean",
+      "sessions": 10,
+      "wins": 10,
+      "ties": 0,
+      "equal_session_loss_difference": 0.0004986497153353717,
+      "median_session_loss_difference": 0.0004885356164804856,
+      "median_session_improvement_pct": 44.83434497085159,
+      "descriptive_session_bootstrap_95": [
+        0.00039569299036172,
+        0.0006104265601983671
+      ],
+      "pooled": {
+        "persistence": {
+          "n": 14634,
+          "MAE": 0.0012645451875488726,
+          "RMSE": 0.00198185148909962
+        },
+        "training_mean": {
+          "n": 14634,
+          "MAE": 0.0012220255624618363,
+          "RMSE": 0.0016568950562273524
+        },
+        "intraday_har_ols": {
+          "n": 14634,
+          "MAE": 0.0007260175273607082,
+          "RMSE": 0.0010561271323285366
+        }
+      },
+      "equal_company_MAE": {
+        "persistence": 0.0023074861842293853,
+        "training_mean": 0.0021692557623593954,
+        "intraday_har_ols": 0.0010477612017782633
+      },
+      "represented_companies": 16,
+      "technology_samples": 9868,
+      "technology_contributions": {
+        "persistence": {
+          "absolute_loss_share": 0.5696882078736561,
+          "squared_loss_share": 0.4017441937973112
+        },
+        "training_mean": {
+          "absolute_loss_share": 0.6161898595609152,
+          "squared_loss_share": 0.5070129396404717
+        },
+        "intraday_har_ols": {
+          "absolute_loss_share": 0.6530947295990654,
+          "squared_loss_share": 0.6253653090516137
+        }
+      },
+      "nontechnology": {
+        "persistence": {
+          "n": 4766,
+          "MAE": 0.0016708082588820412,
+          "RMSE": 0.002686080813847215
+        },
+        "training_mean": {
+          "n": 4766,
+          "MAE": 0.0014401434321073096,
+          "RMSE": 0.002038530758029653
+        },
+        "intraday_har_ols": {
+          "n": 4766,
+          "MAE": 0.0007733338425180943,
+          "RMSE": 0.0011327255625265343
+        }
+      }
+    }
+  ],
+  "companies": [
+    {
+      "horizon": 5,
+      "symbol": "AAPL",
+      "model": "persistence",
+      "n": 3184,
+      "MAE": 0.0003460318054090326,
+      "RMSE": 0.0004646816552402564
+    },
+    {
+      "horizon": 5,
+      "symbol": "AAPL",
+      "model": "training_mean",
+      "n": 3184,
+      "MAE": 0.0004199538694314832,
+      "RMSE": 0.0004996642419456058
+    },
+    {
+      "horizon": 5,
+      "symbol": "AAPL",
+      "model": "intraday_har_ols",
+      "n": 3184,
+      "MAE": 0.00028140834122615684,
+      "RMSE": 0.0003744441027669349
+    },
+    {
+      "horizon": 5,
+      "symbol": "AMD",
+      "model": "persistence",
+      "n": 577,
+      "MAE": 0.0009755058321666453,
+      "RMSE": 0.0013210899400244692
+    },
+    {
+      "horizon": 5,
+      "symbol": "AMD",
+      "model": "training_mean",
+      "n": 577,
+      "MAE": 0.0014470441704804175,
+      "RMSE": 0.0017761320279010917
+    },
+    {
+      "horizon": 5,
+      "symbol": "AMD",
+      "model": "intraday_har_ols",
+      "n": 577,
+      "MAE": 0.0007931390985349965,
+      "RMSE": 0.0011025118600838954
+    },
+    {
+      "horizon": 5,
+      "symbol": "BA",
+      "model": "persistence",
+      "n": 495,
+      "MAE": 0.000940294318899389,
+      "RMSE": 0.0013613062682456775
+    },
+    {
+      "horizon": 5,
+      "symbol": "BA",
+      "model": "training_mean",
+      "n": 495,
+      "MAE": 0.0009919532611223935,
+      "RMSE": 0.0014317684748566964
+    },
+    {
+      "horizon": 5,
+      "symbol": "BA",
+      "model": "intraday_har_ols",
+      "n": 495,
+      "MAE": 0.0007247047644655224,
+      "RMSE": 0.0010675575490126353
+    },
+    {
+      "horizon": 5,
+      "symbol": "BAC",
+      "model": "persistence",
+      "n": 2220,
+      "MAE": 0.0004133280522204653,
+      "RMSE": 0.0005458667403122491
+    },
+    {
+      "horizon": 5,
+      "symbol": "BAC",
+      "model": "training_mean",
+      "n": 2220,
+      "MAE": 0.0004010438862534544,
+      "RMSE": 0.00048561948186740347
+    },
+    {
+      "horizon": 5,
+      "symbol": "BAC",
+      "model": "intraday_har_ols",
+      "n": 2220,
+      "MAE": 0.0003286733841748771,
+      "RMSE": 0.00042229639110404185
+    },
+    {
+      "horizon": 5,
+      "symbol": "CVX",
+      "model": "persistence",
+      "n": 95,
+      "MAE": 0.0004064897966667992,
+      "RMSE": 0.0005725228004609578
+    },
+    {
+      "horizon": 5,
+      "symbol": "CVX",
+      "model": "training_mean",
+      "n": 95,
+      "MAE": 0.0004800550953328508,
+      "RMSE": 0.0005315213944787273
+    },
+    {
+      "horizon": 5,
+      "symbol": "CVX",
+      "model": "intraday_har_ols",
+      "n": 95,
+      "MAE": 0.000309186260397034,
+      "RMSE": 0.0004621174486037935
+    },
+    {
+      "horizon": 5,
+      "symbol": "GE",
+      "model": "persistence",
+      "n": 756,
+      "MAE": 0.0007484950667606496,
+      "RMSE": 0.0010417878841005991
+    },
+    {
+      "horizon": 5,
+      "symbol": "GE",
+      "model": "training_mean",
+      "n": 756,
+      "MAE": 0.0009031445060758009,
+      "RMSE": 0.001341222775881263
+    },
+    {
+      "horizon": 5,
+      "symbol": "GE",
+      "model": "intraday_har_ols",
+      "n": 756,
+      "MAE": 0.0005803028526002982,
+      "RMSE": 0.0007893369344707512
+    },
+    {
+      "horizon": 5,
+      "symbol": "GOOGL",
+      "model": "persistence",
+      "n": 3118,
+      "MAE": 0.0004146055759944145,
+      "RMSE": 0.000573644200565915
+    },
+    {
+      "horizon": 5,
+      "symbol": "GOOGL",
+      "model": "training_mean",
+      "n": 3118,
+      "MAE": 0.00042492323500705544,
+      "RMSE": 0.0005694867042371087
+    },
+    {
+      "horizon": 5,
+      "symbol": "GOOGL",
+      "model": "intraday_har_ols",
+      "n": 3118,
+      "MAE": 0.00033318573566407957,
+      "RMSE": 0.0004802033409403314
+    },
+    {
+      "horizon": 5,
+      "symbol": "GS",
+      "model": "persistence",
+      "n": 29,
+      "MAE": 0.0006919693500195751,
+      "RMSE": 0.0009102788950115124
+    },
+    {
+      "horizon": 5,
+      "symbol": "GS",
+      "model": "training_mean",
+      "n": 29,
+      "MAE": 0.0005698050718321848,
+      "RMSE": 0.0007207298866115245
+    },
+    {
+      "horizon": 5,
+      "symbol": "GS",
+      "model": "intraday_har_ols",
+      "n": 29,
+      "MAE": 0.0004651114371833954,
+      "RMSE": 0.0006183944335049267
+    },
+    {
+      "horizon": 5,
+      "symbol": "JNJ",
+      "model": "persistence",
+      "n": 109,
+      "MAE": 0.0005221489490260785,
+      "RMSE": 0.0006309236762682777
+    },
+    {
+      "horizon": 5,
+      "symbol": "JNJ",
+      "model": "training_mean",
+      "n": 109,
+      "MAE": 0.0004673038251512388,
+      "RMSE": 0.0005927936947616698
+    },
+    {
+      "horizon": 5,
+      "symbol": "JNJ",
+      "model": "intraday_har_ols",
+      "n": 109,
+      "MAE": 0.0004305289801110711,
+      "RMSE": 0.0005208194097090273
+    },
+    {
+      "horizon": 5,
+      "symbol": "JPM",
+      "model": "persistence",
+      "n": 242,
+      "MAE": 0.00042077180171910334,
+      "RMSE": 0.0005357053703261085
+    },
+    {
+      "horizon": 5,
+      "symbol": "JPM",
+      "model": "training_mean",
+      "n": 242,
+      "MAE": 0.00036121541126332013,
+      "RMSE": 0.0004343238621319781
+    },
+    {
+      "horizon": 5,
+      "symbol": "JPM",
+      "model": "intraday_har_ols",
+      "n": 242,
+      "MAE": 0.0002915631287171914,
+      "RMSE": 0.00036738332316070137
+    },
+    {
+      "horizon": 5,
+      "symbol": "LLY",
+      "model": "persistence",
+      "n": 30,
+      "MAE": 0.0011362782578043325,
+      "RMSE": 0.0014507411147106127
+    },
+    {
+      "horizon": 5,
+      "symbol": "LLY",
+      "model": "training_mean",
+      "n": 30,
+      "MAE": 0.0012621082244182128,
+      "RMSE": 0.0015089084411870435
+    },
+    {
+      "horizon": 5,
+      "symbol": "LLY",
+      "model": "intraday_har_ols",
+      "n": 30,
+      "MAE": 0.0008171017237088588,
+      "RMSE": 0.0010531309879964446
+    },
+    {
+      "horizon": 5,
+      "symbol": "MRK",
+      "model": "persistence",
+      "n": 296,
+      "MAE": 0.0009349036456654094,
+      "RMSE": 0.0013470787113170034
+    },
+    {
+      "horizon": 5,
+      "symbol": "MRK",
+      "model": "training_mean",
+      "n": 296,
+      "MAE": 0.0012161081830140042,
+      "RMSE": 0.00186107937899709
+    },
+    {
+      "horizon": 5,
+      "symbol": "MRK",
+      "model": "intraday_har_ols",
+      "n": 296,
+      "MAE": 0.0007301665923126151,
+      "RMSE": 0.0010367158519500375
+    },
+    {
+      "horizon": 5,
+      "symbol": "MS",
+      "model": "persistence",
+      "n": 157,
+      "MAE": 0.000634440777263902,
+      "RMSE": 0.0008856991398081747
+    },
+    {
+      "horizon": 5,
+      "symbol": "MS",
+      "model": "training_mean",
+      "n": 157,
+      "MAE": 0.0006192752433147827,
+      "RMSE": 0.000858280524561708
+    },
+    {
+      "horizon": 5,
+      "symbol": "MS",
+      "model": "intraday_har_ols",
+      "n": 157,
+      "MAE": 0.0005146578739373921,
+      "RMSE": 0.0007155936942110071
+    },
+    {
+      "horizon": 5,
+      "symbol": "MSFT",
+      "model": "persistence",
+      "n": 2664,
+      "MAE": 0.0003946732705988552,
+      "RMSE": 0.0005460178550587128
+    },
+    {
+      "horizon": 5,
+      "symbol": "MSFT",
+      "model": "training_mean",
+      "n": 2664,
+      "MAE": 0.00043550726470782566,
+      "RMSE": 0.0005929424533363159
+    },
+    {
+      "horizon": 5,
+      "symbol": "MSFT",
+      "model": "intraday_har_ols",
+      "n": 2664,
+      "MAE": 0.0003210220789784862,
+      "RMSE": 0.0004713599599185417
+    },
+    {
+      "horizon": 5,
+      "symbol": "NVDA",
+      "model": "persistence",
+      "n": 3184,
+      "MAE": 0.00048736097449876277,
+      "RMSE": 0.0006858539678195002
+    },
+    {
+      "horizon": 5,
+      "symbol": "NVDA",
+      "model": "training_mean",
+      "n": 3184,
+      "MAE": 0.0004408164794865076,
+      "RMSE": 0.0006201596946486999
+    },
+    {
+      "horizon": 5,
+      "symbol": "NVDA",
+      "model": "intraday_har_ols",
+      "n": 3184,
+      "MAE": 0.00036909227085699255,
+      "RMSE": 0.0005329706767096125
+    },
+    {
+      "horizon": 5,
+      "symbol": "OXY",
+      "model": "persistence",
+      "n": 1535,
+      "MAE": 0.0005119381801697039,
+      "RMSE": 0.0006797979477161036
+    },
+    {
+      "horizon": 5,
+      "symbol": "OXY",
+      "model": "training_mean",
+      "n": 1535,
+      "MAE": 0.00045322853259666134,
+      "RMSE": 0.0006122248432256504
+    },
+    {
+      "horizon": 5,
+      "symbol": "OXY",
+      "model": "intraday_har_ols",
+      "n": 1535,
+      "MAE": 0.00038781320543054484,
+      "RMSE": 0.000502497473871806
+    },
+    {
+      "horizon": 5,
+      "symbol": "PFE",
+      "model": "persistence",
+      "n": 501,
+      "MAE": 0.00043590547275782263,
+      "RMSE": 0.0005426358679093651
+    },
+    {
+      "horizon": 5,
+      "symbol": "PFE",
+      "model": "training_mean",
+      "n": 501,
+      "MAE": 0.0003970200943877525,
+      "RMSE": 0.0005009917028202062
+    },
+    {
+      "horizon": 5,
+      "symbol": "PFE",
+      "model": "intraday_har_ols",
+      "n": 501,
+      "MAE": 0.00035023541252422415,
+      "RMSE": 0.00043540648698660317
+    },
+    {
+      "horizon": 5,
+      "symbol": "RTX",
+      "model": "persistence",
+      "n": 85,
+      "MAE": 0.0016245760572274133,
+      "RMSE": 0.0022648071185430744
+    },
+    {
+      "horizon": 5,
+      "symbol": "RTX",
+      "model": "training_mean",
+      "n": 85,
+      "MAE": 0.0017010719163853922,
+      "RMSE": 0.0021222538877562246
+    },
+    {
+      "horizon": 5,
+      "symbol": "RTX",
+      "model": "intraday_har_ols",
+      "n": 85,
+      "MAE": 0.000989458333210012,
+      "RMSE": 0.0013306043913050094
+    },
+    {
+      "horizon": 5,
+      "symbol": "SLB",
+      "model": "persistence",
+      "n": 1978,
+      "MAE": 0.0006707648986340714,
+      "RMSE": 0.0008800285245204888
+    },
+    {
+      "horizon": 5,
+      "symbol": "SLB",
+      "model": "training_mean",
+      "n": 1978,
+      "MAE": 0.0006721514787248363,
+      "RMSE": 0.0009417926608890485
+    },
+    {
+      "horizon": 5,
+      "symbol": "SLB",
+      "model": "intraday_har_ols",
+      "n": 1978,
+      "MAE": 0.0005238520690160459,
+      "RMSE": 0.0006993343144478175
+    },
+    {
+      "horizon": 5,
+      "symbol": "V",
+      "model": "persistence",
+      "n": 1149,
+      "MAE": 0.00040071660127015055,
+      "RMSE": 0.0005417741807228031
+    },
+    {
+      "horizon": 5,
+      "symbol": "V",
+      "model": "training_mean",
+      "n": 1149,
+      "MAE": 0.00043612409161844246,
+      "RMSE": 0.0005207310532288113
+    },
+    {
+      "horizon": 5,
+      "symbol": "V",
+      "model": "intraday_har_ols",
+      "n": 1149,
+      "MAE": 0.00031061191286700597,
+      "RMSE": 0.00040153511930615546
+    },
+    {
+      "horizon": 5,
+      "symbol": "XOM",
+      "model": "persistence",
+      "n": 73,
+      "MAE": 0.0006886768388126358,
+      "RMSE": 0.0008433126224170975
+    },
+    {
+      "horizon": 5,
+      "symbol": "XOM",
+      "model": "training_mean",
+      "n": 73,
+      "MAE": 0.0010067782150345013,
+      "RMSE": 0.0012619243698743805
+    },
+    {
+      "horizon": 5,
+      "symbol": "XOM",
+      "model": "intraday_har_ols",
+      "n": 73,
+      "MAE": 0.0006016410865655317,
+      "RMSE": 0.0007434914779074999
+    },
+    {
+      "horizon": 15,
+      "symbol": "AAPL",
+      "model": "persistence",
+      "n": 3074,
+      "MAE": 0.0004046408658687393,
+      "RMSE": 0.0005297734683642491
+    },
+    {
+      "horizon": 15,
+      "symbol": "AAPL",
+      "model": "training_mean",
+      "n": 3074,
+      "MAE": 0.0006358303790803409,
+      "RMSE": 0.0007282727277917436
+    },
+    {
+      "horizon": 15,
+      "symbol": "AAPL",
+      "model": "intraday_har_ols",
+      "n": 3074,
+      "MAE": 0.00035680463802720296,
+      "RMSE": 0.00045039271989218344
+    },
+    {
+      "horizon": 15,
+      "symbol": "AMD",
+      "model": "persistence",
+      "n": 469,
+      "MAE": 0.0012539974237373386,
+      "RMSE": 0.0016464944602435528
+    },
+    {
+      "horizon": 15,
+      "symbol": "AMD",
+      "model": "training_mean",
+      "n": 469,
+      "MAE": 0.0025200231747374694,
+      "RMSE": 0.0028377629366236777
+    },
+    {
+      "horizon": 15,
+      "symbol": "AMD",
+      "model": "intraday_har_ols",
+      "n": 469,
+      "MAE": 0.001146280441142395,
+      "RMSE": 0.0015397769172977404
+    },
+    {
+      "horizon": 15,
+      "symbol": "BA",
+      "model": "persistence",
+      "n": 394,
+      "MAE": 0.001301725899396639,
+      "RMSE": 0.0018284552308164583
+    },
+    {
+      "horizon": 15,
+      "symbol": "BA",
+      "model": "training_mean",
+      "n": 394,
+      "MAE": 0.0018640170304406014,
+      "RMSE": 0.0023418300203647767
+    },
+    {
+      "horizon": 15,
+      "symbol": "BA",
+      "model": "intraday_har_ols",
+      "n": 394,
+      "MAE": 0.0010726301462025405,
+      "RMSE": 0.0015447616237793628
+    },
+    {
+      "horizon": 15,
+      "symbol": "BAC",
+      "model": "persistence",
+      "n": 2064,
+      "MAE": 0.000498199519301104,
+      "RMSE": 0.0006600173564500192
+    },
+    {
+      "horizon": 15,
+      "symbol": "BAC",
+      "model": "training_mean",
+      "n": 2064,
+      "MAE": 0.0005417573782505627,
+      "RMSE": 0.0006428166527699436
+    },
+    {
+      "horizon": 15,
+      "symbol": "BAC",
+      "model": "intraday_har_ols",
+      "n": 2064,
+      "MAE": 0.0004032948733377725,
+      "RMSE": 0.000509655306420849
+    },
+    {
+      "horizon": 15,
+      "symbol": "CVX",
+      "model": "persistence",
+      "n": 65,
+      "MAE": 0.0003417265353465783,
+      "RMSE": 0.0004187921152708988
+    },
+    {
+      "horizon": 15,
+      "symbol": "CVX",
+      "model": "training_mean",
+      "n": 65,
+      "MAE": 0.0006332112049128746,
+      "RMSE": 0.0007034413898173553
+    },
+    {
+      "horizon": 15,
+      "symbol": "CVX",
+      "model": "intraday_har_ols",
+      "n": 65,
+      "MAE": 0.0002782439693930561,
+      "RMSE": 0.00038760346010946754
+    },
+    {
+      "horizon": 15,
+      "symbol": "GE",
+      "model": "persistence",
+      "n": 623,
+      "MAE": 0.00103579828628072,
+      "RMSE": 0.0012774182098367897
+    },
+    {
+      "horizon": 15,
+      "symbol": "GE",
+      "model": "training_mean",
+      "n": 623,
+      "MAE": 0.0015006850014855778,
+      "RMSE": 0.002186878576177664
+    },
+    {
+      "horizon": 15,
+      "symbol": "GE",
+      "model": "intraday_har_ols",
+      "n": 623,
+      "MAE": 0.0007523151362696681,
+      "RMSE": 0.0009751630330219486
+    },
+    {
+      "horizon": 15,
+      "symbol": "GOOGL",
+      "model": "persistence",
+      "n": 2998,
+      "MAE": 0.00048674543031445656,
+      "RMSE": 0.0007170154836812622
+    },
+    {
+      "horizon": 15,
+      "symbol": "GOOGL",
+      "model": "training_mean",
+      "n": 2998,
+      "MAE": 0.0006150456173399549,
+      "RMSE": 0.0007856247164862853
+    },
+    {
+      "horizon": 15,
+      "symbol": "GOOGL",
+      "model": "intraday_har_ols",
+      "n": 2998,
+      "MAE": 0.0004174893086773484,
+      "RMSE": 0.0006170217566625205
+    },
+    {
+      "horizon": 15,
+      "symbol": "GS",
+      "model": "persistence",
+      "n": 19,
+      "MAE": 0.0005616587313018695,
+      "RMSE": 0.0007521922076847414
+    },
+    {
+      "horizon": 15,
+      "symbol": "GS",
+      "model": "training_mean",
+      "n": 19,
+      "MAE": 0.0010264304737262378,
+      "RMSE": 0.0011174416381727495
+    },
+    {
+      "horizon": 15,
+      "symbol": "GS",
+      "model": "intraday_har_ols",
+      "n": 19,
+      "MAE": 0.0003762368425810603,
+      "RMSE": 0.0005293345225287135
+    },
+    {
+      "horizon": 15,
+      "symbol": "JNJ",
+      "model": "persistence",
+      "n": 85,
+      "MAE": 0.0005089127276533695,
+      "RMSE": 0.0006307672550064306
+    },
+    {
+      "horizon": 15,
+      "symbol": "JNJ",
+      "model": "training_mean",
+      "n": 85,
+      "MAE": 0.0006523888072245325,
+      "RMSE": 0.0007805296208924619
+    },
+    {
+      "horizon": 15,
+      "symbol": "JNJ",
+      "model": "intraday_har_ols",
+      "n": 85,
+      "MAE": 0.0004826471447601743,
+      "RMSE": 0.0005736980615638419
+    },
+    {
+      "horizon": 15,
+      "symbol": "JPM",
+      "model": "persistence",
+      "n": 210,
+      "MAE": 0.0003618571027240464,
+      "RMSE": 0.00042629391407286347
+    },
+    {
+      "horizon": 15,
+      "symbol": "JPM",
+      "model": "training_mean",
+      "n": 210,
+      "MAE": 0.00046585810944146374,
+      "RMSE": 0.0005494894559974256
+    },
+    {
+      "horizon": 15,
+      "symbol": "JPM",
+      "model": "intraday_har_ols",
+      "n": 210,
+      "MAE": 0.000259196372706765,
+      "RMSE": 0.0003137227654831227
+    },
+    {
+      "horizon": 15,
+      "symbol": "LLY",
+      "model": "persistence",
+      "n": 20,
+      "MAE": 0.0011236040835010674,
+      "RMSE": 0.0011601669643102341
+    },
+    {
+      "horizon": 15,
+      "symbol": "LLY",
+      "model": "training_mean",
+      "n": 20,
+      "MAE": 0.0023242258300282953,
+      "RMSE": 0.002392539080943024
+    },
+    {
+      "horizon": 15,
+      "symbol": "LLY",
+      "model": "intraday_har_ols",
+      "n": 20,
+      "MAE": 0.0009573230842672009,
+      "RMSE": 0.0011709670223341467
+    },
+    {
+      "horizon": 15,
+      "symbol": "MRK",
+      "model": "persistence",
+      "n": 196,
+      "MAE": 0.0013176068406069276,
+      "RMSE": 0.0018982385261760632
+    },
+    {
+      "horizon": 15,
+      "symbol": "MRK",
+      "model": "training_mean",
+      "n": 196,
+      "MAE": 0.002244067029788444,
+      "RMSE": 0.0032289824842538875
+    },
+    {
+      "horizon": 15,
+      "symbol": "MRK",
+      "model": "intraday_har_ols",
+      "n": 196,
+      "MAE": 0.001066289306716408,
+      "RMSE": 0.0014426008558037064
+    },
+    {
+      "horizon": 15,
+      "symbol": "MS",
+      "model": "persistence",
+      "n": 100,
+      "MAE": 0.001031737074124983,
+      "RMSE": 0.0012596638857237108
+    },
+    {
+      "horizon": 15,
+      "symbol": "MS",
+      "model": "training_mean",
+      "n": 100,
+      "MAE": 0.0009553016168181441,
+      "RMSE": 0.001242700898716131
+    },
+    {
+      "horizon": 15,
+      "symbol": "MS",
+      "model": "intraday_har_ols",
+      "n": 100,
+      "MAE": 0.0007253952064940002,
+      "RMSE": 0.0008890771147437362
+    },
+    {
+      "horizon": 15,
+      "symbol": "MSFT",
+      "model": "persistence",
+      "n": 2523,
+      "MAE": 0.00046750056067582974,
+      "RMSE": 0.0006659807784972534
+    },
+    {
+      "horizon": 15,
+      "symbol": "MSFT",
+      "model": "training_mean",
+      "n": 2523,
+      "MAE": 0.0006342838092620514,
+      "RMSE": 0.0008293960779325909
+    },
+    {
+      "horizon": 15,
+      "symbol": "MSFT",
+      "model": "intraday_har_ols",
+      "n": 2523,
+      "MAE": 0.00041104236308880167,
+      "RMSE": 0.000587439403559171
+    },
+    {
+      "horizon": 15,
+      "symbol": "NVDA",
+      "model": "persistence",
+      "n": 3074,
+      "MAE": 0.0005674897427927796,
+      "RMSE": 0.0007591794297344045
+    },
+    {
+      "horizon": 15,
+      "symbol": "NVDA",
+      "model": "training_mean",
+      "n": 3074,
+      "MAE": 0.0006294346714735368,
+      "RMSE": 0.0008623527763938981
+    },
+    {
+      "horizon": 15,
+      "symbol": "NVDA",
+      "model": "intraday_har_ols",
+      "n": 3074,
+      "MAE": 0.0004653301092630131,
+      "RMSE": 0.0006674383114847126
+    },
+    {
+      "horizon": 15,
+      "symbol": "OXY",
+      "model": "persistence",
+      "n": 1381,
+      "MAE": 0.0006280026305021483,
+      "RMSE": 0.0007855731126895419
+    },
+    {
+      "horizon": 15,
+      "symbol": "OXY",
+      "model": "training_mean",
+      "n": 1381,
+      "MAE": 0.00064554574234586,
+      "RMSE": 0.0008622615850586007
+    },
+    {
+      "horizon": 15,
+      "symbol": "OXY",
+      "model": "intraday_har_ols",
+      "n": 1381,
+      "MAE": 0.00045275221274120346,
+      "RMSE": 0.0005810472475430156
+    },
+    {
+      "horizon": 15,
+      "symbol": "PFE",
+      "model": "persistence",
+      "n": 393,
+      "MAE": 0.00055122679418432,
+      "RMSE": 0.0007324967066218236
+    },
+    {
+      "horizon": 15,
+      "symbol": "PFE",
+      "model": "training_mean",
+      "n": 393,
+      "MAE": 0.0005212928707337368,
+      "RMSE": 0.0006847580380358779
+    },
+    {
+      "horizon": 15,
+      "symbol": "PFE",
+      "model": "intraday_har_ols",
+      "n": 393,
+      "MAE": 0.0004489722988129547,
+      "RMSE": 0.0006245847673713957
+    },
+    {
+      "horizon": 15,
+      "symbol": "RTX",
+      "model": "persistence",
+      "n": 60,
+      "MAE": 0.0024875804682038794,
+      "RMSE": 0.0036591282149675596
+    },
+    {
+      "horizon": 15,
+      "symbol": "RTX",
+      "model": "training_mean",
+      "n": 60,
+      "MAE": 0.00310394307139739,
+      "RMSE": 0.0033036794426018687
+    },
+    {
+      "horizon": 15,
+      "symbol": "RTX",
+      "model": "intraday_har_ols",
+      "n": 60,
+      "MAE": 0.0012446829674421904,
+      "RMSE": 0.0015007370043932128
+    },
+    {
+      "horizon": 15,
+      "symbol": "SLB",
+      "model": "persistence",
+      "n": 1804,
+      "MAE": 0.000847711250458161,
+      "RMSE": 0.0011030159264829298
+    },
+    {
+      "horizon": 15,
+      "symbol": "SLB",
+      "model": "training_mean",
+      "n": 1804,
+      "MAE": 0.0010709836616196067,
+      "RMSE": 0.0014425749606700262
+    },
+    {
+      "horizon": 15,
+      "symbol": "SLB",
+      "model": "intraday_har_ols",
+      "n": 1804,
+      "MAE": 0.0006937949108661674,
+      "RMSE": 0.0009108854345518233
+    },
+    {
+      "horizon": 15,
+      "symbol": "V",
+      "model": "persistence",
+      "n": 1017,
+      "MAE": 0.00043043566862074927,
+      "RMSE": 0.0005854661860834324
+    },
+    {
+      "horizon": 15,
+      "symbol": "V",
+      "model": "training_mean",
+      "n": 1017,
+      "MAE": 0.0006514794763632212,
+      "RMSE": 0.0007624746786107254
+    },
+    {
+      "horizon": 15,
+      "symbol": "V",
+      "model": "intraday_har_ols",
+      "n": 1017,
+      "MAE": 0.00037308156187990473,
+      "RMSE": 0.0004816513058047956
+    },
+    {
+      "horizon": 15,
+      "symbol": "XOM",
+      "model": "persistence",
+      "n": 34,
+      "MAE": 0.0004974765196585713,
+      "RMSE": 0.000750247142592429
+    },
+    {
+      "horizon": 15,
+      "symbol": "XOM",
+      "model": "training_mean",
+      "n": 34,
+      "MAE": 0.001428119278501361,
+      "RMSE": 0.0019101464399779121
+    },
+    {
+      "horizon": 15,
+      "symbol": "XOM",
+      "model": "intraday_har_ols",
+      "n": 34,
+      "MAE": 0.0008647590525109633,
+      "RMSE": 0.001071655927893431
+    },
+    {
+      "horizon": 30,
+      "symbol": "AAPL",
+      "model": "persistence",
+      "n": 2909,
+      "MAE": 0.00048231173652647254,
+      "RMSE": 0.0006237523361367677
+    },
+    {
+      "horizon": 30,
+      "symbol": "AAPL",
+      "model": "training_mean",
+      "n": 2909,
+      "MAE": 0.0008446879168604186,
+      "RMSE": 0.0009494968139674403
+    },
+    {
+      "horizon": 30,
+      "symbol": "AAPL",
+      "model": "intraday_har_ols",
+      "n": 2909,
+      "MAE": 0.00043357536965715076,
+      "RMSE": 0.0005432442952331109
+    },
+    {
+      "horizon": 30,
+      "symbol": "AMD",
+      "model": "persistence",
+      "n": 356,
+      "MAE": 0.0015665612374087766,
+      "RMSE": 0.0019228992629860629
+    },
+    {
+      "horizon": 30,
+      "symbol": "AMD",
+      "model": "training_mean",
+      "n": 356,
+      "MAE": 0.003429144116719588,
+      "RMSE": 0.003695053251017168
+    },
+    {
+      "horizon": 30,
+      "symbol": "AMD",
+      "model": "intraday_har_ols",
+      "n": 356,
+      "MAE": 0.0014602072720184167,
+      "RMSE": 0.0018366540075053439
+    },
+    {
+      "horizon": 30,
+      "symbol": "BA",
+      "model": "persistence",
+      "n": 265,
+      "MAE": 0.0020787128173993938,
+      "RMSE": 0.002674553633237491
+    },
+    {
+      "horizon": 30,
+      "symbol": "BA",
+      "model": "training_mean",
+      "n": 265,
+      "MAE": 0.0029863598027119456,
+      "RMSE": 0.0035203555766451194
+    },
+    {
+      "horizon": 30,
+      "symbol": "BA",
+      "model": "intraday_har_ols",
+      "n": 265,
+      "MAE": 0.0016791336532805457,
+      "RMSE": 0.0023406622317792784
+    },
+    {
+      "horizon": 30,
+      "symbol": "BAC",
+      "model": "persistence",
+      "n": 1853,
+      "MAE": 0.000613371159027432,
+      "RMSE": 0.0007746210896816656
+    },
+    {
+      "horizon": 30,
+      "symbol": "BAC",
+      "model": "training_mean",
+      "n": 1853,
+      "MAE": 0.0006566224695915138,
+      "RMSE": 0.0007691824931107712
+    },
+    {
+      "horizon": 30,
+      "symbol": "BAC",
+      "model": "intraday_har_ols",
+      "n": 1853,
+      "MAE": 0.0004546874040129068,
+      "RMSE": 0.0005714779659638734
+    },
+    {
+      "horizon": 30,
+      "symbol": "CVX",
+      "model": "persistence",
+      "n": 33,
+      "MAE": 0.0005478909186512671,
+      "RMSE": 0.0006729640604833968
+    },
+    {
+      "horizon": 30,
+      "symbol": "CVX",
+      "model": "training_mean",
+      "n": 33,
+      "MAE": 0.0009365806896905168,
+      "RMSE": 0.0010239234554734454
+    },
+    {
+      "horizon": 30,
+      "symbol": "CVX",
+      "model": "intraday_har_ols",
+      "n": 33,
+      "MAE": 0.00026905976346324996,
+      "RMSE": 0.00042070505902128873
+    },
+    {
+      "horizon": 30,
+      "symbol": "GE",
+      "model": "persistence",
+      "n": 492,
+      "MAE": 0.0012334934267387698,
+      "RMSE": 0.0015760694593034857
+    },
+    {
+      "horizon": 30,
+      "symbol": "GE",
+      "model": "training_mean",
+      "n": 492,
+      "MAE": 0.002010917649815715,
+      "RMSE": 0.002942980825462667
+    },
+    {
+      "horizon": 30,
+      "symbol": "GE",
+      "model": "intraday_har_ols",
+      "n": 492,
+      "MAE": 0.0009020985061396206,
+      "RMSE": 0.0011403137886705909
+    },
+    {
+      "horizon": 30,
+      "symbol": "GOOGL",
+      "model": "persistence",
+      "n": 2818,
+      "MAE": 0.0006476667374316608,
+      "RMSE": 0.0009287482479292778
+    },
+    {
+      "horizon": 30,
+      "symbol": "GOOGL",
+      "model": "training_mean",
+      "n": 2818,
+      "MAE": 0.0007969833052382134,
+      "RMSE": 0.0009927121824499967
+    },
+    {
+      "horizon": 30,
+      "symbol": "GOOGL",
+      "model": "intraday_har_ols",
+      "n": 2818,
+      "MAE": 0.0005222469714260252,
+      "RMSE": 0.0007726484091987478
+    },
+    {
+      "horizon": 30,
+      "symbol": "GS",
+      "model": "persistence",
+      "n": 4,
+      "MAE": 0.001623470502913919,
+      "RMSE": 0.0016249061594938226
+    },
+    {
+      "horizon": 30,
+      "symbol": "GS",
+      "model": "training_mean",
+      "n": 4,
+      "MAE": 0.001193969596872151,
+      "RMSE": 0.0011953465080879356
+    },
+    {
+      "horizon": 30,
+      "symbol": "GS",
+      "model": "intraday_har_ols",
+      "n": 4,
+      "MAE": 0.0003332797465876512,
+      "RMSE": 0.00033887330842192174
+    },
+    {
+      "horizon": 30,
+      "symbol": "JNJ",
+      "model": "persistence",
+      "n": 64,
+      "MAE": 0.0008129799752066395,
+      "RMSE": 0.0009506294898215771
+    },
+    {
+      "horizon": 30,
+      "symbol": "JNJ",
+      "model": "training_mean",
+      "n": 64,
+      "MAE": 0.0007647901863363939,
+      "RMSE": 0.0008967063197643718
+    },
+    {
+      "horizon": 30,
+      "symbol": "JNJ",
+      "model": "intraday_har_ols",
+      "n": 64,
+      "MAE": 0.00046061683536631004,
+      "RMSE": 0.0005506663318132621
+    },
+    {
+      "horizon": 30,
+      "symbol": "JPM",
+      "model": "persistence",
+      "n": 172,
+      "MAE": 0.00029668730252913896,
+      "RMSE": 0.000343983651172471
+    },
+    {
+      "horizon": 30,
+      "symbol": "JPM",
+      "model": "training_mean",
+      "n": 172,
+      "MAE": 0.0005606835685529839,
+      "RMSE": 0.0006682912878527126
+    },
+    {
+      "horizon": 30,
+      "symbol": "JPM",
+      "model": "intraday_har_ols",
+      "n": 172,
+      "MAE": 0.00022544840285037697,
+      "RMSE": 0.00027830041750611593
+    },
+    {
+      "horizon": 30,
+      "symbol": "LLY",
+      "model": "persistence",
+      "n": 5,
+      "MAE": 6.468984342119111e-05,
+      "RMSE": 8.007177744253179e-05
+    },
+    {
+      "horizon": 30,
+      "symbol": "LLY",
+      "model": "training_mean",
+      "n": 5,
+      "MAE": 0.0033129104538948077,
+      "RMSE": 0.0033132043993189396
+    },
+    {
+      "horizon": 30,
+      "symbol": "LLY",
+      "model": "intraday_har_ols",
+      "n": 5,
+      "MAE": 0.0015617116119417066,
+      "RMSE": 0.0015635544528838838
+    },
+    {
+      "horizon": 30,
+      "symbol": "MRK",
+      "model": "persistence",
+      "n": 80,
+      "MAE": 0.0014583395422595236,
+      "RMSE": 0.0019260078908829323
+    },
+    {
+      "horizon": 30,
+      "symbol": "MRK",
+      "model": "training_mean",
+      "n": 80,
+      "MAE": 0.0040805298461174715,
+      "RMSE": 0.005055616585637143
+    },
+    {
+      "horizon": 30,
+      "symbol": "MRK",
+      "model": "intraday_har_ols",
+      "n": 80,
+      "MAE": 0.001162846560797518,
+      "RMSE": 0.0015190813163443208
+    },
+    {
+      "horizon": 30,
+      "symbol": "MS",
+      "model": "persistence",
+      "n": 41,
+      "MAE": 0.0014292715574798396,
+      "RMSE": 0.0015777145769527024
+    },
+    {
+      "horizon": 30,
+      "symbol": "MS",
+      "model": "training_mean",
+      "n": 41,
+      "MAE": 0.0016070718430565055,
+      "RMSE": 0.0017465811059202661
+    },
+    {
+      "horizon": 30,
+      "symbol": "MS",
+      "model": "intraday_har_ols",
+      "n": 41,
+      "MAE": 0.0007174252498672288,
+      "RMSE": 0.0008706927222244334
+    },
+    {
+      "horizon": 30,
+      "symbol": "MSFT",
+      "model": "persistence",
+      "n": 2355,
+      "MAE": 0.0005806201301485453,
+      "RMSE": 0.000819251138722584
+    },
+    {
+      "horizon": 30,
+      "symbol": "MSFT",
+      "model": "training_mean",
+      "n": 2355,
+      "MAE": 0.0008357410784904723,
+      "RMSE": 0.0010631222433510326
+    },
+    {
+      "horizon": 30,
+      "symbol": "MSFT",
+      "model": "intraday_har_ols",
+      "n": 2355,
+      "MAE": 0.0005034017387736275,
+      "RMSE": 0.0006959326647957724
+    },
+    {
+      "horizon": 30,
+      "symbol": "NVDA",
+      "model": "persistence",
+      "n": 2909,
+      "MAE": 0.0007140853672121129,
+      "RMSE": 0.0009501242705895012
+    },
+    {
+      "horizon": 30,
+      "symbol": "NVDA",
+      "model": "training_mean",
+      "n": 2909,
+      "MAE": 0.0007745138299522637,
+      "RMSE": 0.001075269023200029
+    },
+    {
+      "horizon": 30,
+      "symbol": "NVDA",
+      "model": "intraday_har_ols",
+      "n": 2909,
+      "MAE": 0.0005669066873388746,
+      "RMSE": 0.0008277450671003817
+    },
+    {
+      "horizon": 30,
+      "symbol": "OXY",
+      "model": "persistence",
+      "n": 1166,
+      "MAE": 0.0007421313517008359,
+      "RMSE": 0.0009563347705306316
+    },
+    {
+      "horizon": 30,
+      "symbol": "OXY",
+      "model": "training_mean",
+      "n": 1166,
+      "MAE": 0.0008292578043080701,
+      "RMSE": 0.0011106935162001114
+    },
+    {
+      "horizon": 30,
+      "symbol": "OXY",
+      "model": "intraday_har_ols",
+      "n": 1166,
+      "MAE": 0.0004756745544164446,
+      "RMSE": 0.0006224932199797526
+    },
+    {
+      "horizon": 30,
+      "symbol": "PFE",
+      "model": "persistence",
+      "n": 257,
+      "MAE": 0.0008835583989878598,
+      "RMSE": 0.0011487027203587433
+    },
+    {
+      "horizon": 30,
+      "symbol": "PFE",
+      "model": "training_mean",
+      "n": 257,
+      "MAE": 0.0006372829271197931,
+      "RMSE": 0.00081770707031881
+    },
+    {
+      "horizon": 30,
+      "symbol": "PFE",
+      "model": "intraday_har_ols",
+      "n": 257,
+      "MAE": 0.0006077370622051234,
+      "RMSE": 0.0008557450412792566
+    },
+    {
+      "horizon": 30,
+      "symbol": "RTX",
+      "model": "persistence",
+      "n": 31,
+      "MAE": 0.0059247096207121425,
+      "RMSE": 0.006041069246840975
+    },
+    {
+      "horizon": 30,
+      "symbol": "RTX",
+      "model": "training_mean",
+      "n": 31,
+      "MAE": 0.004672607987387212,
+      "RMSE": 0.0047742163505051435
+    },
+    {
+      "horizon": 30,
+      "symbol": "RTX",
+      "model": "intraday_har_ols",
+      "n": 31,
+      "MAE": 0.0013714481771756634,
+      "RMSE": 0.0017430041546153015
+    },
+    {
+      "horizon": 30,
+      "symbol": "SLB",
+      "model": "persistence",
+      "n": 1576,
+      "MAE": 0.0010474597531986137,
+      "RMSE": 0.0013922396451366437
+    },
+    {
+      "horizon": 30,
+      "symbol": "SLB",
+      "model": "training_mean",
+      "n": 1576,
+      "MAE": 0.0014909319800441938,
+      "RMSE": 0.0019870564946180636
+    },
+    {
+      "horizon": 30,
+      "symbol": "SLB",
+      "model": "intraday_har_ols",
+      "n": 1576,
+      "MAE": 0.0008290889332870405,
+      "RMSE": 0.0010982132798056194
+    },
+    {
+      "horizon": 30,
+      "symbol": "V",
+      "model": "persistence",
+      "n": 839,
+      "MAE": 0.000516571259865095,
+      "RMSE": 0.0007029999196279866
+    },
+    {
+      "horizon": 30,
+      "symbol": "V",
+      "model": "training_mean",
+      "n": 839,
+      "MAE": 0.000862890895419859,
+      "RMSE": 0.000994944449457896
+    },
+    {
+      "horizon": 30,
+      "symbol": "V",
+      "model": "intraday_har_ols",
+      "n": 839,
+      "MAE": 0.0004248286954740027,
+      "RMSE": 0.00053917899928325
+    },
+    {
+      "horizon": 30,
+      "symbol": "XOM",
+      "model": "persistence",
+      "n": 4,
+      "MAE": 0.0005718059761811699,
+      "RMSE": 0.0005783240255802696
+    },
+    {
+      "horizon": 30,
+      "symbol": "XOM",
+      "model": "training_mean",
+      "n": 4,
+      "MAE": 0.00048412149395039253,
+      "RMSE": 0.0004899108545420837
+    },
+    {
+      "horizon": 30,
+      "symbol": "XOM",
+      "model": "intraday_har_ols",
+      "n": 4,
+      "MAE": 0.0005977154519286157,
+      "RMSE": 0.000602399633860872
+    },
+    {
+      "horizon": 60,
+      "symbol": "AAPL",
+      "model": "persistence",
+      "n": 2579,
+      "MAE": 0.0007977395573822108,
+      "RMSE": 0.001052223263776912
+    },
+    {
+      "horizon": 60,
+      "symbol": "AAPL",
+      "model": "training_mean",
+      "n": 2579,
+      "MAE": 0.0010977162961097046,
+      "RMSE": 0.001224477984281737
+    },
+    {
+      "horizon": 60,
+      "symbol": "AAPL",
+      "model": "intraday_har_ols",
+      "n": 2579,
+      "MAE": 0.0005715264252948035,
+      "RMSE": 0.00069579749541525
+    },
+    {
+      "horizon": 60,
+      "symbol": "AMD",
+      "model": "persistence",
+      "n": 196,
+      "MAE": 0.002460313274161542,
+      "RMSE": 0.0031331031881942258
+    },
+    {
+      "horizon": 60,
+      "symbol": "AMD",
+      "model": "training_mean",
+      "n": 196,
+      "MAE": 0.0045297606362965604,
+      "RMSE": 0.0046806211883724394
+    },
+    {
+      "horizon": 60,
+      "symbol": "AMD",
+      "model": "intraday_har_ols",
+      "n": 196,
+      "MAE": 0.0023169348120664415,
+      "RMSE": 0.002746122111012893
+    },
+    {
+      "horizon": 60,
+      "symbol": "BA",
+      "model": "persistence",
+      "n": 117,
+      "MAE": 0.0086520726583074,
+      "RMSE": 0.011453803688802486
+    },
+    {
+      "horizon": 60,
+      "symbol": "BA",
+      "model": "training_mean",
+      "n": 117,
+      "MAE": 0.005018058031408502,
+      "RMSE": 0.005331524153908633
+    },
+    {
+      "horizon": 60,
+      "symbol": "BA",
+      "model": "intraday_har_ols",
+      "n": 117,
+      "MAE": 0.002957972199695371,
+      "RMSE": 0.0035700514888329523
+    },
+    {
+      "horizon": 60,
+      "symbol": "BAC",
+      "model": "persistence",
+      "n": 1484,
+      "MAE": 0.0008544905224813507,
+      "RMSE": 0.0011523279093725626
+    },
+    {
+      "horizon": 60,
+      "symbol": "BAC",
+      "model": "training_mean",
+      "n": 1484,
+      "MAE": 0.000787920652588889,
+      "RMSE": 0.0008882010356251804
+    },
+    {
+      "horizon": 60,
+      "symbol": "BAC",
+      "model": "intraday_har_ols",
+      "n": 1484,
+      "MAE": 0.0004717617892652165,
+      "RMSE": 0.0005850247083449996
+    },
+    {
+      "horizon": 60,
+      "symbol": "CVX",
+      "model": "persistence",
+      "n": 3,
+      "MAE": 0.0007902758566772022,
+      "RMSE": 0.0007913851122868471
+    },
+    {
+      "horizon": 60,
+      "symbol": "CVX",
+      "model": "training_mean",
+      "n": 3,
+      "MAE": 0.0007686503554385605,
+      "RMSE": 0.0007688294592020364
+    },
+    {
+      "horizon": 60,
+      "symbol": "CVX",
+      "model": "intraday_har_ols",
+      "n": 3,
+      "MAE": 0.00048256548949311635,
+      "RMSE": 0.0004835287188587399
+    },
+    {
+      "horizon": 60,
+      "symbol": "GE",
+      "model": "persistence",
+      "n": 309,
+      "MAE": 0.0018111737488790017,
+      "RMSE": 0.002463593728277731
+    },
+    {
+      "horizon": 60,
+      "symbol": "GE",
+      "model": "training_mean",
+      "n": 309,
+      "MAE": 0.0023274400844704997,
+      "RMSE": 0.003221908402639657
+    },
+    {
+      "horizon": 60,
+      "symbol": "GE",
+      "model": "intraday_har_ols",
+      "n": 309,
+      "MAE": 0.0011999477287344294,
+      "RMSE": 0.0016078039167773514
+    },
+    {
+      "horizon": 60,
+      "symbol": "GOOGL",
+      "model": "persistence",
+      "n": 2458,
+      "MAE": 0.0010843338564058887,
+      "RMSE": 0.001502596300453672
+    },
+    {
+      "horizon": 60,
+      "symbol": "GOOGL",
+      "model": "training_mean",
+      "n": 2458,
+      "MAE": 0.0010135598826671165,
+      "RMSE": 0.0012416679950210292
+    },
+    {
+      "horizon": 60,
+      "symbol": "GOOGL",
+      "model": "intraday_har_ols",
+      "n": 2458,
+      "MAE": 0.0006950947267218439,
+      "RMSE": 0.0009928857429174287
+    },
+    {
+      "horizon": 60,
+      "symbol": "GS",
+      "model": "persistence",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "GS",
+      "model": "training_mean",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "GS",
+      "model": "intraday_har_ols",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "JNJ",
+      "model": "persistence",
+      "n": 34,
+      "MAE": 0.0020578059154690086,
+      "RMSE": 0.002136650422385086
+    },
+    {
+      "horizon": 60,
+      "symbol": "JNJ",
+      "model": "training_mean",
+      "n": 34,
+      "MAE": 0.0008705502132947658,
+      "RMSE": 0.001015645351710662
+    },
+    {
+      "horizon": 60,
+      "symbol": "JNJ",
+      "model": "intraday_har_ols",
+      "n": 34,
+      "MAE": 0.00041501704866113263,
+      "RMSE": 0.0005002116159509103
+    },
+    {
+      "horizon": 60,
+      "symbol": "JPM",
+      "model": "persistence",
+      "n": 112,
+      "MAE": 0.00035802867736971195,
+      "RMSE": 0.0005202145836338482
+    },
+    {
+      "horizon": 60,
+      "symbol": "JPM",
+      "model": "training_mean",
+      "n": 112,
+      "MAE": 0.0006822740714897296,
+      "RMSE": 0.0008509573723118651
+    },
+    {
+      "horizon": 60,
+      "symbol": "JPM",
+      "model": "intraday_har_ols",
+      "n": 112,
+      "MAE": 0.0002265279240273175,
+      "RMSE": 0.0002744204184260658
+    },
+    {
+      "horizon": 60,
+      "symbol": "LLY",
+      "model": "persistence",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "LLY",
+      "model": "training_mean",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "LLY",
+      "model": "intraday_har_ols",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "MRK",
+      "model": "persistence",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "MRK",
+      "model": "training_mean",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "MRK",
+      "model": "intraday_har_ols",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "MS",
+      "model": "persistence",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "MS",
+      "model": "training_mean",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "MS",
+      "model": "intraday_har_ols",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "MSFT",
+      "model": "persistence",
+      "n": 2056,
+      "MAE": 0.0010931934921565099,
+      "RMSE": 0.001695657703825745
+    },
+    {
+      "horizon": 60,
+      "symbol": "MSFT",
+      "model": "training_mean",
+      "n": 2056,
+      "MAE": 0.0011219165839993803,
+      "RMSE": 0.001340775791877719
+    },
+    {
+      "horizon": 60,
+      "symbol": "MSFT",
+      "model": "intraday_har_ols",
+      "n": 2056,
+      "MAE": 0.0007094870171416007,
+      "RMSE": 0.0009289833599603855
+    },
+    {
+      "horizon": 60,
+      "symbol": "NVDA",
+      "model": "persistence",
+      "n": 2579,
+      "MAE": 0.001198058144092498,
+      "RMSE": 0.0016298704609092815
+    },
+    {
+      "horizon": 60,
+      "symbol": "NVDA",
+      "model": "training_mean",
+      "n": 2579,
+      "MAE": 0.0009703623043673989,
+      "RMSE": 0.0013532181042329291
+    },
+    {
+      "horizon": 60,
+      "symbol": "NVDA",
+      "model": "intraday_har_ols",
+      "n": 2579,
+      "MAE": 0.0007148109276578602,
+      "RMSE": 0.001128360724650517
+    },
+    {
+      "horizon": 60,
+      "symbol": "OXY",
+      "model": "persistence",
+      "n": 851,
+      "MAE": 0.0017584632636633674,
+      "RMSE": 0.0021007106616300875
+    },
+    {
+      "horizon": 60,
+      "symbol": "OXY",
+      "model": "training_mean",
+      "n": 851,
+      "MAE": 0.0011129184685018012,
+      "RMSE": 0.0014753666998968983
+    },
+    {
+      "horizon": 60,
+      "symbol": "OXY",
+      "model": "intraday_har_ols",
+      "n": 851,
+      "MAE": 0.0005889675074570239,
+      "RMSE": 0.0007813115801667003
+    },
+    {
+      "horizon": 60,
+      "symbol": "PFE",
+      "model": "persistence",
+      "n": 100,
+      "MAE": 0.0025401861974391387,
+      "RMSE": 0.003030033578822571
+    },
+    {
+      "horizon": 60,
+      "symbol": "PFE",
+      "model": "training_mean",
+      "n": 100,
+      "MAE": 0.0007845608433926446,
+      "RMSE": 0.0009189354409462341
+    },
+    {
+      "horizon": 60,
+      "symbol": "PFE",
+      "model": "intraday_har_ols",
+      "n": 100,
+      "MAE": 0.0011452332851056026,
+      "RMSE": 0.0013670611792256226
+    },
+    {
+      "horizon": 60,
+      "symbol": "RTX",
+      "model": "persistence",
+      "n": 1,
+      "MAE": 0.00816718801057099,
+      "RMSE": 0.00816718801057099
+    },
+    {
+      "horizon": 60,
+      "symbol": "RTX",
+      "model": "training_mean",
+      "n": 1,
+      "MAE": 0.010298714556162498,
+      "RMSE": 0.010298714556162498
+    },
+    {
+      "horizon": 60,
+      "symbol": "RTX",
+      "model": "intraday_har_ols",
+      "n": 1,
+      "MAE": 0.002625312131038289,
+      "RMSE": 0.002625312131038289
+    },
+    {
+      "horizon": 60,
+      "symbol": "SLB",
+      "model": "persistence",
+      "n": 1195,
+      "MAE": 0.002214132785333036,
+      "RMSE": 0.002748989943956314
+    },
+    {
+      "horizon": 60,
+      "symbol": "SLB",
+      "model": "training_mean",
+      "n": 1195,
+      "MAE": 0.0021775178605587813,
+      "RMSE": 0.002741178669398315
+    },
+    {
+      "horizon": 60,
+      "symbol": "SLB",
+      "model": "intraday_har_ols",
+      "n": 1195,
+      "MAE": 0.0010856177771892983,
+      "RMSE": 0.0013980355899676123
+    },
+    {
+      "horizon": 60,
+      "symbol": "V",
+      "model": "persistence",
+      "n": 560,
+      "MAE": 0.0010823229872813076,
+      "RMSE": 0.0014841247808775094
+    },
+    {
+      "horizon": 60,
+      "symbol": "V",
+      "model": "training_mean",
+      "n": 560,
+      "MAE": 0.001146171357003493,
+      "RMSE": 0.001310251104958906
+    },
+    {
+      "horizon": 60,
+      "symbol": "V",
+      "model": "intraday_har_ols",
+      "n": 560,
+      "MAE": 0.0005574024389028651,
+      "RMSE": 0.0006690588353395975
+    },
+    {
+      "horizon": 60,
+      "symbol": "XOM",
+      "model": "persistence",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "XOM",
+      "model": "training_mean",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    },
+    {
+      "horizon": 60,
+      "symbol": "XOM",
+      "model": "intraday_har_ols",
+      "n": 0,
+      "MAE": null,
+      "RMSE": null
+    }
+  ],
+  "sectors": [
+    {
+      "horizon": 5,
+      "sector": "Aerospace",
+      "model": "persistence",
+      "n": 1251,
+      "MAE": 0.0008243868571752587,
+      "RMSE": 0.0011786181373306189
+    },
+    {
+      "horizon": 5,
+      "sector": "Aerospace",
+      "model": "training_mean",
+      "n": 1251,
+      "MAE": 0.000938284660950352,
+      "RMSE": 0.0013777618436827451
+    },
+    {
+      "horizon": 5,
+      "sector": "Aerospace",
+      "model": "intraday_har_ols",
+      "n": 1251,
+      "MAE": 0.0006374402997412142,
+      "RMSE": 0.0009096555854638514
+    },
+    {
+      "horizon": 5,
+      "sector": "Defense",
+      "model": "persistence",
+      "n": 85,
+      "MAE": 0.0016245760572274133,
+      "RMSE": 0.0022648071185430744
+    },
+    {
+      "horizon": 5,
+      "sector": "Defense",
+      "model": "training_mean",
+      "n": 85,
+      "MAE": 0.0017010719163853922,
+      "RMSE": 0.0021222538877562246
+    },
+    {
+      "horizon": 5,
+      "sector": "Defense",
+      "model": "intraday_har_ols",
+      "n": 85,
+      "MAE": 0.000989458333210012,
+      "RMSE": 0.0013306043913050094
+    },
+    {
+      "horizon": 5,
+      "sector": "Energy",
+      "model": "persistence",
+      "n": 3681,
+      "MAE": 0.0005980679206670353,
+      "RMSE": 0.0007946233248572144
+    },
+    {
+      "horizon": 5,
+      "sector": "Energy",
+      "model": "training_mean",
+      "n": 3681,
+      "MAE": 0.0005825377522976748,
+      "RMSE": 0.0008196296201105531
+    },
+    {
+      "horizon": 5,
+      "sector": "Energy",
+      "model": "intraday_har_ols",
+      "n": 3681,
+      "MAE": 0.0004631255519985404,
+      "RMSE": 0.0006201390281901929
+    },
+    {
+      "horizon": 5,
+      "sector": "Financials",
+      "model": "persistence",
+      "n": 3797,
+      "MAE": 0.00042125697655671826,
+      "RMSE": 0.0005657663504981511
+    },
+    {
+      "horizon": 5,
+      "sector": "Financials",
+      "model": "training_mean",
+      "n": 3797,
+      "MAE": 0.0004194334207430963,
+      "RMSE": 0.0005161254777253087
+    },
+    {
+      "horizon": 5,
+      "sector": "Financials",
+      "model": "intraday_har_ols",
+      "n": 3797,
+      "MAE": 0.00032957487379206384,
+      "RMSE": 0.00043099076107468365
+    },
+    {
+      "horizon": 5,
+      "sector": "Healthcare",
+      "model": "persistence",
+      "n": 936,
+      "MAE": 0.000626199470242097,
+      "RMSE": 0.000919388542005207
+    },
+    {
+      "horizon": 5,
+      "sector": "Healthcare",
+      "model": "training_mean",
+      "n": 936,
+      "MAE": 0.0006919598858273939,
+      "RMSE": 0.0011591262839952907
+    },
+    {
+      "horizon": 5,
+      "sector": "Healthcare",
+      "model": "intraday_har_ols",
+      "n": 936,
+      "MAE": 0.0004946986789984432,
+      "RMSE": 0.0007130895366888049
+    },
+    {
+      "horizon": 5,
+      "sector": "Technology",
+      "model": "persistence",
+      "n": 12727,
+      "MAE": 0.0004369088752425952,
+      "RMSE": 0.0006275759888929037
+    },
+    {
+      "horizon": 5,
+      "sector": "Technology",
+      "model": "training_mean",
+      "n": 12727,
+      "MAE": 0.00047621114773754457,
+      "RMSE": 0.0006743482789276272
+    },
+    {
+      "horizon": 5,
+      "sector": "Technology",
+      "model": "intraday_har_ols",
+      "n": 12727,
+      "MAE": 0.000347521894470553,
+      "RMSE": 0.0005140525164034869
+    },
+    {
+      "horizon": 15,
+      "sector": "Aerospace",
+      "model": "persistence",
+      "n": 1017,
+      "MAE": 0.001138822356652079,
+      "RMSE": 0.0015148720714221228
+    },
+    {
+      "horizon": 15,
+      "sector": "Aerospace",
+      "model": "training_mean",
+      "n": 1017,
+      "MAE": 0.0016414449025753312,
+      "RMSE": 0.0022481765683923195
+    },
+    {
+      "horizon": 15,
+      "sector": "Aerospace",
+      "model": "intraday_har_ols",
+      "n": 1017,
+      "MAE": 0.0008764096435592961,
+      "RMSE": 0.0012276057354827922
+    },
+    {
+      "horizon": 15,
+      "sector": "Defense",
+      "model": "persistence",
+      "n": 60,
+      "MAE": 0.0024875804682038794,
+      "RMSE": 0.0036591282149675596
+    },
+    {
+      "horizon": 15,
+      "sector": "Defense",
+      "model": "training_mean",
+      "n": 60,
+      "MAE": 0.00310394307139739,
+      "RMSE": 0.0033036794426018687
+    },
+    {
+      "horizon": 15,
+      "sector": "Defense",
+      "model": "intraday_har_ols",
+      "n": 60,
+      "MAE": 0.0012446829674421904,
+      "RMSE": 0.0015007370043932128
+    },
+    {
+      "horizon": 15,
+      "sector": "Energy",
+      "model": "persistence",
+      "n": 3284,
+      "MAE": 0.0007416775746089854,
+      "RMSE": 0.0009680671176325686
+    },
+    {
+      "horizon": 15,
+      "sector": "Energy",
+      "model": "training_mean",
+      "n": 3284,
+      "MAE": 0.0008871096161783758,
+      "RMSE": 0.0012261301467673266
+    },
+    {
+      "horizon": 15,
+      "sector": "Energy",
+      "model": "intraday_har_ols",
+      "n": 3284,
+      "MAE": 0.0005859757889141563,
+      "RMSE": 0.000782703755470377
+    },
+    {
+      "horizon": 15,
+      "sector": "Financials",
+      "model": "persistence",
+      "n": 3410,
+      "MAE": 0.0004855929905290511,
+      "RMSE": 0.0006532821239363561
+    },
+    {
+      "horizon": 15,
+      "sector": "Financials",
+      "model": "training_mean",
+      "n": 3410,
+      "MAE": 0.0005846347213594949,
+      "RMSE": 0.0007030902761839823
+    },
+    {
+      "horizon": 15,
+      "sector": "Financials",
+      "model": "intraday_har_ols",
+      "n": 3410,
+      "MAE": 0.00039470493428970274,
+      "RMSE": 0.000507160133233876
+    },
+    {
+      "horizon": 15,
+      "sector": "Healthcare",
+      "model": "persistence",
+      "n": 694,
+      "MAE": 0.0007789808852938809,
+      "RMSE": 0.001187016604661828
+    },
+    {
+      "horizon": 15,
+      "sector": "Healthcare",
+      "model": "training_mean",
+      "n": 694,
+      "MAE": 0.0010758541804777302,
+      "RMSE": 0.001857341750759749
+    },
+    {
+      "horizon": 15,
+      "sector": "Healthcare",
+      "model": "intraday_har_ols",
+      "n": 694,
+      "MAE": 0.0006420897500574438,
+      "RMSE": 0.0009425928787910561
+    },
+    {
+      "horizon": 15,
+      "sector": "Technology",
+      "model": "persistence",
+      "n": 12138,
+      "MAE": 0.0005120465478189306,
+      "RMSE": 0.0007355027329170806
+    },
+    {
+      "horizon": 15,
+      "sector": "Technology",
+      "model": "training_mean",
+      "n": 12138,
+      "MAE": 0.0007015587778800324,
+      "RMSE": 0.0009639719639650446
+    },
+    {
+      "horizon": 15,
+      "sector": "Technology",
+      "model": "intraday_har_ols",
+      "n": 12138,
+      "MAE": 0.0004410562341039417,
+      "RMSE": 0.000649280158182096
+    },
+    {
+      "horizon": 30,
+      "sector": "Aerospace",
+      "model": "persistence",
+      "n": 757,
+      "MAE": 0.001529376040378222,
+      "RMSE": 0.0020294181712258354
+    },
+    {
+      "horizon": 30,
+      "sector": "Aerospace",
+      "model": "training_mean",
+      "n": 757,
+      "MAE": 0.002352386831476879,
+      "RMSE": 0.0031571349606009003
+    },
+    {
+      "horizon": 30,
+      "sector": "Aerospace",
+      "model": "intraday_har_ols",
+      "n": 757,
+      "MAE": 0.001174112130964383,
+      "RMSE": 0.0016622352333707459
+    },
+    {
+      "horizon": 30,
+      "sector": "Defense",
+      "model": "persistence",
+      "n": 31,
+      "MAE": 0.0059247096207121425,
+      "RMSE": 0.006041069246840975
+    },
+    {
+      "horizon": 30,
+      "sector": "Defense",
+      "model": "training_mean",
+      "n": 31,
+      "MAE": 0.004672607987387212,
+      "RMSE": 0.0047742163505051435
+    },
+    {
+      "horizon": 30,
+      "sector": "Defense",
+      "model": "intraday_har_ols",
+      "n": 31,
+      "MAE": 0.0013714481771756634,
+      "RMSE": 0.0017430041546153015
+    },
+    {
+      "horizon": 30,
+      "sector": "Energy",
+      "model": "persistence",
+      "n": 2779,
+      "MAE": 0.0009127345632761448,
+      "RMSE": 0.0012201806676215075
+    },
+    {
+      "horizon": 30,
+      "sector": "Energy",
+      "model": "training_mean",
+      "n": 2779,
+      "MAE": 0.0012052778154402475,
+      "RMSE": 0.0016642041737394866
+    },
+    {
+      "horizon": 30,
+      "sector": "Energy",
+      "model": "intraday_har_ols",
+      "n": 2779,
+      "MAE": 0.0006738217068412925,
+      "RMSE": 0.0009215122945311605
+    },
+    {
+      "horizon": 30,
+      "sector": "Financials",
+      "model": "persistence",
+      "n": 2909,
+      "MAE": 0.0005796164580983112,
+      "RMSE": 0.0007552909538429102
+    },
+    {
+      "horizon": 30,
+      "sector": "Financials",
+      "model": "training_mean",
+      "n": 2909,
+      "MAE": 0.0007245755569454299,
+      "RMSE": 0.000856587434430007
+    },
+    {
+      "horizon": 30,
+      "sector": "Financials",
+      "model": "intraday_har_ols",
+      "n": 2909,
+      "MAE": 0.00043605765371597675,
+      "RMSE": 0.0005543472201192078
+    },
+    {
+      "horizon": 30,
+      "sector": "Healthcare",
+      "model": "persistence",
+      "n": 406,
+      "MAE": 0.0009756055161354009,
+      "RMSE": 0.001307184816769434
+    },
+    {
+      "horizon": 30,
+      "sector": "Healthcare",
+      "model": "training_mean",
+      "n": 406,
+      "MAE": 0.0013688059708231227,
+      "RMSE": 0.002391966404275475
+    },
+    {
+      "horizon": 30,
+      "sector": "Healthcare",
+      "model": "intraday_har_ols",
+      "n": 406,
+      "MAE": 0.000705675333432686,
+      "RMSE": 0.0009980770741000794
+    },
+    {
+      "horizon": 30,
+      "sector": "Technology",
+      "model": "persistence",
+      "n": 11347,
+      "MAE": 0.0006372169073654106,
+      "RMSE": 0.0008948174220170474
+    },
+    {
+      "horizon": 30,
+      "sector": "Technology",
+      "model": "training_mean",
+      "n": 11347,
+      "MAE": 0.0008940779396348474,
+      "RMSE": 0.0011980040381149256
+    },
+    {
+      "horizon": 30,
+      "sector": "Technology",
+      "model": "intraday_har_ols",
+      "n": 11347,
+      "MAE": 0.0005364800522543779,
+      "RMSE": 0.0007784102036159174
+    },
+    {
+      "horizon": 60,
+      "sector": "Aerospace",
+      "model": "persistence",
+      "n": 426,
+      "MAE": 0.0036900121817501816,
+      "RMSE": 0.006358720543362476
+    },
+    {
+      "horizon": 60,
+      "sector": "Aerospace",
+      "model": "training_mean",
+      "n": 426,
+      "MAE": 0.0030664126191929084,
+      "RMSE": 0.003916192728491321
+    },
+    {
+      "horizon": 60,
+      "sector": "Aerospace",
+      "model": "intraday_har_ols",
+      "n": 426,
+      "MAE": 0.001682785435547646,
+      "RMSE": 0.002318516830224233
+    },
+    {
+      "horizon": 60,
+      "sector": "Defense",
+      "model": "persistence",
+      "n": 1,
+      "MAE": 0.00816718801057099,
+      "RMSE": 0.00816718801057099
+    },
+    {
+      "horizon": 60,
+      "sector": "Defense",
+      "model": "training_mean",
+      "n": 1,
+      "MAE": 0.010298714556162498,
+      "RMSE": 0.010298714556162498
+    },
+    {
+      "horizon": 60,
+      "sector": "Defense",
+      "model": "intraday_har_ols",
+      "n": 1,
+      "MAE": 0.002625312131038289,
+      "RMSE": 0.002625312131038289
+    },
+    {
+      "horizon": 60,
+      "sector": "Energy",
+      "model": "persistence",
+      "n": 2049,
+      "MAE": 0.0020227973369548735,
+      "RMSE": 0.0024982062353086612
+    },
+    {
+      "horizon": 60,
+      "sector": "Energy",
+      "model": "training_mean",
+      "n": 2049,
+      "MAE": 0.0017333008351044861,
+      "RMSE": 0.002299389139708186
+    },
+    {
+      "horizon": 60,
+      "sector": "Energy",
+      "model": "intraday_har_ols",
+      "n": 2049,
+      "MAE": 0.0008784637818719464,
+      "RMSE": 0.0011805781811334978
+    },
+    {
+      "horizon": 60,
+      "sector": "Financials",
+      "model": "persistence",
+      "n": 2156,
+      "MAE": 0.00088787756034567,
+      "RMSE": 0.0012248062636331751
+    },
+    {
+      "horizon": 60,
+      "sector": "Financials",
+      "model": "training_mean",
+      "n": 2156,
+      "MAE": 0.000875484649522596,
+      "RMSE": 0.0010131821427140542
+    },
+    {
+      "horizon": 60,
+      "sector": "Financials",
+      "model": "intraday_har_ols",
+      "n": 2156,
+      "MAE": 0.000481266692275624,
+      "RMSE": 0.0005964557436031804
+    },
+    {
+      "horizon": 60,
+      "sector": "Healthcare",
+      "model": "persistence",
+      "n": 134,
+      "MAE": 0.0024177912005213446,
+      "RMSE": 0.0028301807597636837
+    },
+    {
+      "horizon": 60,
+      "sector": "Healthcare",
+      "model": "training_mean",
+      "n": 134,
+      "MAE": 0.0008063790417260186,
+      "RMSE": 0.000944411847288522
+    },
+    {
+      "horizon": 60,
+      "sector": "Healthcare",
+      "model": "intraday_har_ols",
+      "n": 134,
+      "MAE": 0.0009599545385450655,
+      "RMSE": 0.0012075410540886306
+    },
+    {
+      "horizon": 60,
+      "sector": "Technology",
+      "model": "persistence",
+      "n": 9868,
+      "MAE": 0.0010683301695134167,
+      "RMSE": 0.0015297232471172808
+    },
+    {
+      "horizon": 60,
+      "sector": "Technology",
+      "model": "training_mean",
+      "n": 9868,
+      "MAE": 0.0011166800246902183,
+      "RMSE": 0.0014367178206952072
+    },
+    {
+      "horizon": 60,
+      "sector": "Technology",
+      "model": "intraday_har_ols",
+      "n": 9868,
+      "MAE": 0.0007031649171012733,
+      "RMSE": 0.0010170681347475656
+    }
+  ],
+  "schema_version": "scientific-strengthening-v1",
+  "export_manifest_sha256": "13c2fc75d02ef3f64906b4823dcdba685c2b328314a6ced1cf937ea3f466b220",
+  "script_sha256": "7fc87168346a3e2ca9cc8447263b59e0bad112d1955826473d58ae3722ee699a",
+  "sessions": [
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30"
+  ],
+  "predictions": 227829,
+  "samples": 75943,
+  "excluded_companies": [
+    "ABBV",
+    "COP",
+    "GD",
+    "HEI",
+    "HII",
+    "LMT",
+    "NOC",
+    "TDG",
+    "TXT"
+  ],
+  "sector_eligibility": [
+    {
+      "sector": "Aerospace",
+      "horizon": 5,
+      "n": 17,
+      "candidates": 3234
+    },
+    {
+      "sector": "Defense",
+      "horizon": 5,
+      "n": 5,
+      "candidates": 3234
+    },
+    {
+      "sector": "Energy",
+      "horizon": 5,
+      "n": 286,
+      "candidates": 3234
+    },
+    {
+      "sector": "Financials",
+      "horizon": 5,
+      "n": 376,
+      "candidates": 3234
+    },
+    {
+      "sector": "Healthcare",
+      "horizon": 5,
+      "n": 105,
+      "candidates": 3234
+    },
+    {
+      "sector": "Technology",
+      "horizon": 5,
+      "n": 2309,
+      "candidates": 3234
+    },
+    {
+      "sector": "Aerospace",
+      "horizon": 15,
+      "n": 0,
+      "candidates": 1050
+    },
+    {
+      "sector": "Defense",
+      "horizon": 15,
+      "n": 0,
+      "candidates": 1050
+    },
+    {
+      "sector": "Energy",
+      "horizon": 15,
+      "n": 10,
+      "candidates": 1050
+    },
+    {
+      "sector": "Financials",
+      "horizon": 15,
+      "n": 25,
+      "candidates": 1050
+    },
+    {
+      "sector": "Healthcare",
+      "horizon": 15,
+      "n": 2,
+      "candidates": 1050
+    },
+    {
+      "sector": "Technology",
+      "horizon": 15,
+      "n": 545,
+      "candidates": 1050
+    },
+    {
+      "sector": "Aerospace",
+      "horizon": 30,
+      "n": 0,
+      "candidates": 504
+    },
+    {
+      "sector": "Defense",
+      "horizon": 30,
+      "n": 0,
+      "candidates": 504
+    },
+    {
+      "sector": "Energy",
+      "horizon": 30,
+      "n": 0,
+      "candidates": 504
+    },
+    {
+      "sector": "Financials",
+      "horizon": 30,
+      "n": 4,
+      "candidates": 504
+    },
+    {
+      "sector": "Healthcare",
+      "horizon": 30,
+      "n": 0,
+      "candidates": 504
+    },
+    {
+      "sector": "Technology",
+      "horizon": 30,
+      "n": 189,
+      "candidates": 504
+    },
+    {
+      "sector": "Aerospace",
+      "horizon": 60,
+      "n": 0,
+      "candidates": 252
+    },
+    {
+      "sector": "Defense",
+      "horizon": 60,
+      "n": 0,
+      "candidates": 252
+    },
+    {
+      "sector": "Energy",
+      "horizon": 60,
+      "n": 0,
+      "candidates": 252
+    },
+    {
+      "sector": "Financials",
+      "horizon": 60,
+      "n": 0,
+      "candidates": 252
+    },
+    {
+      "sector": "Healthcare",
+      "horizon": 60,
+      "n": 0,
+      "candidates": 252
+    },
+    {
+      "sector": "Technology",
+      "horizon": 60,
+      "n": 66,
+      "candidates": 252
+    }
+  ],
+  "common_six_sector_windows": {
+    "5": [
+      [
+        "2026-10-29",
+        "2026-10-29 19:51:00+00:00",
+        "2026-10-29 19:56:00+00:00"
+      ]
+    ],
+    "15": [],
+    "30": [],
+    "60": []
+  },
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 20261209,
+    "estimand": "equal-session mean baseline-minus-HAR absolute loss",
+    "method": "whole-session replacement bootstrap, linear percentile interval",
+    "limitations": "ten clusters; cross-day independence/exchangeability unproven; descriptive only",
+    "p_values": null,
+    "significance_established": false
+  },
+  "models_refitted": 0,
+  "authenticated_requests": 0,
+  "publication_authorized": false
+}

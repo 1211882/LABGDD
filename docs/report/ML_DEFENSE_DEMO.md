@@ -1,5 +1,11 @@
 # LABGDD V2: Five-minute professor demonstration
 
+Scientific-strengthening companion: `docs/results/SCIENTIFIC_STRENGTHENING.md` contains
+the ten-session paired comparison, equal-company estimates, non-Technology slices and
+small-cluster uncertainty cautions. Use `docs/report/SCIENTIFIC_DEFENSE.md` for eight
+defense questions. The native PBIX remains unchanged; do not claim these new bootstrap
+statistics are embedded in its semantic model.
+
 ## Setup before the demonstration
 
 Use the verified full-cohort defense project and its pinned export; do not acquire data or refit models.

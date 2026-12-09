@@ -1,5 +1,12 @@
 # Native Power BI and ML defense receipt
 
+Scientific validity companion: see `docs/results/SCIENTIFIC_STRENGTHENING.md` and
+`docs/report/SCIENTIFIC_DEFENSE.md`. These add verified daily, equal-company and
+non-Technology interpretation to the presentation. The native report already exposes
+the relevant company/sector/horizon slices; its model and binary are preserved. The new
+bootstrap ranges are report-side descriptive evidence, not new PBIX measures. Rehearse
+Healthcare H60 with Training Mean and XOM H15 with Persistence to demonstrate exceptions.
+
 Verified December 9, 2026. This is exploratory academic evidence, not publication approval.
 
 ## Open the final report

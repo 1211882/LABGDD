@@ -1,5 +1,11 @@
 # Latest full-cohort status
 
+Scientific strengthening is complete: daily paired comparisons, equal-company and
+non-Technology results, descriptive ten-session bootstrap ranges and sector-eligibility
+heatmap. The updated 12-page PDF/DOCX were reopened and verified; the PBIX remains unchanged.
+Use [the explicit final scientific artifacts](SCIENTIFIC_STRENGTHENING_DELIVERY.md) and
+the eight-question scientific defense. No confirmatory significance or strict PIT claim.
+
 The full 30-company acquisition, native processing and seven-page DOCX/PDF are verified.
 The final ML-defense PBIX has now been saved natively, closed/reopened and checked:
 30 companies, six sectors, 383,018 observations, five pages, 709 DAX contexts and exact

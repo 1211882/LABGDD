@@ -177,3 +177,60 @@ Configured cohort delivery: docs/architecture/COHORT_DELIVERY.md.
 
 Alpaca Market Data plans: https://docs.alpaca.markets/us/docs/about-market-data-api (verified
 December 8, 2026).
+
+
+## Session-level scientific strengthening
+
+All results below are VERIFIED descriptive recalculations from stored paired forecasts. No models were fitted and no data acquired. Input: data/exploratory/cohort_delivery/run=9da4ab9d-1446-41e1-8c80-0338dc842916/manifest.json, SHA-256 13c2fc75d02ef3f64906b4823dcdba685c2b328314a6ced1cf937ea3f466b220. The 21 input artifact hashes were checked and all 321 original aggregate metric records reconciled. The 227,829 prediction rows form 75,943 shared samples across three models.
+
+P = Persistence; T = Training Mean. Error/difference columns marked x1000 are displayed in milli-RV units. Positive baseline-minus-HAR loss differences favor HAR. Daily percentages are 100*(1-HAR daily MAE/baseline daily MAE); their median is not the pooled percentage improvement.
+
+| H | Baseline | HAR winning days / 10 | Median daily reduction % | Mean daily loss difference x1000 | Descriptive bootstrap range x1000 |
+| --- | --- | --- | --- | --- | --- |
+| 5 | persistence | 10 | 20.75 | 0.104984 | 0.096631 to 0.113766 |
+| 5 | training_mean | 10 | 25.01 | 0.133673 | 0.112550 to 0.155624 |
+| 15 | persistence | 10 | 17.45 | 0.102944 | 0.087672 to 0.122510 |
+| 15 | training_mean | 10 | 36.95 | 0.287954 | 0.244048 to 0.334345 |
+| 30 | persistence | 10 | 22.05 | 0.153299 | 0.119661 to 0.194297 |
+| 30 | training_mean | 10 | 44.28 | 0.416780 | 0.342540 to 0.493825 |
+| 60 | persistence | 10 | 44.93 | 0.555235 | 0.410712 to 0.716312 |
+| 60 | training_mean | 10 | 44.83 | 0.498650 | 0.395693 to 0.610427 |
+
+The bootstrap resamples ten whole validation sessions with replacement (20,000 replicates, seed 20261209), preserving the paired cross-section and overlapping origins inside each day. The estimand is the equal-session mean absolute-loss difference, not observation-weighted pooled improvement. Linear 2.5/97.5 percentiles are descriptive ranges conditional on these ten dates. Cross-day independence/exchangeability and population coverage are unproven; overlapping targets and cross-company dependence prevent treating minute rows as independent trials. All ten observed daily effects are positive, so positive bootstrap support is not independent confirmation of significance. No p-values, conventional statistical-significance claim, prospective skill or strict PIT validity are established.
+
+## Representation sensitivity
+
+| H | Represented companies | Pooled P | Pooled T | Pooled HAR | Equal-company P | Equal-company T | Equal-company HAR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 21 | 0.494597 | 0.523367 | 0.388115 | 0.657137 | 0.719363 | 0.497784 |
+| 15 | 21 | 0.589954 | 0.777781 | 0.487086 | 0.795506 | 1.174473 | 0.630884 |
+| 30 | 21 | 0.723605 | 0.992029 | 0.573060 | 1.135066 | 1.608029 | 0.740911 |
+| 60 | 16 | 1.264545 | 1.222026 | 0.726018 | 2.307486 | 2.169256 | 1.047761 |
+
+All MAEs above are x1000. Equal-company averages exclude unavailable scores, not observations.
+
+| H | n | P MAE | T MAE | HAR MAE | HAR reduction vs P % | HAR reduction vs T % |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | 9750 | 0.569900 | 0.584920 | 0.441102 | 22.60 | 24.59 |
+| 15 | 8465 | 0.701665 | 0.887076 | 0.553088 | 21.17 | 37.65 |
+| 30 | 6882 | 0.866041 | 1.153531 | 0.633372 | 26.87 | 45.09 |
+| 60 | 4766 | 1.670808 | 1.440143 | 0.773334 | 53.71 | 46.30 |
+
+## Sector comparability limitation
+
+| Sector | H5 | H15 | H30 | H60 |
+| --- | --- | --- | --- | --- |
+| Aerospace | 17/3234 (0.526%) | 0/1050 (0.000%) | 0/504 (0.000%) | 0/252 (0.000%) |
+| Defense | 5/3234 (0.155%) | 0/1050 (0.000%) | 0/504 (0.000%) | 0/252 (0.000%) |
+| Energy | 286/3234 (8.844%) | 10/1050 (0.952%) | 0/504 (0.000%) | 0/252 (0.000%) |
+| Financials | 376/3234 (11.626%) | 25/1050 (2.381%) | 4/504 (0.794%) | 0/252 (0.000%) |
+| Healthcare | 105/3234 (3.247%) | 2/1050 (0.190%) | 0/504 (0.000%) | 0/252 (0.000%) |
+| Technology | 2309/3234 (71.398%) | 545/1050 (51.905%) | 189/504 (37.500%) | 66/252 (26.190%) |
+
+Equal-company MAE averages represented company MAEs with equal weight; a company with one sample receives the same weight as a company with thousands. It does not impute scores for excluded companies or balance company composition across dates. Non-Technology is an evaluation slice of the existing full-cohort pooled models, not retraining without Technology and not unseen-sector generalization. Sector-grouped individual errors are not portfolio predictions.
+
+HAR is not universally best: Training Mean wins Healthcare H60; Persistence wins XOM H15 and LLY H30; Training Mean wins XOM H30 and PFE H60 by MAE. Small samples such as Defense H60 (one RTX forecast) cannot justify comparative scientific conclusions.
+
+Original feature/target availability remains unknown, all strict PIT flags false, and November holdout untouched. IEX missing bars do not prove market-wide absence. Research classification and provider correction finality remain unverified. Only one common eligible six-sector H5 window exists, and none at H15/H30/H60; unmatched sector averages cannot establish a robust ranking.
+
+Full daily MAEs, company/horizon sample counts, Technology error contributions and sector-group loss differences are in docs/results/SCIENTIFIC_STRENGTHENING.md and its numeric JSON companion. Eight defense answers are in docs/report/SCIENTIFIC_DEFENSE.md.

@@ -1,7 +1,9 @@
 param(
     [Parameter(Mandatory=$true)][string]$SubmissionRoot,
     [Parameter(Mandatory=$true)][string]$AuditSha256,
-    [string]$ReportMarkdown = ""
+    [string]$ReportMarkdown = "",
+    [string]$AdditionalFiguresManifest = "",
+    [string]$AdditionalFiguresSha256 = ""
 )
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path $PSScriptRoot -Parent
@@ -20,6 +22,20 @@ if ($ReportMarkdown) {
 }
 $scriptPin=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $sourcePin=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
+$extraPictures=@()
+if($AdditionalFiguresManifest -or $AdditionalFiguresSha256) {
+    if(-not $AdditionalFiguresManifest -or -not $AdditionalFiguresSha256){throw 'Both figure identity arguments required'}
+    $extra=(Resolve-Path -LiteralPath $AdditionalFiguresManifest).Path
+    if(-not $extra.StartsWith($owned+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or (Get-FileHash -LiteralPath $extra).Hash -ne $AdditionalFiguresSha256){throw 'Owned pinned figure manifest required'}
+    $figureEvidence=Get-Content -LiteralPath $extra -Raw -Encoding UTF8 | ConvertFrom-Json
+    if($figureEvidence.status -ne 'rendered'){throw 'Rendered figures required'}
+    $figureRoot=Split-Path $extra -Parent
+    foreach($artifact in $figureEvidence.artifacts) {
+        $picture=[IO.Path]::GetFullPath((Join-Path $figureRoot $artifact.path))
+        if(-not $picture.StartsWith($figureRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetExtension($picture) -ne '.png' -or (Get-FileHash -LiteralPath $picture).Hash -ne $artifact.sha256){throw 'Figure inventory mismatch'}
+        $extraPictures+=$picture
+    }
+}
 $output=Join-Path $inputRoot ('render/run='+[guid]::NewGuid().ToString())
 $figures=Join-Path $output 'figures'
 New-Item -ItemType Directory -Path $figures -ErrorAction Stop | Out-Null
@@ -110,6 +126,11 @@ try {
         [void]$word.Selection.EndKey(6);$picture=$document.InlineShapes.AddPicture((Join-Path $figures $name),$false,$true,$word.Selection.Range)
         $picture.LockAspectRatio=-1;$picture.Width=440;Add-Paragraph $name -1
     }
+    foreach($name in $extraPictures) {
+        [void]$word.Selection.EndKey(6);$word.Selection.InsertBreak(7)
+        $picture=$document.InlineShapes.AddPicture($name,$false,$true,$word.Selection.Range)
+        $picture.LockAspectRatio=-1;$picture.Width=440;Add-Paragraph ([IO.Path]::GetFileName($name)) -1
+    }
     [string]$docxTarget=Join-Path $output 'LABGDD_V2_Full_Cohort_Report.docx'
     [string]$pdfTarget=Join-Path $output 'LABGDD_V2_Full_Cohort_Report.pdf'
     $document.SaveAs2($docxTarget,16)
@@ -117,7 +138,7 @@ try {
     $version=[string]$word.Version
     $document.Close(0);[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($document);$document=$null
     $word.Quit();[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($word);$word=$null
-    $receipt=[ordered]@{status='rendered';word_version=$version;audit_sha256=$AuditSha256;source_sha256=$sourcePin;script_sha256=$scriptPin;artifacts=@(Get-ChildItem -LiteralPath $output -Recurse -File | ForEach-Object {@{path=$_.FullName.Substring($output.Length+1).Replace([char]92,[char]47);bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}})}
+    $receipt=[ordered]@{status='rendered';word_version=$version;audit_sha256=$AuditSha256;source_sha256=$sourcePin;script_sha256=$scriptPin;additional_figures_manifest_sha256=$AdditionalFiguresSha256;artifacts=@(Get-ChildItem -LiteralPath $output -Recurse -File | ForEach-Object {@{path=$_.FullName.Substring($output.Length+1).Replace([char]92,[char]47);bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}})}
     [IO.File]::WriteAllText((Join-Path $output 'render-manifest.json'),($receipt|ConvertTo-Json -Depth 6),[Text.UTF8Encoding]::new($false))
     Write-Output $output
 } finally {
