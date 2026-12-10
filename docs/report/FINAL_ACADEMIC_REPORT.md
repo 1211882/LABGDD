@@ -332,3 +332,29 @@ Top-five absolute-error rows per model/horizon (60 private rows, potentially rep
 Ridge was omitted to prioritize verified P0 refits, diagnostics and the delivery handoff. No new dependency, architecture, acquisition, November label access, threshold calibration, financial publication or production training approval was introduced. Production ML gates, original export and known-good native PBIX remain intact. Historical availability and provider correction finality remain unknown; declared sector membership is not verified history.
 
 Run `python -m scripts.ml_improvement_sprint` from the canonical repository with the existing ingestion/scientific dependencies. It verifies all 21 pinned export artifacts, fails closed on temporal/eligibility violations, creates a fresh private identity and writes aggregate JSON to docs/results/ML_SPRINT_RESULTS.json. Do not select private runs by recency. Private source export requires permitted local academic access and is not in Git. Synthetic leakage/replay tests: `python -m pytest -q tests/unit/test_ml_improvement_sprint.py`.
+
+
+## Fixed-split pooled versus company-specific HAR
+
+Verified December 10, 2026. This comparison uses stored forecasts only: zero models refitted and no observations acquired. It is separate from the four-fold walk-forward study. Both experiments train September 1-October 16 and validate October 19-30. These dates were already observed; this is exploratory retrospective evidence, not an untouched test, statistical-significance result or prospective generalization claim.
+
+All 120 company/horizon attempts remain visible: 61 have valid individual models, 59 retain NULL results and exact reasons. Completion remains H5=18, H15=17, H30=15, H60=11 companies. Blocked reasons are 54 insufficient independent training sessions, three insufficient training rows and two unavailable validation populations. No pooled forecast replaces a missing individual forecast.
+
+The comparison validates immutable input/artifact hashes and a shared source export identity, reconstructs exact sample IDs, rejects duplicate forecasts and requires equal company, sector, horizon, session, UTC origin, target end and target value. Every forecast is also checked against its original eligible feature/target row and session close. Only the intersection of each source's original paired-eligible samples is scored.
+
+There are 75,943 original pooled HAR forecasts and 74,856 individual HAR forecasts: 74,856 exact matches, 1,087 pooled-only records and zero individual-only records. Of the pooled-only rows, 1,082 belong to cases without an eligible individual model and five are excluded V H60 samples. Shared coverage is 98.57% of pooled HAR rows; this percentage does not imply 30-company model availability. No inconsistent matched evidence was accepted.
+
+Errors below are MAE/RMSE multiplied by 1000 in unannualized RV units. Individual MAE gain = 100*(pooled MAE - individual MAE)/pooled MAE; negative means individual is worse. A zero pooled MAE gives an undefined (NULL) percentage. Aggregate errors are recalculated on the exact shared rows, not copied from unmatched original totals.
+
+| H | Companies | Shared n | Pooled MAE/RMSE | Individual MAE/RMSE | Individual MAE gain % | Individual/pooled wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | 18 | 22267 | 0.385578/0.558340 | 0.393509/0.581243 | -2.06 | 8/10 |
+| 15 | 17 | 20373 | 0.485078/0.703749 | 0.511923/0.820226 | -5.53 | 7/10 |
+| 30 | 15 | 18051 | 0.572094/0.834026 | 0.585527/0.874158 | -2.35 | 7/8 |
+| 60 | 11 | 14165 | 0.697579/0.994266 | 0.734910/1.048157 | -5.35 | 9/2 |
+
+Individual HAR wins 31 company/horizon cases by MAE, pooled HAR wins 30, with no ties. Nevertheless, pooled HAR has lower observation-weighted MAE and RMSE at all four horizons. At H60, individual wins nine of 11 companies but loses substantially on V and OXY; win counts do not measure error magnitude or sample weight. Equal-company MAE also favors pooled at every horizon in this sample. No universal benefit of specialization is established.
+
+## Specialization limitations
+
+Sparse-training groups lose substantially to pooling at every horizon. At least 1,000 eligible training rows yields small gains at H5/H15/H30 but not H60. High raw coverage is not equivalent to adequate complete-history training data; it does not guarantee specialization gains. MS H15, GS H15 and V H60 are prominent losses. Overfitting is a possible explanation, not a demonstrated diagnosis: no training-error curves or new independent test were produced. See docs/results/POOLED_VS_COMPANY_HAR.md and its JSON for all 120 cases, exact missingness and sensitivity results. Do not select or tune models from these observed winners and describe the result as pristine testing.

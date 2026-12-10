@@ -1,0 +1,4495 @@
+{
+  "schema_version": "paired-pooled-company-har-v1",
+  "input_manifest_sha256": "13c2fc75d02ef3f64906b4823dcdba685c2b328314a6ced1cf937ea3f466b220",
+  "company_manifest_sha256": "fa1c4ccffb91086b31d8743f2b9add7a18fa75a334076d77ac237176d90823f4",
+  "source_sha256": "90742da720f920325895cbafacdc7e679679eb37f089962ab7c763374ae4193d",
+  "split": {
+    "training_start": "2026-09-01T00:00:00+00:00",
+    "training_end_exclusive": "2026-10-17T00:00:00+00:00",
+    "validation_start": "2026-10-19T00:00:00+00:00",
+    "validation_end_exclusive": "2026-10-31T00:00:00+00:00"
+  },
+  "pooled_HAR_rows": 75943,
+  "individual_HAR_rows": 74856,
+  "strict_pit_ready": false,
+  "final_holdout_accessed": false,
+  "models_refitted": 0,
+  "publication_authorized": false,
+  "cases": [
+    {
+      "symbol": "AAPL",
+      "sector": "Technology",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 10400,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9999389499389499,
+      "pooled_eligible": 3184,
+      "individual_eligible": 3184,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 3184,
+      "pooled": {
+        "n": 3184,
+        "MAE": 0.00028140834122615684,
+        "RMSE": 0.0003744441027669349
+      },
+      "individual": {
+        "n": 3184,
+        "MAE": 0.0002770133203490926,
+        "RMSE": 0.0003731931810249822
+      },
+      "MAE_improvement_pct": 1.5617948131580648,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "ABBV",
+      "sector": "Healthcare",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6688034188034188,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "AMD",
+      "sector": "Technology",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 2552,
+      "training_sessions": 26,
+      "coverage_ratio": 0.9315628815628816,
+      "pooled_eligible": 577,
+      "individual_eligible": 577,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 577,
+      "pooled": {
+        "n": 577,
+        "MAE": 0.0007931390985349966,
+        "RMSE": 0.0011025118600838954
+      },
+      "individual": {
+        "n": 577,
+        "MAE": 0.000765656765206772,
+        "RMSE": 0.0010703754844747725
+      },
+      "MAE_improvement_pct": 3.465008014229408,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "BA",
+      "sector": "Aerospace",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 237,
+      "training_sessions": 4,
+      "coverage_ratio": 0.8118437118437118,
+      "pooled_eligible": 495,
+      "individual_eligible": 495,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 495,
+      "pooled": {
+        "n": 495,
+        "MAE": 0.0007247047644655223,
+        "RMSE": 0.0010675575490126353
+      },
+      "individual": {
+        "n": 495,
+        "MAE": 0.000753865677543501,
+        "RMSE": 0.0010993890108959511
+      },
+      "MAE_improvement_pct": -4.02383349852614,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "BAC",
+      "sector": "Financials",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 6943,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9911477411477412,
+      "pooled_eligible": 2220,
+      "individual_eligible": 2220,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2220,
+      "pooled": {
+        "n": 2220,
+        "MAE": 0.0003286733841748771,
+        "RMSE": 0.00042229639110404185
+      },
+      "individual": {
+        "n": 2220,
+        "MAE": 0.00032420755832752486,
+        "RMSE": 0.0004196448313003384
+      },
+      "MAE_improvement_pct": 1.3587427709011317,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "COP",
+      "sector": "Energy",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "validation_unavailable"
+      ],
+      "train_rows": 60,
+      "training_sessions": 7,
+      "coverage_ratio": 0.7830891330891331,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "CVX",
+      "sector": "Energy",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_training_rows"
+      ],
+      "train_rows": 10,
+      "training_sessions": 2,
+      "coverage_ratio": 0.7666666666666667,
+      "pooled_eligible": 95,
+      "individual_eligible": 0,
+      "pooled_only": 95,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GD",
+      "sector": "Defense",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6163614163614164,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GE",
+      "sector": "Aerospace",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 291,
+      "training_sessions": 8,
+      "coverage_ratio": 0.8862637362637362,
+      "pooled_eligible": 756,
+      "individual_eligible": 756,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 756,
+      "pooled": {
+        "n": 756,
+        "MAE": 0.0005803028526002981,
+        "RMSE": 0.0007893369344707512
+      },
+      "individual": {
+        "n": 756,
+        "MAE": 0.000644689024302775,
+        "RMSE": 0.0008770375466363455
+      },
+      "MAE_improvement_pct": -11.095270583966084,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "GOOGL",
+      "sector": "Technology",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 9505,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9985958485958486,
+      "pooled_eligible": 3118,
+      "individual_eligible": 3118,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 3118,
+      "pooled": {
+        "n": 3118,
+        "MAE": 0.00033318573566407957,
+        "RMSE": 0.0004802033409403314
+      },
+      "individual": {
+        "n": 3118,
+        "MAE": 0.0003336196898149801,
+        "RMSE": 0.0004822350964326048
+      },
+      "MAE_improvement_pct": -0.13024391636562896,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "GS",
+      "sector": "Financials",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 52,
+      "training_sessions": 4,
+      "coverage_ratio": 0.6921245421245421,
+      "pooled_eligible": 29,
+      "individual_eligible": 29,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 29,
+      "pooled": {
+        "n": 29,
+        "MAE": 0.00046511143718339543,
+        "RMSE": 0.0006183944335049267
+      },
+      "individual": {
+        "n": 29,
+        "MAE": 0.00076265496321562,
+        "RMSE": 0.0008536489157132363
+      },
+      "MAE_improvement_pct": -63.972524054466945,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "HEI",
+      "sector": "Aerospace",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.32936507936507936,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "HII",
+      "sector": "Defense",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.3387057387057387,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "JNJ",
+      "sector": "Healthcare",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 60,
+      "training_sessions": 2,
+      "coverage_ratio": 0.7884004884004884,
+      "pooled_eligible": 109,
+      "individual_eligible": 109,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 109,
+      "pooled": {
+        "n": 109,
+        "MAE": 0.0004305289801110711,
+        "RMSE": 0.0005208194097090273
+      },
+      "individual": {
+        "n": 109,
+        "MAE": 0.000830290744639617,
+        "RMSE": 0.0009702134632831504
+      },
+      "MAE_improvement_pct": -92.85362495816481,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "JPM",
+      "sector": "Financials",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 2503,
+      "training_sessions": 27,
+      "coverage_ratio": 0.9346764346764347,
+      "pooled_eligible": 242,
+      "individual_eligible": 242,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 242,
+      "pooled": {
+        "n": 242,
+        "MAE": 0.0002915631287171914,
+        "RMSE": 0.00036738332316070137
+      },
+      "individual": {
+        "n": 242,
+        "MAE": 0.00028294772988046,
+        "RMSE": 0.0003612518088637485
+      },
+      "MAE_improvement_pct": 2.9548999815707506,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "LLY",
+      "sector": "Healthcare",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 50,
+      "training_sessions": 1,
+      "coverage_ratio": 0.6812576312576313,
+      "pooled_eligible": 30,
+      "individual_eligible": 0,
+      "pooled_only": 30,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "LMT",
+      "sector": "Defense",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.5038461538461538,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "MRK",
+      "sector": "Healthcare",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 326,
+      "training_sessions": 9,
+      "coverage_ratio": 0.8507936507936508,
+      "pooled_eligible": 296,
+      "individual_eligible": 296,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 296,
+      "pooled": {
+        "n": 296,
+        "MAE": 0.000730166592312615,
+        "RMSE": 0.0010367158519500373
+      },
+      "individual": {
+        "n": 296,
+        "MAE": 0.0010113054505024599,
+        "RMSE": 0.0015106750199582726
+      },
+      "MAE_improvement_pct": -38.503385549236086,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "MS",
+      "sector": "Financials",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 109,
+      "training_sessions": 7,
+      "coverage_ratio": 0.8134920634920635,
+      "pooled_eligible": 157,
+      "individual_eligible": 157,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 157,
+      "pooled": {
+        "n": 157,
+        "MAE": 0.0005146578739373921,
+        "RMSE": 0.0007155936942110071
+      },
+      "individual": {
+        "n": 157,
+        "MAE": 0.0005291552296038702,
+        "RMSE": 0.0008154782233020625
+      },
+      "MAE_improvement_pct": -2.8168918422574585,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "MSFT",
+      "sector": "Technology",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 7950,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9952991452991453,
+      "pooled_eligible": 2664,
+      "individual_eligible": 2664,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2664,
+      "pooled": {
+        "n": 2664,
+        "MAE": 0.0003210220789784862,
+        "RMSE": 0.0004713599599185417
+      },
+      "individual": {
+        "n": 2664,
+        "MAE": 0.00031702319449776614,
+        "RMSE": 0.0004739387368441267
+      },
+      "MAE_improvement_pct": 1.245672725516197,
+      "winner_MAE": "individual",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "NOC",
+      "sector": "Defense",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.49896214896214897,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "NVDA",
+      "sector": "Technology",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 10268,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9998168498168498,
+      "pooled_eligible": 3184,
+      "individual_eligible": 3184,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 3184,
+      "pooled": {
+        "n": 3184,
+        "MAE": 0.00036909227085699255,
+        "RMSE": 0.0005329706767096125
+      },
+      "individual": {
+        "n": 3184,
+        "MAE": 0.0003696508478915006,
+        "RMSE": 0.0005320447149871748
+      },
+      "MAE_improvement_pct": -0.15133804704474424,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "OXY",
+      "sector": "Energy",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 3776,
+      "training_sessions": 30,
+      "coverage_ratio": 0.9771672771672771,
+      "pooled_eligible": 1535,
+      "individual_eligible": 1535,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1535,
+      "pooled": {
+        "n": 1535,
+        "MAE": 0.0003878132054305449,
+        "RMSE": 0.000502497473871806
+      },
+      "individual": {
+        "n": 1535,
+        "MAE": 0.00040008456024506414,
+        "RMSE": 0.0005153804021324621
+      },
+      "MAE_improvement_pct": -3.164243672645379,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "PFE",
+      "sector": "Healthcare",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1451,
+      "training_sessions": 27,
+      "coverage_ratio": 0.9423076923076923,
+      "pooled_eligible": 501,
+      "individual_eligible": 501,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 501,
+      "pooled": {
+        "n": 501,
+        "MAE": 0.0003502354125242241,
+        "RMSE": 0.00043540648698660317
+      },
+      "individual": {
+        "n": 501,
+        "MAE": 0.0003432066894002157,
+        "RMSE": 0.0004355704565425941
+      },
+      "MAE_improvement_pct": 2.0068567805153754,
+      "winner_MAE": "individual",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "RTX",
+      "sector": "Defense",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6785714285714286,
+      "pooled_eligible": 85,
+      "individual_eligible": 0,
+      "pooled_only": 85,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "SLB",
+      "sector": "Energy",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 4961,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9845543345543346,
+      "pooled_eligible": 1978,
+      "individual_eligible": 1978,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1978,
+      "pooled": {
+        "n": 1978,
+        "MAE": 0.0005238520690160459,
+        "RMSE": 0.0006993343144478175
+      },
+      "individual": {
+        "n": 1978,
+        "MAE": 0.0005222849693142542,
+        "RMSE": 0.0006907759532328166
+      },
+      "MAE_improvement_pct": 0.2991492817304681,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "TDG",
+      "sector": "Aerospace",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 7,
+      "training_sessions": 1,
+      "coverage_ratio": 0.6540903540903541,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "TXT",
+      "sector": "Aerospace",
+      "horizon": 5,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.4793040293040293,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "V",
+      "sector": "Financials",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1446,
+      "training_sessions": 20,
+      "coverage_ratio": 0.9385836385836386,
+      "pooled_eligible": 1149,
+      "individual_eligible": 1149,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1149,
+      "pooled": {
+        "n": 1149,
+        "MAE": 0.00031061191286700597,
+        "RMSE": 0.00040153511930615546
+      },
+      "individual": {
+        "n": 1149,
+        "MAE": 0.0003238301416375784,
+        "RMSE": 0.0004210218033513187
+      },
+      "MAE_improvement_pct": -4.255544691948775,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "XOM",
+      "sector": "Energy",
+      "horizon": 5,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 206,
+      "training_sessions": 6,
+      "coverage_ratio": 0.8476800976800977,
+      "pooled_eligible": 73,
+      "individual_eligible": 73,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 73,
+      "pooled": {
+        "n": 73,
+        "MAE": 0.0006016410865655317,
+        "RMSE": 0.0007434914779074999
+      },
+      "individual": {
+        "n": 73,
+        "MAE": 0.0005709910768522778,
+        "RMSE": 0.0007138326545565873
+      },
+      "MAE_improvement_pct": 5.094401030391651,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "AAPL",
+      "sector": "Technology",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 10080,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9999389499389499,
+      "pooled_eligible": 3074,
+      "individual_eligible": 3074,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 3074,
+      "pooled": {
+        "n": 3074,
+        "MAE": 0.00035680463802720296,
+        "RMSE": 0.00045039271989218344
+      },
+      "individual": {
+        "n": 3074,
+        "MAE": 0.00034349252241868024,
+        "RMSE": 0.0004447964414956927
+      },
+      "MAE_improvement_pct": 3.730925607392974,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "ABBV",
+      "sector": "Healthcare",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6688034188034188,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "AMD",
+      "sector": "Technology",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 2168,
+      "training_sessions": 23,
+      "coverage_ratio": 0.9315628815628816,
+      "pooled_eligible": 469,
+      "individual_eligible": 469,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 469,
+      "pooled": {
+        "n": 469,
+        "MAE": 0.001146280441142395,
+        "RMSE": 0.0015397769172977407
+      },
+      "individual": {
+        "n": 469,
+        "MAE": 0.0010704108963151921,
+        "RMSE": 0.0014556418336885027
+      },
+      "MAE_improvement_pct": 6.618759433039824,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "BA",
+      "sector": "Aerospace",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 190,
+      "training_sessions": 3,
+      "coverage_ratio": 0.8118437118437118,
+      "pooled_eligible": 394,
+      "individual_eligible": 394,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 394,
+      "pooled": {
+        "n": 394,
+        "MAE": 0.0010726301462025405,
+        "RMSE": 0.0015447616237793628
+      },
+      "individual": {
+        "n": 394,
+        "MAE": 0.001116213309130917,
+        "RMSE": 0.0016474005901934376
+      },
+      "MAE_improvement_pct": -4.063205111535893,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "BAC",
+      "sector": "Financials",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 6373,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9911477411477412,
+      "pooled_eligible": 2064,
+      "individual_eligible": 2064,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2064,
+      "pooled": {
+        "n": 2064,
+        "MAE": 0.00040329487333777244,
+        "RMSE": 0.000509655306420849
+      },
+      "individual": {
+        "n": 2064,
+        "MAE": 0.0003950664621817589,
+        "RMSE": 0.0005047500050448902
+      },
+      "MAE_improvement_pct": 2.04029649271588,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "COP",
+      "sector": "Energy",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_training_rows"
+      ],
+      "train_rows": 15,
+      "training_sessions": 3,
+      "coverage_ratio": 0.7830891330891331,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "CVX",
+      "sector": "Energy",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.7666666666666667,
+      "pooled_eligible": 65,
+      "individual_eligible": 0,
+      "pooled_only": 65,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GD",
+      "sector": "Defense",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6163614163614164,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GE",
+      "sector": "Aerospace",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 190,
+      "training_sessions": 7,
+      "coverage_ratio": 0.8862637362637362,
+      "pooled_eligible": 623,
+      "individual_eligible": 623,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 623,
+      "pooled": {
+        "n": 623,
+        "MAE": 0.0007523151362696681,
+        "RMSE": 0.0009751630330219486
+      },
+      "individual": {
+        "n": 623,
+        "MAE": 0.0008962407847391199,
+        "RMSE": 0.001154002403419819
+      },
+      "MAE_improvement_pct": -19.131031868254407,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "GOOGL",
+      "sector": "Technology",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 9095,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9985958485958486,
+      "pooled_eligible": 2998,
+      "individual_eligible": 2998,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2998,
+      "pooled": {
+        "n": 2998,
+        "MAE": 0.00041748930867734844,
+        "RMSE": 0.0006170217566625205
+      },
+      "individual": {
+        "n": 2998,
+        "MAE": 0.0004212445823038207,
+        "RMSE": 0.0006254051222605008
+      },
+      "MAE_improvement_pct": -0.8994897709762626,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "GS",
+      "sector": "Financials",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 23,
+      "training_sessions": 2,
+      "coverage_ratio": 0.6921245421245421,
+      "pooled_eligible": 19,
+      "individual_eligible": 19,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 19,
+      "pooled": {
+        "n": 19,
+        "MAE": 0.0003762368425810603,
+        "RMSE": 0.0005293345225287135
+      },
+      "individual": {
+        "n": 19,
+        "MAE": 0.0013812684498455644,
+        "RMSE": 0.001413822584344931
+      },
+      "MAE_improvement_pct": -267.1273765667884,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "HEI",
+      "sector": "Aerospace",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.32936507936507936,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "HII",
+      "sector": "Defense",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.3387057387057387,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "JNJ",
+      "sector": "Healthcare",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 44,
+      "training_sessions": 1,
+      "coverage_ratio": 0.7884004884004884,
+      "pooled_eligible": 85,
+      "individual_eligible": 0,
+      "pooled_only": 85,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "JPM",
+      "sector": "Financials",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 2085,
+      "training_sessions": 25,
+      "coverage_ratio": 0.9346764346764347,
+      "pooled_eligible": 210,
+      "individual_eligible": 210,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 210,
+      "pooled": {
+        "n": 210,
+        "MAE": 0.000259196372706765,
+        "RMSE": 0.0003137227654831227
+      },
+      "individual": {
+        "n": 210,
+        "MAE": 0.0002576865013950097,
+        "RMSE": 0.00031194061716287145
+      },
+      "MAE_improvement_pct": 0.5825202320494837,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "LLY",
+      "sector": "Healthcare",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 40,
+      "training_sessions": 1,
+      "coverage_ratio": 0.6812576312576313,
+      "pooled_eligible": 20,
+      "individual_eligible": 0,
+      "pooled_only": 20,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "LMT",
+      "sector": "Defense",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.5038461538461538,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "MRK",
+      "sector": "Healthcare",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 207,
+      "training_sessions": 7,
+      "coverage_ratio": 0.8507936507936508,
+      "pooled_eligible": 196,
+      "individual_eligible": 196,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 196,
+      "pooled": {
+        "n": 196,
+        "MAE": 0.001066289306716408,
+        "RMSE": 0.0014426008558037066
+      },
+      "individual": {
+        "n": 196,
+        "MAE": 0.0012338970974709279,
+        "RMSE": 0.0017975680909685598
+      },
+      "MAE_improvement_pct": -15.718791297894656,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "MS",
+      "sector": "Financials",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 51,
+      "training_sessions": 4,
+      "coverage_ratio": 0.8134920634920635,
+      "pooled_eligible": 100,
+      "individual_eligible": 100,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 100,
+      "pooled": {
+        "n": 100,
+        "MAE": 0.0007253952064940002,
+        "RMSE": 0.0008890771147437362
+      },
+      "individual": {
+        "n": 100,
+        "MAE": 0.005046009227988638,
+        "RMSE": 0.0056155762164168165
+      },
+      "MAE_improvement_pct": -595.622080600332,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "MSFT",
+      "sector": "Technology",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 7413,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9952991452991453,
+      "pooled_eligible": 2523,
+      "individual_eligible": 2523,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2523,
+      "pooled": {
+        "n": 2523,
+        "MAE": 0.00041104236308880167,
+        "RMSE": 0.000587439403559171
+      },
+      "individual": {
+        "n": 2523,
+        "MAE": 0.00039861985780587084,
+        "RMSE": 0.0005920124425596654
+      },
+      "MAE_improvement_pct": 3.0221958606848207,
+      "winner_MAE": "individual",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "NOC",
+      "sector": "Defense",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.49896214896214897,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "NVDA",
+      "sector": "Technology",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 9928,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9998168498168498,
+      "pooled_eligible": 3074,
+      "individual_eligible": 3074,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 3074,
+      "pooled": {
+        "n": 3074,
+        "MAE": 0.0004653301092630131,
+        "RMSE": 0.0006674383114847125
+      },
+      "individual": {
+        "n": 3074,
+        "MAE": 0.00046550860666052775,
+        "RMSE": 0.0006636940195866633
+      },
+      "MAE_improvement_pct": -0.038359305353645796,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "OXY",
+      "sector": "Energy",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 3293,
+      "training_sessions": 29,
+      "coverage_ratio": 0.9771672771672771,
+      "pooled_eligible": 1381,
+      "individual_eligible": 1381,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1381,
+      "pooled": {
+        "n": 1381,
+        "MAE": 0.00045275221274120346,
+        "RMSE": 0.0005810472475430157
+      },
+      "individual": {
+        "n": 1381,
+        "MAE": 0.0004940744562327137,
+        "RMSE": 0.0006176872198662071
+      },
+      "MAE_improvement_pct": -9.126900394660316,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "PFE",
+      "sector": "Healthcare",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1084,
+      "training_sessions": 23,
+      "coverage_ratio": 0.9423076923076923,
+      "pooled_eligible": 393,
+      "individual_eligible": 393,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 393,
+      "pooled": {
+        "n": 393,
+        "MAE": 0.0004489722988129547,
+        "RMSE": 0.0006245847673713958
+      },
+      "individual": {
+        "n": 393,
+        "MAE": 0.0004368421850201693,
+        "RMSE": 0.0005965673412747589
+      },
+      "MAE_improvement_pct": 2.7017510489748324,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "RTX",
+      "sector": "Defense",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6785714285714286,
+      "pooled_eligible": 60,
+      "individual_eligible": 0,
+      "pooled_only": 60,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "SLB",
+      "sector": "Energy",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 4407,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9845543345543346,
+      "pooled_eligible": 1804,
+      "individual_eligible": 1804,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1804,
+      "pooled": {
+        "n": 1804,
+        "MAE": 0.0006937949108661674,
+        "RMSE": 0.0009108854345518233
+      },
+      "individual": {
+        "n": 1804,
+        "MAE": 0.0006731553271263493,
+        "RMSE": 0.0008809606329104385
+      },
+      "MAE_improvement_pct": 2.974882550529329,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "TDG",
+      "sector": "Aerospace",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6540903540903541,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "TXT",
+      "sector": "Aerospace",
+      "horizon": 15,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.4793040293040293,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "V",
+      "sector": "Financials",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1172,
+      "training_sessions": 16,
+      "coverage_ratio": 0.9385836385836386,
+      "pooled_eligible": 1017,
+      "individual_eligible": 1017,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1017,
+      "pooled": {
+        "n": 1017,
+        "MAE": 0.00037308156187990473,
+        "RMSE": 0.0004816513058047956
+      },
+      "individual": {
+        "n": 1017,
+        "MAE": 0.0004196702109633308,
+        "RMSE": 0.0005362616398668104
+      },
+      "MAE_improvement_pct": -12.487523867079501,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "XOM",
+      "sector": "Energy",
+      "horizon": 15,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 151,
+      "training_sessions": 4,
+      "coverage_ratio": 0.8476800976800977,
+      "pooled_eligible": 34,
+      "individual_eligible": 34,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 34,
+      "pooled": {
+        "n": 34,
+        "MAE": 0.0008647590525109632,
+        "RMSE": 0.001071655927893431
+      },
+      "individual": {
+        "n": 34,
+        "MAE": 0.0010695570426793202,
+        "RMSE": 0.001373774339769746
+      },
+      "MAE_improvement_pct": -23.682665081526924,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "AAPL",
+      "sector": "Technology",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 9600,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9999389499389499,
+      "pooled_eligible": 2909,
+      "individual_eligible": 2909,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2909,
+      "pooled": {
+        "n": 2909,
+        "MAE": 0.0004335753696571508,
+        "RMSE": 0.0005432442952331109
+      },
+      "individual": {
+        "n": 2909,
+        "MAE": 0.0004134326280008504,
+        "RMSE": 0.0005309556368737092
+      },
+      "MAE_improvement_pct": 4.6457301465782646,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "ABBV",
+      "sector": "Healthcare",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6688034188034188,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "AMD",
+      "sector": "Technology",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1693,
+      "training_sessions": 22,
+      "coverage_ratio": 0.9315628815628816,
+      "pooled_eligible": 356,
+      "individual_eligible": 356,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 356,
+      "pooled": {
+        "n": 356,
+        "MAE": 0.0014602072720184167,
+        "RMSE": 0.0018366540075053439
+      },
+      "individual": {
+        "n": 356,
+        "MAE": 0.0013709135980883606,
+        "RMSE": 0.0017326808863506566
+      },
+      "MAE_improvement_pct": 6.115136915228971,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "BA",
+      "sector": "Aerospace",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 142,
+      "training_sessions": 2,
+      "coverage_ratio": 0.8118437118437118,
+      "pooled_eligible": 265,
+      "individual_eligible": 265,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 265,
+      "pooled": {
+        "n": 265,
+        "MAE": 0.0016791336532805457,
+        "RMSE": 0.0023406622317792784
+      },
+      "individual": {
+        "n": 265,
+        "MAE": 0.0017222292873959623,
+        "RMSE": 0.0024764471402745508
+      },
+      "MAE_improvement_pct": -2.5665398362554446,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "BAC",
+      "sector": "Financials",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 5576,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9911477411477412,
+      "pooled_eligible": 1853,
+      "individual_eligible": 1853,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1853,
+      "pooled": {
+        "n": 1853,
+        "MAE": 0.00045468740401290674,
+        "RMSE": 0.0005714779659638734
+      },
+      "individual": {
+        "n": 1853,
+        "MAE": 0.0004437798681313336,
+        "RMSE": 0.0005597580037528135
+      },
+      "MAE_improvement_pct": 2.398908741545772,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "COP",
+      "sector": "Energy",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.7830891330891331,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "CVX",
+      "sector": "Energy",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.7666666666666667,
+      "pooled_eligible": 33,
+      "individual_eligible": 0,
+      "pooled_only": 33,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GD",
+      "sector": "Defense",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6163614163614164,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GE",
+      "sector": "Aerospace",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 94,
+      "training_sessions": 4,
+      "coverage_ratio": 0.8862637362637362,
+      "pooled_eligible": 492,
+      "individual_eligible": 492,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 492,
+      "pooled": {
+        "n": 492,
+        "MAE": 0.0009020985061396206,
+        "RMSE": 0.0011403137886705909
+      },
+      "individual": {
+        "n": 492,
+        "MAE": 0.0009302339161121663,
+        "RMSE": 0.0012621255528848473
+      },
+      "MAE_improvement_pct": -3.118884443445813,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "GOOGL",
+      "sector": "Technology",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 8481,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9985958485958486,
+      "pooled_eligible": 2818,
+      "individual_eligible": 2818,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2818,
+      "pooled": {
+        "n": 2818,
+        "MAE": 0.0005222469714260253,
+        "RMSE": 0.0007726484091987478
+      },
+      "individual": {
+        "n": 2818,
+        "MAE": 0.0005240688246996088,
+        "RMSE": 0.0007796183519493543
+      },
+      "MAE_improvement_pct": -0.34884898778996903,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "GS",
+      "sector": "Financials",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 5,
+      "training_sessions": 1,
+      "coverage_ratio": 0.6921245421245421,
+      "pooled_eligible": 4,
+      "individual_eligible": 0,
+      "pooled_only": 4,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "HEI",
+      "sector": "Aerospace",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.32936507936507936,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "HII",
+      "sector": "Defense",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.3387057387057387,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "JNJ",
+      "sector": "Healthcare",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 29,
+      "training_sessions": 1,
+      "coverage_ratio": 0.7884004884004884,
+      "pooled_eligible": 64,
+      "individual_eligible": 0,
+      "pooled_only": 64,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "JPM",
+      "sector": "Financials",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1635,
+      "training_sessions": 21,
+      "coverage_ratio": 0.9346764346764347,
+      "pooled_eligible": 172,
+      "individual_eligible": 172,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 172,
+      "pooled": {
+        "n": 172,
+        "MAE": 0.000225448402850377,
+        "RMSE": 0.00027830041750611593
+      },
+      "individual": {
+        "n": 172,
+        "MAE": 0.00021890327317790806,
+        "RMSE": 0.0002659663931150543
+      },
+      "MAE_improvement_pct": 2.9031608074033413,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "LLY",
+      "sector": "Healthcare",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 25,
+      "training_sessions": 1,
+      "coverage_ratio": 0.6812576312576313,
+      "pooled_eligible": 5,
+      "individual_eligible": 0,
+      "pooled_only": 5,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "LMT",
+      "sector": "Defense",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.5038461538461538,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "MRK",
+      "sector": "Healthcare",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 126,
+      "training_sessions": 4,
+      "coverage_ratio": 0.8507936507936508,
+      "pooled_eligible": 80,
+      "individual_eligible": 80,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 80,
+      "pooled": {
+        "n": 80,
+        "MAE": 0.001162846560797518,
+        "RMSE": 0.0015190813163443208
+      },
+      "individual": {
+        "n": 80,
+        "MAE": 0.0028656120225098525,
+        "RMSE": 0.003669589379401589
+      },
+      "MAE_improvement_pct": -146.4307948371557,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "MS",
+      "sector": "Financials",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_training_rows"
+      ],
+      "train_rows": 17,
+      "training_sessions": 2,
+      "coverage_ratio": 0.8134920634920635,
+      "pooled_eligible": 41,
+      "individual_eligible": 0,
+      "pooled_only": 41,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "MSFT",
+      "sector": "Technology",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 6669,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9952991452991453,
+      "pooled_eligible": 2355,
+      "individual_eligible": 2355,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2355,
+      "pooled": {
+        "n": 2355,
+        "MAE": 0.0005034017387736275,
+        "RMSE": 0.0006959326647957724
+      },
+      "individual": {
+        "n": 2355,
+        "MAE": 0.00048758920690750884,
+        "RMSE": 0.000704185682753753
+      },
+      "MAE_improvement_pct": 3.1411357268333324,
+      "winner_MAE": "individual",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "NOC",
+      "sector": "Defense",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.49896214896214897,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "NVDA",
+      "sector": "Technology",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 9418,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9998168498168498,
+      "pooled_eligible": 2909,
+      "individual_eligible": 2909,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2909,
+      "pooled": {
+        "n": 2909,
+        "MAE": 0.0005669066873388746,
+        "RMSE": 0.0008277450671003816
+      },
+      "individual": {
+        "n": 2909,
+        "MAE": 0.0005686755259251238,
+        "RMSE": 0.0008236727333916773
+      },
+      "MAE_improvement_pct": -0.31201582654675947,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "OXY",
+      "sector": "Energy",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 2695,
+      "training_sessions": 24,
+      "coverage_ratio": 0.9771672771672771,
+      "pooled_eligible": 1166,
+      "individual_eligible": 1166,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1166,
+      "pooled": {
+        "n": 1166,
+        "MAE": 0.0004756745544164446,
+        "RMSE": 0.0006224932199797526
+      },
+      "individual": {
+        "n": 1166,
+        "MAE": 0.0006167868598615752,
+        "RMSE": 0.0007432890356012345
+      },
+      "MAE_improvement_pct": -29.66572504981826,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "PFE",
+      "sector": "Healthcare",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 701,
+      "training_sessions": 18,
+      "coverage_ratio": 0.9423076923076923,
+      "pooled_eligible": 257,
+      "individual_eligible": 257,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 257,
+      "pooled": {
+        "n": 257,
+        "MAE": 0.0006077370622051233,
+        "RMSE": 0.0008557450412792566
+      },
+      "individual": {
+        "n": 257,
+        "MAE": 0.0005467141594725434,
+        "RMSE": 0.0007454499778975617
+      },
+      "MAE_improvement_pct": 10.04100400116515,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "RTX",
+      "sector": "Defense",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6785714285714286,
+      "pooled_eligible": 31,
+      "individual_eligible": 0,
+      "pooled_only": 31,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "SLB",
+      "sector": "Energy",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 3662,
+      "training_sessions": 30,
+      "coverage_ratio": 0.9845543345543346,
+      "pooled_eligible": 1576,
+      "individual_eligible": 1576,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1576,
+      "pooled": {
+        "n": 1576,
+        "MAE": 0.0008290889332870405,
+        "RMSE": 0.0010982132798056194
+      },
+      "individual": {
+        "n": 1576,
+        "MAE": 0.0007706154411949295,
+        "RMSE": 0.0010375529659641862
+      },
+      "MAE_improvement_pct": 7.052740634262781,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "TDG",
+      "sector": "Aerospace",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6540903540903541,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "TXT",
+      "sector": "Aerospace",
+      "horizon": 30,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.4793040293040293,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "V",
+      "sector": "Financials",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 879,
+      "training_sessions": 14,
+      "coverage_ratio": 0.9385836385836386,
+      "pooled_eligible": 839,
+      "individual_eligible": 839,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 839,
+      "pooled": {
+        "n": 839,
+        "MAE": 0.0004248286954740027,
+        "RMSE": 0.00053917899928325
+      },
+      "individual": {
+        "n": 839,
+        "MAE": 0.000618571089156371,
+        "RMSE": 0.0007611996401373953
+      },
+      "MAE_improvement_pct": -45.60482748610007,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "XOM",
+      "sector": "Energy",
+      "horizon": 30,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 96,
+      "training_sessions": 3,
+      "coverage_ratio": 0.8476800976800977,
+      "pooled_eligible": 4,
+      "individual_eligible": 4,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 4,
+      "pooled": {
+        "n": 4,
+        "MAE": 0.0005977154519286157,
+        "RMSE": 0.000602399633860872
+      },
+      "individual": {
+        "n": 4,
+        "MAE": 0.0007023027089511526,
+        "RMSE": 0.0007060892681755676
+      },
+      "MAE_improvement_pct": -17.497833908270383,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "AAPL",
+      "sector": "Technology",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 8640,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9999389499389499,
+      "pooled_eligible": 2579,
+      "individual_eligible": 2579,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2579,
+      "pooled": {
+        "n": 2579,
+        "MAE": 0.0005715264252948035,
+        "RMSE": 0.00069579749541525
+      },
+      "individual": {
+        "n": 2579,
+        "MAE": 0.0005329217446065081,
+        "RMSE": 0.0006811742621569566
+      },
+      "MAE_improvement_pct": 6.754662423243595,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "ABBV",
+      "sector": "Healthcare",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6688034188034188,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "AMD",
+      "sector": "Technology",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 997,
+      "training_sessions": 16,
+      "coverage_ratio": 0.9315628815628816,
+      "pooled_eligible": 196,
+      "individual_eligible": 196,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 196,
+      "pooled": {
+        "n": 196,
+        "MAE": 0.0023169348120664415,
+        "RMSE": 0.002746122111012893
+      },
+      "individual": {
+        "n": 196,
+        "MAE": 0.002033799674448524,
+        "RMSE": 0.0024823781921694448
+      },
+      "MAE_improvement_pct": 12.220246169351357,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "BA",
+      "sector": "Aerospace",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 79,
+      "training_sessions": 1,
+      "coverage_ratio": 0.8118437118437118,
+      "pooled_eligible": 117,
+      "individual_eligible": 0,
+      "pooled_only": 117,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "BAC",
+      "sector": "Financials",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 4216,
+      "training_sessions": 31,
+      "coverage_ratio": 0.9911477411477412,
+      "pooled_eligible": 1484,
+      "individual_eligible": 1484,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1484,
+      "pooled": {
+        "n": 1484,
+        "MAE": 0.00047176178926521645,
+        "RMSE": 0.0005850247083449996
+      },
+      "individual": {
+        "n": 1484,
+        "MAE": 0.0004622996388784682,
+        "RMSE": 0.0005746415668074249
+      },
+      "MAE_improvement_pct": 2.0057051253527445,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "COP",
+      "sector": "Energy",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.7830891330891331,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "CVX",
+      "sector": "Energy",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.7666666666666667,
+      "pooled_eligible": 3,
+      "individual_eligible": 0,
+      "pooled_only": 3,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GD",
+      "sector": "Defense",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6163614163614164,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GE",
+      "sector": "Aerospace",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 5,
+      "training_sessions": 1,
+      "coverage_ratio": 0.8862637362637362,
+      "pooled_eligible": 309,
+      "individual_eligible": 0,
+      "pooled_only": 309,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "GOOGL",
+      "sector": "Technology",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 7322,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9985958485958486,
+      "pooled_eligible": 2458,
+      "individual_eligible": 2458,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2458,
+      "pooled": {
+        "n": 2458,
+        "MAE": 0.0006950947267218439,
+        "RMSE": 0.0009928857429174287
+      },
+      "individual": {
+        "n": 2458,
+        "MAE": 0.0006830555590561742,
+        "RMSE": 0.0009934028120309865
+      },
+      "MAE_improvement_pct": 1.7320182707251934,
+      "winner_MAE": "individual",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "GS",
+      "sector": "Financials",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6921245421245421,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "HEI",
+      "sector": "Aerospace",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.32936507936507936,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "HII",
+      "sector": "Defense",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.3387057387057387,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "JNJ",
+      "sector": "Healthcare",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.7884004884004884,
+      "pooled_eligible": 34,
+      "individual_eligible": 0,
+      "pooled_only": 34,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "JPM",
+      "sector": "Financials",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1062,
+      "training_sessions": 13,
+      "coverage_ratio": 0.9346764346764347,
+      "pooled_eligible": 112,
+      "individual_eligible": 112,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 112,
+      "pooled": {
+        "n": 112,
+        "MAE": 0.00022652792402731752,
+        "RMSE": 0.0002744204184260658
+      },
+      "individual": {
+        "n": 112,
+        "MAE": 0.00022063456026476794,
+        "RMSE": 0.00027772014024836307
+      },
+      "MAE_improvement_pct": 2.601605867292052,
+      "winner_MAE": "individual",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "LLY",
+      "sector": "Healthcare",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6812576312576313,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "LMT",
+      "sector": "Defense",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.5038461538461538,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "MRK",
+      "sector": "Healthcare",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "validation_unavailable"
+      ],
+      "train_rows": 37,
+      "training_sessions": 2,
+      "coverage_ratio": 0.8507936507936508,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "MS",
+      "sector": "Financials",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.8134920634920635,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "MSFT",
+      "sector": "Technology",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 5361,
+      "training_sessions": 31,
+      "coverage_ratio": 0.9952991452991453,
+      "pooled_eligible": 2056,
+      "individual_eligible": 2056,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2056,
+      "pooled": {
+        "n": 2056,
+        "MAE": 0.0007094870171416006,
+        "RMSE": 0.0009289833599603855
+      },
+      "individual": {
+        "n": 2056,
+        "MAE": 0.0006781273035736424,
+        "RMSE": 0.0009329473566383237
+      },
+      "MAE_improvement_pct": 4.420054604283108,
+      "winner_MAE": "individual",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "NOC",
+      "sector": "Defense",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.49896214896214897,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "NVDA",
+      "sector": "Technology",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 8398,
+      "training_sessions": 32,
+      "coverage_ratio": 0.9998168498168498,
+      "pooled_eligible": 2579,
+      "individual_eligible": 2579,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 2579,
+      "pooled": {
+        "n": 2579,
+        "MAE": 0.0007148109276578602,
+        "RMSE": 0.001128360724650517
+      },
+      "individual": {
+        "n": 2579,
+        "MAE": 0.0007098546665823994,
+        "RMSE": 0.0011194192740611377
+      },
+      "MAE_improvement_pct": 0.6933667189029169,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "OXY",
+      "sector": "Energy",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 1698,
+      "training_sessions": 19,
+      "coverage_ratio": 0.9771672771672771,
+      "pooled_eligible": 851,
+      "individual_eligible": 851,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 851,
+      "pooled": {
+        "n": 851,
+        "MAE": 0.0005889675074570239,
+        "RMSE": 0.0007813115801667002
+      },
+      "individual": {
+        "n": 851,
+        "MAE": 0.0011025947104910516,
+        "RMSE": 0.0012720027401835331
+      },
+      "MAE_improvement_pct": -87.20807116367217,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "PFE",
+      "sector": "Healthcare",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 251,
+      "training_sessions": 10,
+      "coverage_ratio": 0.9423076923076923,
+      "pooled_eligible": 100,
+      "individual_eligible": 100,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 100,
+      "pooled": {
+        "n": 100,
+        "MAE": 0.0011452332851056026,
+        "RMSE": 0.0013670611792256226
+      },
+      "individual": {
+        "n": 100,
+        "MAE": 0.0007806907390565031,
+        "RMSE": 0.0009557273141854473
+      },
+      "MAE_improvement_pct": 31.831291562180265,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "RTX",
+      "sector": "Defense",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6785714285714286,
+      "pooled_eligible": 1,
+      "individual_eligible": 0,
+      "pooled_only": 1,
+      "individual_only": 0,
+      "comparison_coverage_pct": 0.0,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "SLB",
+      "sector": "Energy",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 2482,
+      "training_sessions": 28,
+      "coverage_ratio": 0.9845543345543346,
+      "pooled_eligible": 1195,
+      "individual_eligible": 1195,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": 100.0,
+      "n": 1195,
+      "pooled": {
+        "n": 1195,
+        "MAE": 0.0010856177771892985,
+        "RMSE": 0.0013980355899676123
+      },
+      "individual": {
+        "n": 1195,
+        "MAE": 0.001020983610190275,
+        "RMSE": 0.0012941369489308044
+      },
+      "MAE_improvement_pct": 5.953676179323763,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "symbol": "TDG",
+      "sector": "Aerospace",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.6540903540903541,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "TXT",
+      "sector": "Aerospace",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 0,
+      "training_sessions": 0,
+      "coverage_ratio": 0.4793040293040293,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "symbol": "V",
+      "sector": "Financials",
+      "horizon": 60,
+      "status": "MATCHED",
+      "reasons": [],
+      "train_rows": 476,
+      "training_sessions": 9,
+      "coverage_ratio": 0.9385836385836386,
+      "pooled_eligible": 560,
+      "individual_eligible": 555,
+      "pooled_only": 5,
+      "individual_only": 0,
+      "comparison_coverage_pct": 99.10714285714286,
+      "n": 555,
+      "pooled": {
+        "n": 555,
+        "MAE": 0.0005474905635893939,
+        "RMSE": 0.0006533807971895844
+      },
+      "individual": {
+        "n": 555,
+        "MAE": 0.0014159560808995376,
+        "RMSE": 0.0017718707421907265
+      },
+      "MAE_improvement_pct": -158.62657277897378,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "symbol": "XOM",
+      "sector": "Energy",
+      "horizon": 60,
+      "status": "BLOCKED",
+      "reasons": [
+        "insufficient_independent_training_sessions"
+      ],
+      "train_rows": 23,
+      "training_sessions": 1,
+      "coverage_ratio": 0.8476800976800977,
+      "pooled_eligible": 0,
+      "individual_eligible": 0,
+      "pooled_only": 0,
+      "individual_only": 0,
+      "comparison_coverage_pct": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    }
+  ],
+  "aggregates": [
+    {
+      "horizon": 5,
+      "kind": "all",
+      "population": "ALL",
+      "companies": 18,
+      "individual_MAE_wins": 8,
+      "pooled_MAE_wins": 10,
+      "individual_RMSE_wins": 7,
+      "pooled_RMSE_wins": 11,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.00046320612362035703,
+      "equal_company_individual_MAE": 0.0005201376462902961,
+      "n": 22267,
+      "pooled": {
+        "n": 22267,
+        "MAE": 0.0003855778567248233,
+        "RMSE": 0.0005583397241549735
+      },
+      "individual": {
+        "n": 22267,
+        "MAE": 0.00039350890836570697,
+        "RMSE": 0.0005812428954063081
+      },
+      "MAE_improvement_pct": -2.0569261181779526,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 5,
+      "kind": "training_support",
+      "population": "under1000",
+      "companies": 7,
+      "individual_MAE_wins": 1,
+      "pooled_MAE_wins": 6,
+      "individual_RMSE_wins": 1,
+      "pooled_RMSE_wins": 6,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0005781590838822608,
+      "equal_company_individual_MAE": 0.0007289931666657315,
+      "n": 1915,
+      "pooled": {
+        "n": 1915,
+        "MAE": 0.0006259551448243721,
+        "RMSE": 0.0008893653578537784
+      },
+      "individual": {
+        "n": 1915,
+        "MAE": 0.0007296465957507332,
+        "RMSE": 0.0010523252158092737
+      },
+      "MAE_improvement_pct": -16.565316506097954,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 5,
+      "kind": "training_support",
+      "population": "atleast1000",
+      "companies": 11,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 4,
+      "individual_RMSE_wins": 6,
+      "pooled_RMSE_wins": 5,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0003900542398173274,
+      "equal_company_individual_MAE": 0.00038722958786956444,
+      "n": 20352,
+      "pooled": {
+        "n": 20352,
+        "MAE": 0.0003629598090287425,
+        "RMSE": 0.0005163824566532634
+      },
+      "individual": {
+        "n": 20352,
+        "MAE": 0.00036188038677852514,
+        "RMSE": 0.0005152026514544006
+      },
+      "MAE_improvement_pct": 0.29739442862993803,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "horizon": 5,
+      "kind": "raw_coverage",
+      "population": "under90pct",
+      "companies": 7,
+      "individual_MAE_wins": 1,
+      "pooled_MAE_wins": 6,
+      "individual_RMSE_wins": 1,
+      "pooled_RMSE_wins": 6,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0005781590838822608,
+      "equal_company_individual_MAE": 0.0007289931666657315,
+      "n": 1915,
+      "pooled": {
+        "n": 1915,
+        "MAE": 0.0006259551448243721,
+        "RMSE": 0.0008893653578537784
+      },
+      "individual": {
+        "n": 1915,
+        "MAE": 0.0007296465957507332,
+        "RMSE": 0.0010523252158092737
+      },
+      "MAE_improvement_pct": -16.565316506097954,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 5,
+      "kind": "raw_coverage",
+      "population": "atleast90pct",
+      "companies": 11,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 4,
+      "individual_RMSE_wins": 6,
+      "pooled_RMSE_wins": 5,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0003900542398173274,
+      "equal_company_individual_MAE": 0.00038722958786956444,
+      "n": 20352,
+      "pooled": {
+        "n": 20352,
+        "MAE": 0.0003629598090287425,
+        "RMSE": 0.0005163824566532634
+      },
+      "individual": {
+        "n": 20352,
+        "MAE": 0.00036188038677852514,
+        "RMSE": 0.0005152026514544006
+      },
+      "MAE_improvement_pct": 0.29739442862993803,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "horizon": 15,
+      "kind": "all",
+      "population": "ALL",
+      "companies": 17,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 10,
+      "individual_RMSE_wins": 7,
+      "pooled_RMSE_wins": 10,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0006050391047834217,
+      "equal_company_individual_MAE": 0.0009481739717810536,
+      "n": 20373,
+      "pooled": {
+        "n": 20373,
+        "MAE": 0.00048507782129852164,
+        "RMSE": 0.0007037488251859953
+      },
+      "individual": {
+        "n": 20373,
+        "MAE": 0.0005119228953730824,
+        "RMSE": 0.0008202257359573061
+      },
+      "MAE_improvement_pct": -5.534178825718771,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 15,
+      "kind": "training_support",
+      "population": "under1000",
+      "companies": 6,
+      "individual_MAE_wins": 0,
+      "pooled_MAE_wins": 6,
+      "individual_RMSE_wins": 0,
+      "pooled_RMSE_wins": 6,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0008096042817957734,
+      "equal_company_individual_MAE": 0.0017905309853090813,
+      "n": 1366,
+      "pooled": {
+        "n": 1366,
+        "MAE": 0.0008853522255197899,
+        "RMSE": 0.0012292038347013954
+      },
+      "individual": {
+        "n": 1366,
+        "MAE": 0.0013229867105354182,
+        "RMSE": 0.002058423922554319
+      },
+      "MAE_improvement_pct": -49.430551186415485,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 15,
+      "kind": "training_support",
+      "population": "atleast1000",
+      "companies": 11,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 4,
+      "individual_RMSE_wins": 7,
+      "pooled_RMSE_wins": 4,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0004934580991403208,
+      "equal_company_individual_MAE": 0.0004887065098566749,
+      "n": 19007,
+      "pooled": {
+        "n": 19007,
+        "MAE": 0.00045631079671987944,
+        "RMSE": 0.0006498209600681851
+      },
+      "individual": {
+        "n": 19007,
+        "MAE": 0.000453633150988816,
+        "RMSE": 0.0006454513417717951
+      },
+      "MAE_improvement_pct": 0.5868030628052804,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "horizon": 15,
+      "kind": "raw_coverage",
+      "population": "under90pct",
+      "companies": 6,
+      "individual_MAE_wins": 0,
+      "pooled_MAE_wins": 6,
+      "individual_RMSE_wins": 0,
+      "pooled_RMSE_wins": 6,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0008096042817957734,
+      "equal_company_individual_MAE": 0.0017905309853090813,
+      "n": 1366,
+      "pooled": {
+        "n": 1366,
+        "MAE": 0.0008853522255197899,
+        "RMSE": 0.0012292038347013954
+      },
+      "individual": {
+        "n": 1366,
+        "MAE": 0.0013229867105354182,
+        "RMSE": 0.002058423922554319
+      },
+      "MAE_improvement_pct": -49.430551186415485,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 15,
+      "kind": "raw_coverage",
+      "population": "atleast90pct",
+      "companies": 11,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 4,
+      "individual_RMSE_wins": 7,
+      "pooled_RMSE_wins": 4,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0004934580991403208,
+      "equal_company_individual_MAE": 0.0004887065098566749,
+      "n": 19007,
+      "pooled": {
+        "n": 19007,
+        "MAE": 0.00045631079671987944,
+        "RMSE": 0.0006498209600681851
+      },
+      "individual": {
+        "n": 19007,
+        "MAE": 0.000453633150988816,
+        "RMSE": 0.0006454513417717951
+      },
+      "MAE_improvement_pct": 0.5868030628052804,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "horizon": 30,
+      "kind": "all",
+      "population": "ALL",
+      "companies": 15,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 8,
+      "individual_RMSE_wins": 7,
+      "pooled_RMSE_wins": 8,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0007230398175737526,
+      "equal_company_individual_MAE": 0.0008533618939723498,
+      "n": 18051,
+      "pooled": {
+        "n": 18051,
+        "MAE": 0.0005720942827249192,
+        "RMSE": 0.0008340259549158476
+      },
+      "individual": {
+        "n": 18051,
+        "MAE": 0.0005855268941790987,
+        "RMSE": 0.0008741579623470977
+      },
+      "MAE_improvement_pct": -2.3479716298158286,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 30,
+      "kind": "training_support",
+      "population": "under1000",
+      "companies": 6,
+      "individual_MAE_wins": 1,
+      "pooled_MAE_wins": 5,
+      "individual_RMSE_wins": 1,
+      "pooled_RMSE_wins": 5,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0008957266549709043,
+      "equal_company_individual_MAE": 0.001230943863933008,
+      "n": 1937,
+      "pooled": {
+        "n": 1937,
+        "MAE": 0.0007727626072797928,
+        "RMSE": 0.0011827753813144855
+      },
+      "individual": {
+        "n": 1937,
+        "MAE": 0.0009321686645897509,
+        "RMSE": 0.001457918164722711
+      },
+      "MAE_improvement_pct": -20.62807591985907,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 30,
+      "kind": "training_support",
+      "population": "atleast1000",
+      "companies": 9,
+      "individual_MAE_wins": 6,
+      "pooled_MAE_wins": 3,
+      "individual_RMSE_wins": 6,
+      "pooled_RMSE_wins": 3,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0006079152593089849,
+      "equal_company_individual_MAE": 0.0006016405806652443,
+      "n": 16114,
+      "pooled": {
+        "n": 16114,
+        "MAE": 0.0005479727396777062,
+        "RMSE": 0.0007816977561937427
+      },
+      "individual": {
+        "n": 16114,
+        "MAE": 0.0005438584624250071,
+        "RMSE": 0.0007749237825929367
+      },
+      "MAE_improvement_pct": 0.7508178700858342,
+      "winner_MAE": "individual",
+      "winner_RMSE": "individual"
+    },
+    {
+      "horizon": 30,
+      "kind": "raw_coverage",
+      "population": "under90pct",
+      "companies": 4,
+      "individual_MAE_wins": 0,
+      "pooled_MAE_wins": 4,
+      "individual_RMSE_wins": 0,
+      "pooled_RMSE_wins": 4,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.001085448543036575,
+      "equal_company_individual_MAE": 0.0015550944837422833,
+      "n": 841,
+      "pooled": {
+        "n": 841,
+        "MAE": 0.0011702990128555932,
+        "RMSE": 0.0016456879283315126
+      },
+      "individual": {
+        "n": 841,
+        "MAE": 0.0013628109637618415,
+        "RMSE": 0.0020365831880536176
+      },
+      "MAE_improvement_pct": -16.449808877178207,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 30,
+      "kind": "raw_coverage",
+      "population": "atleast90pct",
+      "companies": 11,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 4,
+      "individual_RMSE_wins": 7,
+      "pooled_RMSE_wins": 4,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0005912548264963627,
+      "equal_company_individual_MAE": 0.0005981864067832831,
+      "n": 17210,
+      "pooled": {
+        "n": 17210,
+        "MAE": 0.000542861849369899,
+        "RMSE": 0.0007728164869955218
+      },
+      "individual": {
+        "n": 17210,
+        "MAE": 0.0005475434018770019,
+        "RMSE": 0.0007738281033408299
+      },
+      "MAE_improvement_pct": -0.8623837745343057,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 60,
+      "kind": "all",
+      "population": "ALL",
+      "companies": 11,
+      "individual_MAE_wins": 9,
+      "pooled_MAE_wins": 2,
+      "individual_RMSE_wins": 6,
+      "pooled_RMSE_wins": 5,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.000824859341410582,
+      "equal_company_individual_MAE": 0.0008764471170952592,
+      "n": 14165,
+      "pooled": {
+        "n": 14165,
+        "MAE": 0.0006975786945715368,
+        "RMSE": 0.0009942656652439498
+      },
+      "individual": {
+        "n": 14165,
+        "MAE": 0.0007349098021469147,
+        "RMSE": 0.001048156507874206
+      },
+      "MAE_improvement_pct": -5.351526339018599,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 60,
+      "kind": "training_support",
+      "population": "under1000",
+      "companies": 3,
+      "individual_MAE_wins": 2,
+      "pooled_MAE_wins": 1,
+      "individual_RMSE_wins": 2,
+      "pooled_RMSE_wins": 1,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0013365528869204793,
+      "equal_company_individual_MAE": 0.0014101488314681883,
+      "n": 851,
+      "pooled": {
+        "n": 851,
+        "MAE": 0.0010252641768128043,
+        "RMSE": 0.0014949548128964467
+      },
+      "individual": {
+        "n": 851,
+        "MAE": 0.001483606856635493,
+        "RMSE": 0.0018905323677900878
+      },
+      "MAE_improvement_pct": -44.704837074042636,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 60,
+      "kind": "training_support",
+      "population": "atleast1000",
+      "companies": 8,
+      "individual_MAE_wins": 7,
+      "pooled_MAE_wins": 1,
+      "individual_RMSE_wins": 4,
+      "pooled_RMSE_wins": 4,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.0006329742618443705,
+      "equal_company_individual_MAE": 0.0006763089742054108,
+      "n": 13314,
+      "pooled": {
+        "n": 13314,
+        "MAE": 0.0006766337985682832,
+        "RMSE": 0.0009533635016770285
+      },
+      "individual": {
+        "n": 13314,
+        "MAE": 0.0006870548229243083,
+        "RMSE": 0.0009697448574693977
+      },
+      "MAE_improvement_pct": -1.5401276699561013,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    },
+    {
+      "horizon": 60,
+      "kind": "raw_coverage",
+      "population": "under90pct",
+      "companies": 0,
+      "individual_MAE_wins": 0,
+      "pooled_MAE_wins": 0,
+      "individual_RMSE_wins": 0,
+      "pooled_RMSE_wins": 0,
+      "ties": 0,
+      "equal_company_pooled_MAE": null,
+      "equal_company_individual_MAE": null,
+      "n": 0,
+      "pooled": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "individual": {
+        "n": 0,
+        "MAE": null,
+        "RMSE": null
+      },
+      "MAE_improvement_pct": null,
+      "winner_MAE": null,
+      "winner_RMSE": null
+    },
+    {
+      "horizon": 60,
+      "kind": "raw_coverage",
+      "population": "atleast90pct",
+      "companies": 11,
+      "individual_MAE_wins": 9,
+      "pooled_MAE_wins": 2,
+      "individual_RMSE_wins": 6,
+      "pooled_RMSE_wins": 5,
+      "ties": 0,
+      "equal_company_pooled_MAE": 0.000824859341410582,
+      "equal_company_individual_MAE": 0.0008764471170952592,
+      "n": 14165,
+      "pooled": {
+        "n": 14165,
+        "MAE": 0.0006975786945715368,
+        "RMSE": 0.0009942656652439498
+      },
+      "individual": {
+        "n": 14165,
+        "MAE": 0.0007349098021469147,
+        "RMSE": 0.001048156507874206
+      },
+      "MAE_improvement_pct": -5.351526339018599,
+      "winner_MAE": "pooled",
+      "winner_RMSE": "pooled"
+    }
+  ],
+  "company_win_counts": [
+    {
+      "symbol": "AAPL",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 4,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 4,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "ABBV",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "AMD",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 4,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 4,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "BA",
+      "matched_cases": 3,
+      "blocked_cases": 1,
+      "MAE_individual": 0,
+      "MAE_pooled": 3,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 3,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "BAC",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 4,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 4,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "COP",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "CVX",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "GD",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "GE",
+      "matched_cases": 3,
+      "blocked_cases": 1,
+      "MAE_individual": 0,
+      "MAE_pooled": 3,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 3,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "GOOGL",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 1,
+      "MAE_pooled": 3,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 4,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "GS",
+      "matched_cases": 2,
+      "blocked_cases": 2,
+      "MAE_individual": 0,
+      "MAE_pooled": 2,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 2,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "HEI",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "HII",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "JNJ",
+      "matched_cases": 1,
+      "blocked_cases": 3,
+      "MAE_individual": 0,
+      "MAE_pooled": 1,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 1,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "JPM",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 4,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 3,
+      "RMSE_pooled": 1,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "LLY",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "LMT",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "MRK",
+      "matched_cases": 3,
+      "blocked_cases": 1,
+      "MAE_individual": 0,
+      "MAE_pooled": 3,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 3,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "MS",
+      "matched_cases": 2,
+      "blocked_cases": 2,
+      "MAE_individual": 0,
+      "MAE_pooled": 2,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 2,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "MSFT",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 4,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 4,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "NOC",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "NVDA",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 1,
+      "MAE_pooled": 3,
+      "MAE_tie": 0,
+      "RMSE_individual": 4,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "OXY",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 0,
+      "MAE_pooled": 4,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 4,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "PFE",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 4,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 3,
+      "RMSE_pooled": 1,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "RTX",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "SLB",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 4,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 4,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "TDG",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "TXT",
+      "matched_cases": 0,
+      "blocked_cases": 4,
+      "MAE_individual": 0,
+      "MAE_pooled": 0,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 0,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "V",
+      "matched_cases": 4,
+      "blocked_cases": 0,
+      "MAE_individual": 0,
+      "MAE_pooled": 4,
+      "MAE_tie": 0,
+      "RMSE_individual": 0,
+      "RMSE_pooled": 4,
+      "RMSE_tie": 0
+    },
+    {
+      "symbol": "XOM",
+      "matched_cases": 3,
+      "blocked_cases": 1,
+      "MAE_individual": 1,
+      "MAE_pooled": 2,
+      "MAE_tie": 0,
+      "RMSE_individual": 1,
+      "RMSE_pooled": 2,
+      "RMSE_tie": 0
+    }
+  ],
+  "shared_samples": 74856,
+  "private_evidence": "data/submission/har-comparison=04b3edaf-0e36-4929-b839-be3557bdb0e6",
+  "comparison_manifest_sha256": "8afa14051cfe43007dceca3d0659cd4b6df2a1d69e6d1f620e758f699c130104"
+}

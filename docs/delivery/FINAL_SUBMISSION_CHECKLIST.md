@@ -1,5 +1,12 @@
 # Latest full-cohort status
 
+December 10 comparison closure: use `FINAL_ML_COMPARISON_DELIVERY.md` and the updated Diogo
+handoff. Separate-company training completed 61/120 company/horizon cases; 59 remain blocked.
+Exact paired HAR comparison matches 74,856 forecasts: individual wins 31 cases versus 30,
+but pooled has lower aggregate MAE/RMSE at every horizon. New 20-page PDF/DOCX preserve the
+earlier versions; the verified PBIX is unchanged. Do not claim all companies have individual
+models or select/tune models using these already observed validation winners.
+
 December 9 ML sprint: COMPLETE supplementary four-fold refits and original-forecast residual
 diagnostics. Use `ML_SPRINT_DELIVERY.md` for the newly selected 18-page PDF/DOCX, nine figures,
 aggregate companion exports and unchanged known-good PBIX. All original evidence is retained.

@@ -49,6 +49,8 @@ jobs:
           tests/unit/test_ml_defense.py
           tests/unit/test_scientific_strengthening.py
           tests/unit/test_ml_improvement_sprint.py
+          tests/unit/test_company_models.py
+          tests/unit/test_company_har_comparison.py
           tests/integration/test_delivery_sprint.py
           tests/integration/test_academic_submission.py
           tests/integration/test_alpaca_websocket.py
